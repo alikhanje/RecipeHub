@@ -291,5 +291,6 @@ Details and the test case list: [docs/testing.md](docs/testing.md).
 | [docs/design-patterns.md](docs/design-patterns.md) | The five design patterns with UML class diagrams |
 | [docs/testing.md](docs/testing.md) | Test strategy, test cases, coverage, Bandit results |
 | [docs/risks-and-limitations.md](docs/risks-and-limitations.md) | Known risks, limitations and possible improvements |
+| [docs/team-roles.md](docs/team-roles.md) | Division of work between the two team members |
 
 Recipe photos: [Unsplash](https://unsplash.com) (Unsplash License).
