@@ -1,0 +1,50 @@
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand-block">
+      <a class="logo" href="{% url 'core:home' %}">
+        <span class="logo-mark" aria-hidden="true">&#127807;</span>
+        <span class="logo-text">Recipe<strong>Hub</strong></span>
+      </a>
+      <p class="muted">Smart cooking with what you already have. Discover, rate and save recipes you love.</p>
+    </div>
+
+    <nav aria-label="Explore">
+      <h2 class="footer-title">Explore</h2>
+      <ul>
+        <li><a href="{% url 'recipes:catalog' %}">All recipes</a></li>
+        <li><a href="{% url 'recipes:catalog' %}?sort=popular">Popular</a></li>
+        <li><a href="{% url 'recipes:catalog' %}?sort=quickest">Quick meals</a></li>
+        <li><a href="{% url 'recommendations:ingredient_search' %}">What can I cook?</a></li>
+      </ul>
+    </nav>
+
+    <nav aria-label="Categories">
+      <h2 class="footer-title">Categories</h2>
+      <ul>
+        <li><a href="{% url 'recipes:catalog' %}?category=main-courses">Main Courses</a></li>
+        <li><a href="{% url 'recipes:catalog' %}?category=soups">Soups</a></li>
+        <li><a href="{% url 'recipes:catalog' %}?category=salads">Salads</a></li>
+        <li><a href="{% url 'recipes:catalog' %}?category=appetizers">Appetizers</a></li>
+        <li><a href="{% url 'recipes:catalog' %}?category=desserts">Desserts</a></li>
+        <li><a href="{% url 'recipes:catalog' %}?category=breakfast">Breakfast</a></li>
+      </ul>
+    </nav>
+
+    <nav aria-label="Account">
+      <h2 class="footer-title">Account</h2>
+      <ul>
+        {% if user.is_authenticated %}
+          <li><a href="{% url 'users:favorites' %}">My favorites</a></li>
+        {% else %}
+          <li><a href="{% url 'users:login' %}">Log in</a></li>
+          <li><a href="{% url 'users:signup' %}">Sign up</a></li>
+        {% endif %}
+      </ul>
+    </nav>
+  </div>
+
+  <div class="container footer-bottom">
+    <p>&copy; {% now "Y" %} RecipeHub &middot; University project.</p>
+    <p>Recipe photos from <a href="https://unsplash.com" rel="noopener" target="_blank">Unsplash</a>.</p>
+  </div>
+</footer>

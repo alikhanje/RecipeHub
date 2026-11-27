@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}{% if active_category %}{{ active_category.name }}{% else %}Recipe catalog{% endif %} - RecipeHub{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <div class="container">
+    <h1>{% if active_category %}{{ active_category.name }}{% else %}Recipe catalog{% endif %}</h1>
+    <p class="muted">
+      {% if active_category %}{{ active_category.description }}{% else %}Browse all recipes or narrow them down by category, time and rating.{% endif %}
+    </p>
+
+    <nav class="category-pills" aria-label="Categories">
+      <a href="{% url 'recipes:catalog' %}" class="pill{% if not filters.category %} is-active{% endif %}">All</a>
+      {% for category in categories %}
+        <a href="?category={{ category.slug }}" class="pill{% if filters.category == category.slug %} is-active{% endif %}">
+          {{ category.name }} <span class="pill-count">{{ category.recipe_count }}</span>
+        </a>
+      {% endfor %}
+    </nav>
+  </div>
+</section>
+
+<div class="container catalog-layout">
+  <aside class="filters" aria-label="Filters">
+    <form method="get" class="filter-form">
+      <h2 class="filters-title">Filters</h2>
+      {% for field in form %}
+        <div class="form-field">
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+        </div>
+      {% endfor %}
+      <button type="submit" class="btn btn-primary btn-block">Apply filters</button>
+      {% if filters.is_active %}
+        <a class="btn btn-ghost btn-block" href="{% url 'recipes:catalog' %}">Clear filters</a>
+      {% endif %}
+    </form>
+  </aside>
+
+  <section class="catalog-results" aria-live="polite">
+    <p class="results-count">
+      {{ page_obj.paginator.count }} recipe{{ page_obj.paginator.count|pluralize }} found
+    </p>
+    {% if page_obj.object_list %}
+      <div class="recipe-grid">
+        {% for recipe in page_obj %}
+          {% include "partials/recipe_card.html" %}
+        {% endfor %}
+      </div>
+      {% include "partials/pagination.html" %}
+    {% else %}
+      <div class="empty-state">
+        <p>No recipes match these filters.</p>
+        <a class="btn btn-primary" href="{% url 'recipes:catalog' %}">Show all recipes</a>
+      </div>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

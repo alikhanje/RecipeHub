@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+{% load recipehub_tags %}
+
+{% block title %}{{ recipe.title }} - RecipeHub{% endblock %}
+{% block meta_description %}{{ recipe.description|truncatechars:150 }}{% endblock %}
+
+{% block content %}
+<article class="recipe-detail">
+  <header class="container recipe-hero">
+    <div class="recipe-hero-image">
+      <img src="{{ recipe.image_src }}" data-fallback="{{ recipe.placeholder_src }}" alt="{{ recipe.title }}" width="800" height="600">
+    </div>
+    <div class="recipe-hero-info">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="{% url 'recipes:catalog' %}">Recipes</a> /
+        <a href="{% url 'recipes:catalog' %}?category={{ recipe.category.slug }}">{{ recipe.category.name }}</a>
+      </nav>
+      <h1 class="recipe-title">{{ recipe.title }}</h1>
+      <div class="recipe-rating">
+        {% star_rating recipe.average_rating recipe.rating_count "lg" %}
+        <a href="#reviews" class="muted">Read reviews</a>
+      </div>
+      <form method="post" action="{% url 'users:favorite_toggle' recipe.slug %}" class="favorite-form" data-favorite-form>
+        {% csrf_token %}
+        <button type="submit" class="btn favorite-btn{% if is_favorite %} is-saved{% endif %}" aria-pressed="{{ is_favorite|yesno:'true,false' }}">
+          <span class="favorite-icon" aria-hidden="true">{% if is_favorite %}&#9829;{% else %}&#9825;{% endif %}</span>
+          <span class="favorite-label">{% if is_favorite %}Saved to favorites{% else %}Save to favorites{% endif %}</span>
+        </button>
+      </form>
+      <p class="recipe-description">{{ recipe.description }}</p>
+
+      <dl class="recipe-facts">
+        <div><dt>Prep</dt><dd>{{ recipe.prep_time_minutes|minutes }}</dd></div>
+        <div><dt>Cook</dt><dd>{{ recipe.cook_time_minutes|minutes }}</dd></div>
+        <div><dt>Total</dt><dd>{{ recipe.total_time_minutes|minutes }}</dd></div>
+        <div><dt>Servings</dt><dd>{{ recipe.servings }}</dd></div>
+        <div><dt>Difficulty</dt><dd>{{ recipe.get_difficulty_display }}</dd></div>
+        <div><dt>Category</dt><dd>{{ recipe.category.name }}</dd></div>
+      </dl>
+    </div>
+  </header>
+
+  <div class="container recipe-body">
+    <section class="recipe-ingredients card" aria-labelledby="ingredients-heading">
+      <h2 id="ingredients-heading">Ingredients</h2>
+      <p class="muted">For {{ recipe.servings }} serving{{ recipe.servings|pluralize }}</p>
+      <ul class="ingredient-list">
+        {% for line in ingredients %}
+          <li>
+            <span class="ingredient-qty">{{ line.quantity_display }}</span>
+            <span class="ingredient-name">
+              {{ line.ingredient.name|capfirst }}{% if line.note %}<span class="muted">, {{ line.note }}</span>{% endif %}
+              {% if line.is_optional %}<span class="tag">optional</span>{% endif %}
+            </span>
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <section class="recipe-steps" aria-labelledby="steps-heading">
+      <h2 id="steps-heading">Instructions</h2>
+      <ol class="step-list">
+        {% for step in steps %}
+          <li><span class="step-number" aria-hidden="true">{{ step.order }}</span><p>{{ step.instruction }}</p></li>
+        {% endfor %}
+      </ol>
+    </section>
+  </div>
+
+  <section class="container recipe-reviews" id="reviews" aria-labelledby="reviews-heading">
+    <h2 id="reviews-heading">Reviews <span class="muted">({{ recipe.rating_count }})</span></h2>
+
+    {% if user.is_authenticated %}
+      <form method="post" action="{% url 'reviews:submit' recipe.slug %}" class="review-form card">
+        {% csrf_token %}
+        <h3>{% if user_review %}Your review{% else %}Rate this recipe{% endif %}</h3>
+        <fieldset class="star-input">
+          <legend class="visually-hidden">Your rating</legend>
+          {% for choice in review_form.rating %}
+            <input type="radio" name="{{ choice.data.name }}" value="{{ choice.data.value }}" id="{{ choice.id_for_label }}"
+              {% if choice.data.selected %}checked{% endif %} required>
+            <label for="{{ choice.id_for_label }}" title="{{ choice.choice_label }}">
+              <span class="visually-hidden">{{ choice.choice_label }}</span>&#9733;
+            </label>
+          {% endfor %}
+        </fieldset>
+        {% include "partials/form_field.html" with field=review_form.comment %}
+        <div class="review-form-actions">
+          <button type="submit" class="btn btn-primary">{% if user_review %}Update review{% else %}Submit review{% endif %}</button>
+        </div>
+      </form>
+      {% if user_review %}
+        <form method="post" action="{% url 'reviews:delete' recipe.slug %}" class="review-delete">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-ghost btn-sm">Delete my review</button>
+        </form>
+      {% endif %}
+    {% else %}
+      <div class="review-login card">
+        <p><a href="{% url 'users:login' %}?next={{ request.path|urlencode }}">Log in</a> or
+           <a href="{% url 'users:signup' %}?next={{ request.path|urlencode }}">create an account</a> to rate this recipe and leave a review.</p>
+      </div>
+    {% endif %}
+
+    {% if reviews %}
+      <ul class="review-list">
+        {% for review in reviews %}
+          <li class="review card{% if review.user_id == user.pk %} is-own{% endif %}">
+            <div class="review-head">
+              <strong>{{ review.user.username }}</strong>{% if review.user_id == user.pk %} <span class="tag">you</span>{% endif %}
+              {% star_rating review.rating None "sm" %}
+              <time class="muted" datetime="{{ review.created_at|date:'c' }}">{{ review.created_at|date:"M j, Y" }}</time>
+            </div>
+            {% if review.comment %}<p>{{ review.comment }}</p>{% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="muted">No reviews yet.</p>
+    {% endif %}
+  </section>
+
+  {% if related %}
+  <section class="container related" aria-labelledby="related-heading">
+    <h2 id="related-heading">More {{ recipe.category.name|lower }}</h2>
+    <div class="recipe-grid">
+      {% for recipe in related %}
+        {% include "partials/recipe_card.html" %}
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+</article>
+{% endblock %}

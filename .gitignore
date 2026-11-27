@@ -1,0 +1,25 @@
+# Python / virtual environment
+.venv/
+__pycache__/
+*.pyc
+
+# Local configuration and data (never commit secrets or the local database)
+.env
+db.sqlite3
+media/
+staticfiles/
+
+# Test and analysis output
+.pytest_cache/
+.coverage
+htmlcov/
+bandit-report.*
+
+# Editor / tool settings (personal, not part of the project)
+.claude/
+.idea/
+.vscode/
+
+# Operating system files
+.DS_Store
+Thumbs.db

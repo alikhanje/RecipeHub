@@ -1,0 +1,21 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.5, pytest-9.2.0, pluggy-1.7.0
+django: version: 6.1.3, settings: config.settings (from ini)
+rootdir: C:\Users\User\Desktop\cookingsite
+configfile: pyproject.toml
+testpaths: tests
+plugins: cov-7.1.0, django-4.14.0
+collected 355 items
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.14.5-final-0 _______________
+Name                               Stmts   Miss  Cover   Missing
+----------------------------------------------------------------
+apps\core\repositories.py             20      1    95%   36
+apps\ingredients\repositories.py      22      1    95%   16
+apps\recipes\adapters.py             170      1    99%   140
+apps\users\throttling.py              27      2    93%   45-46
+config\settings.py                    70      5    93%   55-60, 143-156
+----------------------------------------------------------------
+TOTAL                               1610     10    99%
+63 files skipped due to complete coverage.
+============================ 355 passed in 10.09s =============================

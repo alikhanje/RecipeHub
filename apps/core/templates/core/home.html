@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% load static recipehub_tags %}
+
+{% block title %}RecipeHub - Cook with what you have{% endblock %}
+
+{% block content %}
+
+{# 1. Hero: welcome + ingredient search ------------------------------------- #}
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="hero-text">
+      <p class="eyebrow">Smart cooking website</p>
+      <h1 class="hero-title">Discover recipes you can cook <span class="accent">today</span>.</h1>
+      <p class="hero-lead">
+        Tell us what's in your fridge and we'll find dishes you can make right now,
+        or browse the community's favourite recipes.
+      </p>
+
+      <form method="get" action="{% url 'recommendations:ingredient_search' %}" class="hero-search card" id="hero-ingredient-search">
+        <label for="hero-ingredients" class="hero-search-label">What ingredients do you have?</label>
+        <div class="chips-input" data-suggest-url="{% url 'ingredients:suggest' %}" data-target="hero-ingredients">
+          <textarea id="hero-ingredients" name="ingredients" rows="1" maxlength="500"
+            placeholder="e.g. eggs, milk, flour"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg hero-search-btn">Find recipes</button>
+      </form>
+
+      <p class="hero-alt">
+        Know what you want?
+        <a href="{% url 'recipes:search' %}">Search by name</a> or
+        <a href="{% url 'recipes:catalog' %}">browse all {{ categories|length }} categories</a>.
+      </p>
+    </div>
+
+    {% if hero_recipes %}
+    <div class="hero-collage" aria-hidden="true">
+      {% for recipe in hero_recipes %}
+        <img class="hero-photo hero-photo-{{ forloop.counter }}" src="{{ recipe.image_src }}"
+             data-fallback="{{ recipe.placeholder_src }}" alt="" width="360" height="360">
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+{# 2. Popular recipes -------------------------------------------------------- #}
+<section class="section" aria-labelledby="popular-heading">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <h2 id="popular-heading">Popular recipes</h2>
+        <p class="muted">The highest-rated dishes in our community.</p>
+      </div>
+      <a href="{% url 'recipes:catalog' %}?sort=popular" class="btn btn-ghost">View all &rarr;</a>
+    </div>
+    {% if popular_recipes %}
+      <div class="recipe-grid">
+        {% for recipe in popular_recipes %}
+          {% include "partials/recipe_card.html" %}
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state"><p>No rated recipes yet. Be the first to rate one!</p></div>
+    {% endif %}
+  </div>
+</section>
+
+{# 3. Food categories ---------------------------------------------------------- #}
+<section class="section section-cream" aria-labelledby="categories-heading">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <h2 id="categories-heading">Food categories</h2>
+        <p class="muted">From quick breakfasts to show-stopping desserts.</p>
+      </div>
+    </div>
+    <div class="category-grid">
+      {% for category in categories %}
+        <a class="category-tile" href="{% url 'recipes:catalog' %}?category={{ category.slug }}">
+          <img src="{{ category.cover_src }}" data-fallback="{{ category.placeholder_src }}"
+               alt="" loading="lazy" width="400" height="300">
+          <span class="category-tile-text">
+            <strong>{{ category.name }}</strong>
+            <span>{{ category.recipe_count }} recipe{{ category.recipe_count|pluralize }}</span>
+          </span>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{# 4. Find recipes by ingredients ------------------------------------------------ #}
+<section class="section" aria-labelledby="ingredients-heading">
+  <div class="container ingredient-feature">
+    <div class="ingredient-feature-text">
+      <p class="eyebrow">Cook with what you have</p>
+      <h2 id="ingredients-heading">Find recipes by ingredients</h2>
+      <p class="muted">No more wasted food or extra trips to the shop. Our matching engine compares
+        your ingredients with every recipe and tells you exactly what's missing.</p>
+      <ol class="how-it-works">
+        <li><span class="how-step">1</span><div><strong>Add your ingredients</strong><p class="muted">Type what's in your fridge &mdash; suggestions help you along.</p></div></li>
+        <li><span class="how-step">2</span><div><strong>Choose how strict to be</strong><p class="muted">Exact, partial or best match &mdash; your call.</p></div></li>
+        <li><span class="how-step">3</span><div><strong>Cook!</strong><p class="muted">See the match percentage and the few items you still need.</p></div></li>
+      </ol>
+      <a href="{% url 'recommendations:ingredient_search' %}" class="btn btn-primary btn-lg">Open ingredient search</a>
+    </div>
+
+    <div class="quick-sets card">
+      <h3>Try a quick start</h3>
+      <p class="muted">One click &mdash; we'll fill in the ingredients for you.</p>
+      <ul>
+        {% for set in quick_sets %}
+          <li>
+            <a href="{% url 'recommendations:ingredient_search' %}?ingredients={{ set.ingredients|urlencode }}&amp;strategy=best">
+              <strong>{{ set.label }}</strong>
+              <span class="muted">{{ set.ingredients }}</span>
+              <span class="quick-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+      <p class="help-text">Salt, black pepper and water are always assumed.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/ingredient-input.js' %}" defer></script>
+{% endblock %}

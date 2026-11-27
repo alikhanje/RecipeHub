@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}My favorites - RecipeHub{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <div class="container">
+    <h1>My favorites</h1>
+    <p class="muted">Recipes you've saved, most recent first.</p>
+  </div>
+</section>
+
+<div class="container">
+  {% if recipes %}
+    <div class="recipe-grid">
+      {% for recipe in recipes %}
+        <div class="favorite-item">
+          {% include "partials/recipe_card.html" %}
+          <form method="post" action="{% url 'users:favorite_toggle' recipe.slug %}" class="favorite-remove">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{% url 'users:favorites' %}">
+            <button type="submit" class="btn btn-ghost btn-sm btn-block">Remove from favorites</button>
+          </form>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state">
+      <p>You haven't saved any recipes yet.</p>
+      <p class="muted">Tap &ldquo;Save&rdquo; on any recipe to keep it here.</p>
+      <a class="btn btn-primary" href="{% url 'recipes:catalog' %}">Browse recipes</a>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% load recipehub_tags %}
+<article class="recipe-card">
+  <a class="recipe-card-link" href="{% url 'recipes:detail' recipe.slug %}">
+    <div class="recipe-card-image">
+      <img src="{{ recipe.image_src }}" data-fallback="{{ recipe.placeholder_src }}" alt="{{ recipe.title }}" loading="lazy" width="400" height="300">
+      <span class="badge">{{ recipe.category.name }}</span>
+    </div>
+    <div class="recipe-card-body">
+      <h3 class="recipe-card-title">{{ recipe.title }}</h3>
+      <div class="recipe-card-meta">
+        {% star_rating recipe.average_rating recipe.rating_count "sm" %}
+        <span class="meta-time" title="Total time">&#9201; {{ recipe.total_time_minutes|minutes }}</span>
+      </div>
+    </div>
+  </a>
+</article>

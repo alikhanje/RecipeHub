@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Log in - RecipeHub{% endblock %}
+
+{% block content %}
+<section class="auth-page">
+  <div class="auth-card card">
+    <h1>Welcome back</h1>
+    <p class="muted">Log in to rate recipes, write reviews and save favorites.</p>
+
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {% if lockout_message %}
+        <div class="alert alert-error" role="alert">{{ lockout_message }}</div>
+      {% endif %}
+      {% if form.non_field_errors %}
+        <div class="alert alert-error">{% for error in form.non_field_errors %}{{ error }}{% endfor %}</div>
+      {% endif %}
+      {% for field in form %}{% include "partials/form_field.html" %}{% endfor %}
+      <input type="hidden" name="next" value="{{ next }}">
+      <button type="submit" class="btn btn-primary btn-block">Log in</button>
+    </form>
+
+    <p class="auth-switch">New to RecipeHub?
+      <a href="{% url 'users:signup' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Create an account</a>
+    </p>
+  </div>
+</section>
+{% endblock %}

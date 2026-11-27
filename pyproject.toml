@@ -1,0 +1,36 @@
+[project]
+name = "recipehub"
+version = "0.1.0"
+description = "RecipeHub - smart cooking website (university Design Patterns project)"
+requires-python = ">=3.12"
+
+# ---------------------------------------------------------------------------
+# pytest / pytest-django
+# ---------------------------------------------------------------------------
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings"
+python_files = ["test_*.py"]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = [
+    "unit: fast tests of a single class or function",
+    "integration: tests that exercise several layers together (HTTP -> view -> DB)",
+]
+
+# ---------------------------------------------------------------------------
+# Coverage - run with:  pytest --cov
+# ---------------------------------------------------------------------------
+[tool.coverage.run]
+source = ["apps", "config"]
+omit = ["*/migrations/*", "config/asgi.py", "config/wsgi.py"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+
+# ---------------------------------------------------------------------------
+# Bandit - static security analysis
+# Run with:  bandit -c pyproject.toml -r apps config
+# ---------------------------------------------------------------------------
+[tool.bandit]
+exclude_dirs = [".venv", "tests", "*/migrations"]

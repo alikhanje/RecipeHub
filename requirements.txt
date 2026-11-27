@@ -1,0 +1,13 @@
+# Runtime dependencies
+Django>=6.1,<6.2          # web framework + ORM
+Pillow>=12.0              # required by Django ImageField (recipe photos)
+python-dotenv>=1.0        # loads settings from a local .env file
+
+# Testing and security tooling
+pytest>=9.0               # test runner
+pytest-django>=4.11       # Django integration for pytest (test DB, client, fixtures)
+pytest-cov>=6.0           # test coverage report (which code the tests execute)
+bandit>=1.8               # static security analysis of Python code
+
+# Optional - only when switching to PostgreSQL:
+# psycopg[binary]>=3.2

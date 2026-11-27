@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% load static recipehub_tags %}
+
+{% block title %}What can I cook? - RecipeHub{% endblock %}
+
+{% block content %}
+<section class="page-header page-header-accent">
+  <div class="container">
+    <h1>What can I cook?</h1>
+    <p class="muted">Tell us what's in your kitchen and we'll find recipes that match, showing exactly what's missing.</p>
+
+    <form method="get" class="ingredient-form card" id="ingredient-search">
+      <div class="form-field">
+        <label for="{{ form.ingredients.id_for_label }}">{{ form.ingredients.label }}</label>
+        <div class="chips-input" data-suggest-url="{% url 'ingredients:suggest' %}" data-target="{{ form.ingredients.id_for_label }}">
+          {{ form.ingredients }}
+        </div>
+        <p class="help-text">{{ form.ingredients.help_text }}</p>
+        {% if form.ingredients.errors %}<p class="form-error">{{ form.ingredients.errors|first }}</p>{% endif %}
+      </div>
+
+      <fieldset class="strategy-options">
+        <legend>{{ form.strategy.label }}</legend>
+        {% for strategy in form.strategies %}
+          <label class="strategy-option">
+            <input type="radio" name="strategy" value="{{ strategy.key }}"
+              {% if form.strategy.value == strategy.key or not form.strategy.value and form.strategy.initial == strategy.key %}checked{% endif %}>
+            <span><strong>{{ strategy.label }}</strong><span class="muted">{{ strategy.description }}</span></span>
+          </label>
+        {% endfor %}
+      </fieldset>
+
+      <button type="submit" class="btn btn-primary btn-lg">Find recipes</button>
+      {% if staples %}
+        <p class="help-text">We assume you already have {{ staples|join:", " }}.</p>
+      {% endif %}
+    </form>
+  </div>
+</section>
+
+{% if result %}
+<section class="container ingredient-results" aria-live="polite">
+  {% if result.recognized %}
+    <p class="recognized">
+      Searching with:
+      {% for name in result.recognized %}<span class="chip chip-static">{{ name }}</span>{% endfor %}
+    </p>
+  {% endif %}
+  {% if result.unknown %}
+    <p class="alert alert-warning">We don't know these ingredients yet: {{ result.unknown|join:", " }}.</p>
+  {% endif %}
+
+  <h2>{{ result.strategy.label }}: {{ result.matches|length }} recipe{{ result.matches|length|pluralize }}</h2>
+
+  {% if result.matches %}
+    <div class="match-list">
+      {% for match in result.matches %}
+        {% with recipe=match.recipe %}
+        <article class="match-card card">
+          <a href="{% url 'recipes:detail' recipe.slug %}" class="match-image">
+            <img src="{{ recipe.image_src }}" data-fallback="{{ recipe.placeholder_src }}" alt="{{ recipe.title }}" loading="lazy" width="240" height="180">
+          </a>
+          <div class="match-body">
+            <div class="match-head">
+              <h3><a href="{% url 'recipes:detail' recipe.slug %}">{{ recipe.title }}</a></h3>
+              <span class="badge badge-soft">{{ recipe.category.name }}</span>
+            </div>
+            <div class="match-meter" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ match.match_percent }}" aria-label="Ingredient match">
+              <span class="match-meter-bar" data-fill="{{ match.match_percent|fill_step }}"></span>
+            </div>
+            <p class="match-percent"><strong>{{ match.match_percent }}% match</strong>
+              <span class="muted">&middot; {{ match.matched_required_count }} of {{ match.required_count }} main ingredients</span></p>
+            {% if match.matched %}
+              <p class="match-have"><span class="label">You have:</span> {{ match.matched|join:", " }}</p>
+            {% endif %}
+            {% if match.missing %}
+              <p class="match-missing"><span class="label">Missing:</span> {{ match.missing|join:", " }}</p>
+            {% else %}
+              <p class="match-complete">&#10003; You have everything you need!</p>
+            {% endif %}
+          </div>
+        </article>
+        {% endwith %}
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state">
+      {% if result.recognized %}
+        <p>No recipes found with this matching mode.</p>
+        {% if result.strategy.key != "best" %}
+          <a class="btn btn-primary" href="?ingredients={{ form.ingredients.value|urlencode }}&amp;strategy=best">Try Best match</a>
+        {% endif %}
+      {% else %}
+        <p>None of the ingredients you entered are in our recipe collection yet.</p>
+      {% endif %}
+    </div>
+  {% endif %}
+</section>
+{% endif %}
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/ingredient-input.js' %}" defer></script>
+{% endblock %}

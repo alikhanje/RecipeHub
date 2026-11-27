@@ -1,0 +1,6 @@
+<span class="rating rating-{{ size }}">
+  <span class="stars" data-fill="{{ percent }}" role="img" aria-label="Rated {{ rating|floatformat:1 }} out of 5"></span>
+  {% if count is not None %}
+    <span class="rating-text">{% if count %}{{ rating|floatformat:1 }} <span class="muted">({{ count }})</span>{% else %}<span class="muted">No ratings yet</span>{% endif %}</span>
+  {% endif %}
+</span>

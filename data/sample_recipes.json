@@ -1,0 +1,1393 @@
+{
+  "categories": [
+    {"slug": "main-courses", "name": "Main Courses", "description": "Hearty dishes for lunch and dinner.", "display_order": 1},
+    {"slug": "soups", "name": "Soups", "description": "Warm, comforting bowls for every season.", "display_order": 2},
+    {"slug": "salads", "name": "Salads", "description": "Fresh, crisp and colourful.", "display_order": 3},
+    {"slug": "appetizers", "name": "Appetizers", "description": "Small bites to start the meal.", "display_order": 4},
+    {"slug": "desserts", "name": "Desserts", "description": "Sweet treats and bakes.", "display_order": 5},
+    {"slug": "breakfast", "name": "Breakfast", "description": "Good mornings start here.", "display_order": 6}
+  ],
+  "image_credits": "Recipe photos: Unsplash (https://unsplash.com), free to use under the Unsplash License.",
+  "staples": ["salt", "black pepper", "water"],
+  "sample_users": ["maria", "james", "olena", "li", "sofia"],
+  "review_comments": {
+    "5": ["Absolutely delicious, will make it again!", "Now a family favourite.", "Perfect recipe with clear steps."],
+    "4": ["Very good - I added a little more seasoning.", "Tasty and easy to follow."],
+    "3": ["Decent, but it needed some tweaking.", "Okay result, took longer than stated."],
+    "2": ["Not quite to my taste."],
+    "1": ["Did not work out for me."]
+  },
+  "recipes": [
+    {
+      "title": "Creamy Garlic Chicken Pasta",
+      "image_url": "https://images.unsplash.com/photo-1608219992759-8d74ed8d76eb?auto=format&fit=crop&w=1200&q=80",
+      "category": "main-courses",
+      "description": "Tender chicken and pasta in a silky garlic and parmesan cream sauce, ready in half an hour.",
+      "prep_time": 10, "cook_time": 20, "servings": 4, "difficulty": "easy",
+      "ingredients": [
+        {"name": "pasta", "quantity": 300, "unit": "g"},
+        {"name": "chicken breast", "quantity": 400, "unit": "g", "note": "cut into strips"},
+        {"name": "garlic", "quantity": 4, "unit": "clove", "note": "minced"},
+        {"name": "heavy cream", "quantity": 200, "unit": "ml"},
+        {"name": "parmesan", "quantity": 50, "unit": "g", "note": "grated"},
+        {"name": "butter", "quantity": 1, "unit": "tbsp"},
+        {"name": "olive oil", "quantity": 1, "unit": "tbsp"},
+        {"name": "salt"},
+        {"name": "black pepper"},
+        {"name": "parsley", "quantity": 2, "unit": "tbsp", "note": "chopped", "optional": true}
+      ],
+      "steps": [
+        "Cook the pasta in salted boiling water until al dente, then drain, reserving half a cup of the cooking water.",
+        "Season the chicken with salt and pepper. Heat the olive oil in a large pan and cook the chicken for 6-7 minutes until golden and cooked through. Set aside.",
+        "Melt the butter in the same pan and fry the garlic for 1 minute until fragrant.",
+        "Pour in the cream, bring to a gentle simmer and stir in the parmesan until the sauce is smooth.",
+        "Return the chicken, add the pasta and toss, loosening with a splash of pasta water if needed. Garnish with parsley."
+      ],
+      "sample_ratings": [5, 5, 4, 5, 4]
+    },
+    {
+      "title": "Beef Stir-Fry with Vegetables",
+      "image_url": "https://images.unsplash.com/photo-1760504526069-ff0f8bf6e4ca?auto=format&fit=crop&w=1200&q=80",
+      "category": "main-courses",
+      "description": "A quick, colourful stir-fry of beef strips, crisp vegetables and a savoury ginger-soy sauce, served over rice.",
+      "prep_time": 15, "cook_time": 15, "servings": 4, "difficulty": "medium",
+      "ingredients": [
+        {"name": "beef sirloin", "quantity": 400, "unit": "g", "note": "thinly sliced"},
+        {"name": "bell pepper", "quantity": 2, "unit": "pcs", "note": "sliced"},
+        {"name": "broccoli", "quantity": 200, "unit": "g", "note": "small florets"},
+        {"name": "carrot", "quantity": 1, "unit": "pcs", "note": "julienned"},
+        {"name": "soy sauce", "quantity": 3, "unit": "tbsp"},
+        {"name": "garlic", "quantity": 2, "unit": "clove", "note": "minced"},
+        {"name": "ginger", "quantity": 1, "unit": "tbsp", "note": "grated"},
+        {"name": "vegetable oil", "quantity": 2, "unit": "tbsp"},
+        {"name": "rice", "quantity": 250, "unit": "g"}
+      ],
+      "steps": [
+        "Cook the rice according to the packet instructions and keep warm.",
+        "Heat 1 tablespoon of oil in a wok over high heat and sear the beef in batches for 1-2 minutes. Remove from the wok.",
+        "Add the remaining oil, then the carrot and broccoli, and stir-fry for 3 minutes.",
+        "Add the bell pepper, garlic and ginger and cook for another 2 minutes.",
+        "Return the beef, pour in the soy sauce and toss for 1 minute until glossy. Serve over the rice."
+      ],
+      "sample_ratings": [4, 5, 4]
+    },
+    {
+      "title": "Lemon Herb Baked Salmon",
+      "image_url": "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=1200&q=80",
+      "category": "main-courses",
+      "description": "Juicy oven-baked salmon with lemon, garlic and dill, served with crispy roasted potatoes.",
+      "prep_time": 15, "cook_time": 35, "servings": 4, "difficulty": "easy",
+      "ingredients": [
+        {"name": "salmon fillet", "quantity": 4, "unit": "pcs"},
+        {"name": "potato", "quantity": 600, "unit": "g", "note": "cut into wedges"},
+        {"name": "lemon", "quantity": 1, "unit": "pcs"},
+        {"name": "garlic", "quantity": 2, "unit": "clove", "note": "minced"},
+        {"name": "olive oil", "quantity": 3, "unit": "tbsp"},
+        {"name": "dill", "quantity": 2, "unit": "tbsp", "note": "chopped"},
+        {"name": "salt"},
+        {"name": "black pepper"}
+      ],
+      "steps": [
+        "Preheat the oven to 200 °C. Toss the potatoes with 2 tablespoons of olive oil, salt and pepper and roast for 15 minutes.",
+        "Mix the remaining oil with the garlic, dill, the zest of the lemon and a squeeze of its juice.",
+        "Push the potatoes to the sides of the tray, lay the salmon in the middle and spoon the herb mixture over it.",
+        "Bake for 15-20 minutes until the salmon flakes easily. Serve with lemon wedges."
+      ],
+      "sample_ratings": [5, 4, 5, 5]
+    },
+    {
+      "title": "Mushroom and Pea Risotto",
+      "image_url": "https://images.unsplash.com/photo-1572424075298-e17403e6f3bf?auto=format&fit=crop&w=1200&q=80",
+      "category": "main-courses",
+      "description": "Creamy Italian-style risotto with golden mushrooms, sweet peas and parmesan.",
+      "prep_time": 10, "cook_time": 30, "servings": 4, "difficulty": "medium",
+      "ingredients": [
+        {"name": "rice", "quantity": 300, "unit": "g", "note": "arborio"},
+        {"name": "vegetable broth", "quantity": 1, "unit": "l", "note": "kept hot"},
+        {"name": "mushrooms", "quantity": 250, "unit": "g", "note": "sliced"},
+        {"name": "peas", "quantity": 100, "unit": "g"},
+        {"name": "onion", "quantity": 1, "unit": "pcs", "note": "finely chopped"},
+        {"name": "garlic", "quantity": 2, "unit": "clove", "note": "minced"},
+        {"name": "parmesan", "quantity": 40, "unit": "g", "note": "grated"},
+        {"name": "butter", "quantity": 2, "unit": "tbsp"},
+        {"name": "olive oil", "quantity": 1, "unit": "tbsp"},
+        {"name": "salt"}
+      ],
+      "steps": [
+        "Fry the mushrooms in the olive oil until golden, then set aside.",
+        "Melt half the butter in a wide pan and soften the onion and garlic for 5 minutes.",
+        "Add the rice and stir for 1 minute until the grains are coated.",
+        "Add the hot broth one ladle at a time, stirring until each addition is absorbed, for about 18-20 minutes.",
+        "Stir in the peas, mushrooms, parmesan and remaining butter. Season with salt and rest for 2 minutes before serving."
+      ],
+      "sample_ratings": [4, 3, 4]
+    },
+    {
+      "title": "Classic Tomato Soup",
+      "image_url": "https://images.unsplash.com/photo-1762647420988-5080acf33988?auto=format&fit=crop&w=1200&q=80",
+      "category": "soups",
+      "description": "Velvety soup made from ripe tomatoes, onion and garlic - perfect with a slice of crusty bread.",
+      "prep_time": 10, "cook_time": 30, "servings": 4, "difficulty": "easy",
+      "ingredients": [
+        {"name": "tomato", "quantity": 1, "unit": "kg", "note": "roughly chopped"},
+        {"name": "onion", "quantity": 1, "unit": "pcs", "note": "chopped"},
+        {"name": "garlic", "quantity": 2, "unit": "clove"},
+        {"name": "vegetable broth", "quantity": 500, "unit": "ml"},
+        {"name": "olive oil", "quantity": 2, "unit": "tbsp"},
+        {"name": "sugar", "quantity": 1, "unit": "tsp"},
+        {"name": "salt"},
+        {"name": "black pepper"},
+        {"name": "heavy cream", "quantity": 50, "unit": "ml", "optional": true},
+        {"name": "basil", "quantity": 1, "unit": "handful", "optional": true}
+      ],
+      "steps": [
+        "Heat the olive oil in a pot and cook the onion for 5 minutes until soft. Add the garlic for 1 more minute.",
+        "Add the tomatoes, sugar and broth. Bring to the boil, then simmer for 20 minutes.",
+        "Blend until smooth and season with salt and pepper.",
+        "Stir in the cream if using and serve topped with fresh basil."
+      ],
+      "sample_ratings": [4, 5, 4, 4]
+    },
+    {
+      "title": "Chicken Noodle Soup",
+      "image_url": "https://images.unsplash.com/photo-1612966948332-81d747414a8f?auto=format&fit=crop&w=1200&q=80",
+      "category": "soups",
+      "description": "The ultimate comfort food: a clear, golden broth with chicken, vegetables and soft noodles.",
+      "prep_time": 15, "cook_time": 35, "servings": 6, "difficulty": "easy",
+      "ingredients": [
+        {"name": "chicken breast", "quantity": 300, "unit": "g"},
+        {"name": "chicken broth", "quantity": 1.5, "unit": "l"},
+        {"name": "noodles", "quantity": 150, "unit": "g"},
+        {"name": "carrot", "quantity": 2, "unit": "pcs", "note": "sliced"},
+        {"name": "celery", "quantity": 2, "unit": "pcs", "note": "sliced"},
+        {"name": "onion", "quantity": 1, "unit": "pcs", "note": "chopped"},
+        {"name": "salt"},
+        {"name": "black pepper"},
+        {"name": "parsley", "quantity": 2, "unit": "tbsp", "note": "chopped", "optional": true}
+      ],
+      "steps": [
+        "Bring the broth to a simmer, add the whole chicken breast and poach for 15 minutes. Remove and shred with two forks.",
+        "Add the carrot, celery and onion to the broth and simmer for 10 minutes.",
+        "Add the noodles and cook for the time on the packet.",
+        "Return the chicken, season with salt and pepper, and finish with parsley."
+      ],
+      "sample_ratings": [5, 5, 4]
+    },
+    {
+      "title": "Ukrainian Borscht",
+      "image_url": "https://images.unsplash.com/photo-1780814303735-686588637714?auto=format&fit=crop&w=1200&q=80",
+      "category": "soups",
+      "description": "Traditional ruby-red beetroot soup with cabbage, potatoes and a dollop of sour cream.",
+      "prep_time": 25, "cook_time": 60, "servings": 6, "difficulty": "medium",
+      "ingredients": [
+        {"name": "beetroot", "quantity": 2, "unit": "pcs", "note": "grated"},
+        {"name": "potato", "quantity": 3, "unit": "pcs", "note": "diced"},
+        {"name": "cabbage", "quantity": 300, "unit": "g", "note": "shredded"},
+        {"name": "carrot", "quantity": 1, "unit": "pcs", "note": "grated"},
+        {"name": "onion", "quantity": 1, "unit": "pcs", "note": "chopped"},
+        {"name": "tomato paste", "quantity": 2, "unit": "tbsp"},
+        {"name": "garlic", "quantity": 2, "unit": "clove"},
+        {"name": "vegetable oil", "quantity": 2, "unit": "tbsp"},
+        {"name": "water", "quantity": 2, "unit": "l"},
+        {"name": "salt"},
+        {"name": "black pepper"},
+        {"name": "sour cream", "quantity": 6, "unit": "tbsp", "note": "to serve", "optional": true},
+        {"name": "dill", "quantity": 2, "unit": "tbsp", "note": "chopped", "optional": true}
+      ],
+      "steps": [
+        "Bring the water to the boil with a pinch of salt and add the potatoes. Cook for 10 minutes.",
+        "Meanwhile, fry the onion and carrot in the oil for 5 minutes, then add the beetroot and tomato paste and cook for 10 minutes more.",
+        "Add the cabbage to the pot and simmer for 10 minutes.",
+        "Stir in the beetroot mixture and simmer for 15 minutes. Add crushed garlic, season and let it rest for 15 minutes.",
+        "Serve with sour cream and fresh dill."
+      ],
+      "sample_ratings": [5, 5, 5, 4, 5]
+    },
+    {
+      "title": "Creamy Mushroom Soup",
+      "image_url": "https://images.unsplash.com/photo-1619860859762-0569749bc607?auto=format&fit=crop&w=1200&q=80",
+      "category": "soups",
+      "description": "Earthy mushrooms simmered with thyme and finished with cream for a rich, silky soup.",
+      "prep_time": 10, "cook_time": 30, "servings": 4, "difficulty": "easy",
+      "ingredients": [
+        {"name": "mushrooms", "quantity": 500, "unit": "g", "note": "sliced"},
+        {"name": "onion", "quantity": 1, "unit": "pcs", "note": "chopped"},
+        {"name": "garlic", "quantity": 2, "unit": "clove"},
+        {"name": "butter", "quantity": 2, "unit": "tbsp"},
+        {"name": "flour", "quantity": 2, "unit": "tbsp"},
+        {"name": "vegetable broth", "quantity": 750, "unit": "ml"},
+        {"name": "heavy cream", "quantity": 150, "unit": "ml"},
+        {"name": "salt"},
+        {"name": "black pepper"},
+        {"name": "thyme", "quantity": 1, "unit": "tsp", "optional": true}
+      ],
+      "steps": [
+        "Melt the butter in a pot and cook the onion for 5 minutes. Add the garlic and mushrooms and cook for 8 minutes.",
+        "Sprinkle in the flour and stir for 1 minute.",
+        "Gradually pour in the broth, add the thyme and simmer for 15 minutes.",
+        "Blend half of the soup, return it to the pot, stir in the cream and season to taste."
+      ],
+      "sample_ratings": [4, 4, 3]
+    },
+    {
+      "title": "Greek Salad",
+      "image_url": "https://images.unsplash.com/photo-1769481614068-47cfb4d1f125?auto=format&fit=crop&w=1200&q=80",
+      "category": "salads",
+      "description": "Juicy tomatoes, crunchy cucumber, olives and creamy feta dressed with olive oil and oregano.",
+      "prep_time": 15, "cook_time": 0, "servings": 4, "difficulty": "easy",
+      "ingredients": [
+        {"name": "tomato", "quantity": 3, "unit": "pcs", "note": "cut into wedges"},
+        {"name": "cucumber", "quantity": 1, "unit": "pcs", "note": "sliced"},
+        {"name": "red onion", "quantity": 0.5, "unit": "pcs", "note": "thinly sliced"},
+        {"name": "bell pepper", "quantity": 1, "unit": "pcs", "note": "sliced"},
+        {"name": "feta cheese", "quantity": 150, "unit": "g"},
+        {"name": "olives", "quantity": 80, "unit": "g"},
+        {"name": "olive oil", "quantity": 3, "unit": "tbsp"},
+        {"name": "oregano", "quantity": 1, "unit": "tsp", "note": "dried"},
+        {"name": "salt"}
+      ],
+      "steps": [
+        "Combine the tomato, cucumber, red onion and bell pepper in a large bowl.",
+        "Add the olives and season lightly with salt.",
+        "Place the feta on top as a block or in large crumbles.",
+        "Drizzle with olive oil, sprinkle with oregano and serve immediately."
+      ],
+      "sample_ratings": [5, 4, 5, 4]
+    },
+    {
+      "title": "Chicken Caesar Salad",
+      "image_url": "https://images.unsplash.com/photo-1782839577893-da9383e55c96?auto=format&fit=crop&w=1200&q=80",
+      "category": "salads",
+      "description": "Crisp romaine, grilled chicken, crunchy croutons and a tangy homemade Caesar dressing.",
+      "prep_time": 20, "cook_time": 15, "servings": 2, "difficulty": "medium",
+      "ingredients": [
+        {"name": "romaine lettuce", "quantity": 1, "unit": "pcs"},
+        {"name": "chicken breast", "quantity": 300, "unit": "g"},
+        {"name": "bread", "quantity": 2, "unit": "slice", "note": "cubed, for croutons"},
+        {"name": "parmesan", "quantity": 30, "unit": "g", "note": "shaved"},
+        {"name": "mayonnaise", "quantity": 3, "unit": "tbsp"},
+        {"name": "lemon", "quantity": 0.5, "unit": "pcs"},
+        {"name": "garlic", "quantity": 1, "unit": "clove", "note": "crushed"},
+        {"name": "olive oil", "quantity": 2, "unit": "tbsp"},
+        {"name": "salt"},
+        {"name": "black pepper"}
+      ],
+      "steps": [
+        "Season the chicken and grill or pan-fry it in 1 tablespoon of oil for 6 minutes per side. Rest, then slice.",
+        "Toss the bread cubes with the remaining oil and toast in a pan until golden.",
+        "Whisk the mayonnaise, lemon juice, garlic and half the parmesan into a dressing.",
+        "Tear the lettuce into a bowl, toss with the dressing and top with chicken, croutons and the remaining parmesan."
+      ],
+      "sample_ratings": [4, 4, 5]
+    },
+    {
+      "title": "Caprese Salad",
+      "image_url": "https://images.unsplash.com/photo-1769458313937-b5ad8f84942e?auto=format&fit=crop&w=1200&q=80",
+      "category": "salads",
+      "description": "Simple Italian salad of ripe tomatoes, fresh mozzarella and basil.",
+      "prep_time": 10, "cook_time": 0, "servings": 2, "difficulty": "easy",
+      "ingredients": [
+        {"name": "tomato", "quantity": 3, "unit": "pcs", "note": "sliced"},
+        {"name": "mozzarella", "quantity": 250, "unit": "g", "note": "sliced"},
+        {"name": "basil", "quantity": 1, "unit": "handful"},
+        {"name": "olive oil", "quantity": 2, "unit": "tbsp"},
+        {"name": "salt"},
+        {"name": "black pepper"},
+        {"name": "balsamic vinegar", "quantity": 1, "unit": "tbsp", "optional": true}
+      ],
+      "steps": [
+        "Arrange alternating slices of tomato and mozzarella on a plate.",
+        "Tuck basil leaves between the slices.",
+        "Drizzle with olive oil and balsamic vinegar, then season with salt and pepper."
+      ],
+      "sample_ratings": [5, 4]
+    },
+    {
+      "title": "Quinoa Avocado Salad",
+      "image_url": "https://images.unsplash.com/photo-1542814880-7e62cf14b7c8?auto=format&fit=crop&w=1200&q=80",
+      "category": "salads",
+      "description": "A filling, protein-rich salad with fluffy quinoa, creamy avocado and a zesty lemon dressing.",
+      "prep_time": 15, "cook_time": 15, "servings": 4, "difficulty": "easy",
+      "ingredients": [
+        {"name": "quinoa", "quantity": 150, "unit": "g", "note": "rinsed"},
+        {"name": "avocado", "quantity": 1, "unit": "pcs", "note": "diced"},
+        {"name": "cucumber", "quantity": 1, "unit": "pcs", "note": "diced"},
+        {"name": "tomato", "quantity": 2, "unit": "pcs", "note": "diced"},
+        {"name": "red onion", "quantity": 0.25, "unit": "pcs", "note": "finely chopped"},
+        {"name": "lemon", "quantity": 1, "unit": "pcs"},
+        {"name": "olive oil", "quantity": 2, "unit": "tbsp"},
+        {"name": "salt"},
+        {"name": "parsley", "quantity": 2, "unit": "tbsp", "note": "chopped", "optional": true}
+      ],
+      "steps": [
+        "Cook the quinoa in twice its volume of salted water for 12-15 minutes, then cool.",
+        "Whisk the lemon juice with the olive oil and a pinch of salt.",
+        "Combine the quinoa, avocado, cucumber, tomato and red onion.",
+        "Pour over the dressing, toss gently and top with parsley."
+      ],
+      "sample_ratings": [4, 4, 4]
+    },
+    {
+      "title": "Tomato Bruschetta",
+      "image_url": "https://images.unsplash.com/photo-1572695157366-5e585ab2b69f?auto=format&fit=crop&w=1200&q=80",
+      "category": "appetizers",
+      "description": "Toasted bread rubbed with garlic and topped with juicy tomatoes and fresh basil.",
+      "prep_time": 10, "cook_time": 5, "servings": 4, "difficulty": "easy",
+      "ingredients": [
+        {"name": "bread", "quantity": 8, "unit": "slice", "note": "baguette"},
+        {"name": "tomato", "quantity": 4, "unit": "pcs", "note": "diced"},
+        {"name": "garlic", "quantity": 2, "unit": "clove"},
+        {"name": "basil", "quantity": 1, "unit": "handful", "note": "chopped"},
+        {"name": "olive oil", "quantity": 3, "unit": "tbsp"},
+        {"name": "salt"},
+        {"name": "black pepper"}
+      ],
+      "steps": [
+        "Mix the tomato, basil, 2 tablespoons of olive oil, salt and pepper. Leave for 10 minutes.",
+        "Brush the bread with the remaining oil and toast until golden.",
+        "Rub each warm slice with a cut garlic clove.",
+        "Spoon the tomato mixture on top and serve immediately."
+      ],
+      "sample_ratings": [5, 4, 4, 5]
+    },
+    {
+      "title": "Cheesy Stuffed Mushrooms",
+      "image_url": "https://images.unsplash.com/photo-1640456604089-cc18763be2b5?auto=format&fit=crop&w=1200&q=80",
+      "category": "appetizers",
+      "description": "Bite-sized mushrooms filled with garlicky cream cheese and baked under a crispy crumb.",
+      "prep_time": 15, "cook_time": 20, "servings": 4, "difficulty": "easy",
+      "ingredients": [
+        {"name": "mushrooms", "quantity": 12, "unit": "pcs", "note": "large, stems removed"},
+        {"name": "cream cheese", "quantity": 100, "unit": "g"},
+        {"name": "parmesan", "quantity": 30, "unit": "g", "note": "grated"},
+        {"name": "garlic", "quantity": 2, "unit": "clove", "note": "minced"},
+        {"name": "breadcrumbs", "quantity": 3, "unit": "tbsp"},
+        {"name": "olive oil", "quantity": 1, "unit": "tbsp"},
+        {"name": "salt"},
+        {"name": "black pepper"},
+        {"name": "parsley", "quantity": 1, "unit": "tbsp", "note": "chopped", "optional": true}
+      ],
+      "steps": [
+        "Preheat the oven to 190 °C and place the mushroom caps on a lined tray.",
+        "Finely chop the stems and fry them with the garlic in the olive oil for 3 minutes.",
+        "Mix the fried stems with the cream cheese, half the parmesan, salt and pepper, and fill the caps.",
+        "Top with breadcrumbs and the remaining parmesan and bake for 15-20 minutes. Garnish with parsley."
+      ],
+      "sample_ratings": [4, 5]
+    },
+    {
+      "title": "Fresh Guacamole",
+      "image_url": "https://images.unsplash.com/photo-1680992071073-cb1696ba8d3e?auto=format&fit=crop&w=1200&q=80",
+      "category": "appetizers",
+      "description": "Chunky avocado dip with lime, onion and tomato - ready in ten minutes.",
+      "prep_time": 10, "cook_time": 0, "servings": 4, "difficulty": "easy",
+      "ingredients": [
+        {"name": "avocado", "quantity": 3, "unit": "pcs"},
+        {"name": "lime", "quantity": 1, "unit": "pcs"},
+        {"name": "red onion", "quantity": 0.25, "unit": "pcs", "note": "finely chopped"},
+        {"name": "tomato", "quantity": 1, "unit": "pcs", "note": "seeded and diced"},
+        {"name": "salt"},
+        {"name": "cilantro", "quantity": 2, "unit": "tbsp", "note": "chopped", "optional": true},
+        {"name": "chili pepper", "quantity": 1, "unit": "pcs", "note": "finely chopped", "optional": true}
+      ],
+      "steps": [
+        "Mash the avocados in a bowl, leaving some chunks.",
+        "Stir in the lime juice and a good pinch of salt.",
+        "Fold in the onion, tomato, cilantro and chili. Taste and adjust the seasoning."
+      ],
+      "sample_ratings": [5, 5, 4]
+    },
+    {
+      "title": "Cheese Quesadillas",
+      "image_url": "https://images.unsplash.com/photo-1673990349292-ed2dfa7988c9?auto=format&fit=crop&w=1200&q=80",
+      "category": "appetizers",
+      "description": "Golden, crispy tortillas filled with melted cheddar, peppers and onion.",
+      "prep_time": 10, "cook_time": 10, "servings": 4, "difficulty": "easy",
+      "ingredients": [
+        {"name": "tortilla", "quantity": 4, "unit": "pcs"},
+        {"name": "cheddar cheese", "quantity": 200, "unit": "g", "note": "grated"},
+        {"name": "bell pepper", "quantity": 1, "unit": "pcs", "note": "finely sliced"},
+        {"name": "onion", "quantity": 0.5, "unit": "pcs", "note": "finely sliced"},
+        {"name": "butter", "quantity": 1, "unit": "tbsp"},
+        {"name": "sour cream", "quantity": 4, "unit": "tbsp", "note": "to serve", "optional": true}
+      ],
+      "steps": [
+        "Soften the pepper and onion in half the butter for 4 minutes.",
+        "Sprinkle cheese over half of each tortilla, add the vegetables and fold.",
+        "Cook in the remaining butter for 2-3 minutes per side until golden and the cheese has melted.",
+        "Cut into wedges and serve with sour cream."
+      ],
+      "sample_ratings": [4, 3, 4]
+    },
+    {
+      "title": "Fudgy Chocolate Brownies",
+      "image_url": "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=1200&q=80",
+      "category": "desserts",
+      "description": "Rich, dense brownies with a crackly top and a gooey chocolate centre.",
+      "prep_time": 15, "cook_time": 25, "servings": 12, "difficulty": "easy",
+      "ingredients": [
+        {"name": "dark chocolate", "quantity": 200, "unit": "g"},
+        {"name": "butter", "quantity": 150, "unit": "g"},
+        {"name": "sugar", "quantity": 200, "unit": "g"},
+        {"name": "egg", "quantity": 3, "unit": "pcs"},
+        {"name": "flour", "quantity": 100, "unit": "g"},
+        {"name": "cocoa powder", "quantity": 30, "unit": "g"},
+        {"name": "vanilla extract", "quantity": 1, "unit": "tsp"},
+        {"name": "salt", "quantity": 1, "unit": "pinch"}
+      ],
+      "steps": [
+        "Preheat the oven to 180 °C and line a 20 cm square tin.",
+        "Melt the chocolate and butter together over low heat, then cool slightly.",
+        "Whisk the eggs, sugar and vanilla until pale, then fold in the chocolate mixture.",
+        "Sift in the flour, cocoa and salt and fold until just combined.",
+        "Bake for 22-25 minutes until the top is set but the centre is still soft. Cool before cutting."
+      ],
+      "sample_ratings": [5, 5, 5, 4]
+    },
+    {
+      "title": "Classic Apple Pie",
+      "image_url": "https://images.unsplash.com/photo-1535920527002-b35e96722eb9?auto=format&fit=crop&w=1200&q=80",
+      "category": "desserts",
+      "description": "Buttery double-crust pie filled with cinnamon-spiced apples.",
+      "prep_time": 40, "cook_time": 50, "servings": 8, "difficulty": "hard",
+      "ingredients": [
+        {"name": "flour", "quantity": 300, "unit": "g"},
+        {"name": "butter", "quantity": 200, "unit": "g", "note": "cold, cubed"},
+        {"name": "apple", "quantity": 6, "unit": "pcs", "note": "peeled and sliced"},
+        {"name": "sugar", "quantity": 150, "unit": "g"},
+        {"name": "cinnamon", "quantity": 2, "unit": "tsp"},
+        {"name": "egg", "quantity": 1, "unit": "pcs", "note": "beaten, for glazing"},
+        {"name": "lemon", "quantity": 0.5, "unit": "pcs"},
+        {"name": "water", "quantity": 4, "unit": "tbsp", "note": "ice cold"},
+        {"name": "salt", "quantity": 1, "unit": "pinch"}
+      ],
+      "steps": [
+        "Rub the butter into the flour and salt until it resembles breadcrumbs. Add the cold water, bring together into a dough and chill for 30 minutes.",
+        "Toss the apples with the sugar, cinnamon and lemon juice.",
+        "Preheat the oven to 200 °C. Roll out two-thirds of the dough and line a 23 cm pie dish.",
+        "Fill with the apples, cover with the remaining dough, seal the edges and cut a few steam holes.",
+        "Brush with beaten egg and bake for 45-50 minutes until golden. Cool for at least 30 minutes before slicing."
+      ],
+      "sample_ratings": [5, 4, 4]
+    },
+    {
+      "title": "Vanilla Panna Cotta",
+      "image_url": "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=1200&q=80",
+      "category": "desserts",
+      "description": "Silky Italian set cream flavoured with vanilla and served with fresh strawberries.",
+      "prep_time": 15, "cook_time": 10, "servings": 4, "difficulty": "medium",
+      "ingredients": [
+        {"name": "heavy cream", "quantity": 500, "unit": "ml"},
+        {"name": "milk", "quantity": 100, "unit": "ml"},
+        {"name": "sugar", "quantity": 70, "unit": "g"},
+        {"name": "gelatin", "quantity": 8, "unit": "g"},
+        {"name": "vanilla extract", "quantity": 1, "unit": "tsp"},
+        {"name": "strawberries", "quantity": 200, "unit": "g", "optional": true}
+      ],
+      "steps": [
+        "Soak the gelatin in a little cold water for 5 minutes.",
+        "Heat the cream, milk, sugar and vanilla until steaming but not boiling.",
+        "Remove from the heat, squeeze out the gelatin and stir it in until dissolved.",
+        "Pour into four glasses and chill for at least 4 hours. Serve with strawberries."
+      ],
+      "sample_ratings": []
+    },
+    {
+      "title": "Moist Banana Bread",
+      "image_url": "https://images.unsplash.com/photo-1632931057819-4eefffa8e007?auto=format&fit=crop&w=1200&q=80",
+      "category": "desserts",
+      "description": "A soft, fragrant loaf that turns overripe bananas into a treat.",
+      "prep_time": 15, "cook_time": 55, "servings": 10, "difficulty": "easy",
+      "ingredients": [
+        {"name": "banana", "quantity": 3, "unit": "pcs", "note": "very ripe, mashed"},
+        {"name": "flour", "quantity": 250, "unit": "g"},
+        {"name": "sugar", "quantity": 120, "unit": "g"},
+        {"name": "butter", "quantity": 100, "unit": "g", "note": "melted"},
+        {"name": "egg", "quantity": 2, "unit": "pcs"},
+        {"name": "baking soda", "quantity": 1, "unit": "tsp"},
+        {"name": "salt", "quantity": 1, "unit": "pinch"},
+        {"name": "walnuts", "quantity": 50, "unit": "g", "note": "chopped", "optional": true}
+      ],
+      "steps": [
+        "Preheat the oven to 175 °C and grease a loaf tin.",
+        "Mix the mashed bananas with the melted butter, sugar and eggs.",
+        "Stir in the flour, baking soda and salt until just combined, then fold in the walnuts.",
+        "Pour into the tin and bake for 50-55 minutes until a skewer comes out clean."
+      ],
+      "sample_ratings": [5, 4, 5]
+    },
+    {
+      "title": "Fluffy Pancakes",
+      "image_url": "https://images.unsplash.com/photo-1528207776546-365bb710ee93?auto=format&fit=crop&w=1200&q=80",
+      "category": "breakfast",
+      "description": "Thick, golden American-style pancakes - perfect with maple syrup and berries.",
+      "prep_time": 10, "cook_time": 15, "servings": 4, "difficulty": "easy",
+      "ingredients": [
+        {"name": "flour", "quantity": 200, "unit": "g"},
+        {"name": "milk", "quantity": 300, "unit": "ml"},
+        {"name": "egg", "quantity": 2, "unit": "pcs"},
+        {"name": "sugar", "quantity": 2, "unit": "tbsp"},
+        {"name": "baking powder", "quantity": 2, "unit": "tsp"},
+        {"name": "butter", "quantity": 30, "unit": "g", "note": "melted, plus extra for the pan"},
+        {"name": "salt", "quantity": 1, "unit": "pinch"},
+        {"name": "maple syrup", "quantity": 4, "unit": "tbsp", "note": "to serve", "optional": true}
+      ],
+      "steps": [
+        "Whisk the flour, sugar, baking powder and salt in a bowl.",
+        "In another bowl whisk the milk, eggs and melted butter, then pour into the dry ingredients and stir until just combined.",
+        "Heat a lightly buttered pan over medium heat and pour in a small ladle of batter.",
+        "Cook until bubbles appear on the surface, flip and cook for 1 more minute. Serve with maple syrup."
+      ],
+      "sample_ratings": [5, 5, 4, 5, 5]
+    },
+    {
+      "title": "Classic French Omelette",
+      "image_url": "https://images.unsplash.com/photo-1677844592730-ce9c936d8f1a?auto=format&fit=crop&w=1200&q=80",
+      "category": "breakfast",
+      "description": "A soft, buttery omelette that is ready in five minutes.",
+      "prep_time": 5, "cook_time": 5, "servings": 1, "difficulty": "medium",
+      "ingredients": [
+        {"name": "egg", "quantity": 3, "unit": "pcs"},
+        {"name": "milk", "quantity": 2, "unit": "tbsp"},
+        {"name": "butter", "quantity": 1, "unit": "tbsp"},
+        {"name": "salt"},
+        {"name": "black pepper"},
+        {"name": "cheddar cheese", "quantity": 30, "unit": "g", "note": "grated", "optional": true},
+        {"name": "chives", "quantity": 1, "unit": "tbsp", "note": "chopped", "optional": true}
+      ],
+      "steps": [
+        "Whisk the eggs with the milk, salt and pepper.",
+        "Melt the butter in a non-stick pan over medium heat until foaming.",
+        "Pour in the eggs and stir gently until they begin to set, then let the base set for a few seconds.",
+        "Add the cheese, fold the omelette in half and slide onto a plate. Sprinkle with chives."
+      ],
+      "sample_ratings": [4, 4]
+    },
+    {
+      "title": "Avocado Toast with Poached Egg",
+      "image_url": "https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=1200&q=80",
+      "category": "breakfast",
+      "description": "Crispy toast topped with lemony smashed avocado and a soft poached egg.",
+      "prep_time": 5, "cook_time": 10, "servings": 2, "difficulty": "easy",
+      "ingredients": [
+        {"name": "bread", "quantity": 2, "unit": "slice", "note": "sourdough"},
+        {"name": "avocado", "quantity": 1, "unit": "pcs"},
+        {"name": "egg", "quantity": 2, "unit": "pcs"},
+        {"name": "lemon", "quantity": 0.5, "unit": "pcs"},
+        {"name": "salt"},
+        {"name": "black pepper"},
+        {"name": "chili flakes", "quantity": 1, "unit": "pinch", "optional": true}
+      ],
+      "steps": [
+        "Toast the bread until golden and crisp.",
+        "Mash the avocado with lemon juice, salt and pepper.",
+        "Poach the eggs in gently simmering water for 3 minutes.",
+        "Spread the avocado on the toast, top with an egg and sprinkle with chili flakes."
+      ],
+      "sample_ratings": [4, 5, 4]
+    },
+    {
+      "title": "Berry Overnight Oats",
+      "image_url": "https://images.unsplash.com/photo-1490371475955-4cb3bfc72f71?auto=format&fit=crop&w=1200&q=80",
+      "category": "breakfast",
+      "description": "No-cook creamy oats prepared the night before - a healthy grab-and-go breakfast.",
+      "prep_time": 5, "cook_time": 0, "servings": 1, "difficulty": "easy",
+      "ingredients": [
+        {"name": "oats", "quantity": 80, "unit": "g"},
+        {"name": "milk", "quantity": 200, "unit": "ml"},
+        {"name": "greek yogurt", "quantity": 100, "unit": "g"},
+        {"name": "honey", "quantity": 1, "unit": "tbsp"},
+        {"name": "berries", "quantity": 80, "unit": "g"},
+        {"name": "chia seeds", "quantity": 1, "unit": "tbsp", "optional": true}
+      ],
+      "steps": [
+        "Stir the oats, milk, yogurt, honey and chia seeds together in a jar.",
+        "Cover and refrigerate overnight, or for at least 4 hours.",
+        "In the morning, stir, top with berries and enjoy cold."
+      ],
+      "sample_ratings": [4, 3, 4]
+    },
+    {
+      "title": "Chicken Tikka Masala",
+      "image_url": "https://images.unsplash.com/photo-1772730064970-a7b2735c93b9?auto=format&fit=crop&w=1200&q=80",
+      "category": "main-courses",
+      "description": "Tender marinated chicken in a rich, mildly spiced tomato and cream sauce - a curry-house classic.",
+      "prep_time": 20, "cook_time": 30, "servings": 4, "difficulty": "medium",
+      "ingredients": [
+        {"name": "chicken breast", "quantity": 600, "unit": "g", "note": "cut into chunks"},
+        {"name": "greek yogurt", "quantity": 150, "unit": "g"},
+        {"name": "garam masala", "quantity": 2, "unit": "tbsp"},
+        {"name": "onion", "quantity": 1, "unit": "pcs", "note": "chopped"},
+        {"name": "garlic", "quantity": 3, "unit": "clove", "note": "minced"},
+        {"name": "ginger", "quantity": 1, "unit": "tbsp", "note": "grated"},
+        {"name": "tomato", "quantity": 400, "unit": "g", "note": "chopped"},
+        {"name": "heavy cream", "quantity": 150, "unit": "ml"},
+        {"name": "vegetable oil", "quantity": 2, "unit": "tbsp"},
+        {"name": "rice", "quantity": 300, "unit": "g", "note": "to serve"},
+        {"name": "salt"},
+        {"name": "cilantro", "quantity": 2, "unit": "tbsp", "note": "chopped", "optional": true}
+      ],
+      "steps": [
+        "Mix the chicken with the yogurt, half the garam masala and a pinch of salt. Marinate for at least 15 minutes.",
+        "Sear the chicken in 1 tablespoon of oil in a hot pan until browned, then set aside.",
+        "Fry the onion in the remaining oil for 6 minutes, then add the garlic, ginger and remaining garam masala for 1 minute.",
+        "Add the tomatoes and simmer for 10 minutes, then blend until smooth.",
+        "Stir in the cream and the chicken and simmer for 10 minutes until cooked through. Meanwhile, cook the rice.",
+        "Garnish with cilantro and serve with the rice."
+      ],
+      "sample_ratings": [5, 5, 4, 5, 5]
+    },
+    {
+      "title": "Spaghetti Bolognese",
+      "image_url": "https://images.unsplash.com/photo-1761545832779-bc0b4290fc5e?auto=format&fit=crop&w=1200&q=80",
+      "category": "main-courses",
+      "description": "A slow-simmered beef and tomato ragu tossed with spaghetti and finished with parmesan.",
+      "prep_time": 15, "cook_time": 60, "servings": 4, "difficulty": "easy",
+      "ingredients": [
+        {"name": "pasta", "quantity": 400, "unit": "g", "note": "spaghetti"},
+        {"name": "ground beef", "quantity": 500, "unit": "g"},
+        {"name": "onion", "quantity": 1, "unit": "pcs", "note": "finely chopped"},
+        {"name": "carrot", "quantity": 1, "unit": "pcs", "note": "finely diced"},
+        {"name": "celery", "quantity": 1, "unit": "pcs", "note": "finely diced"},
+        {"name": "garlic", "quantity": 2, "unit": "clove", "note": "minced"},
+        {"name": "tomato paste", "quantity": 2, "unit": "tbsp"},
+        {"name": "tomato", "quantity": 800, "unit": "g", "note": "chopped"},
+        {"name": "olive oil", "quantity": 2, "unit": "tbsp"},
+        {"name": "salt"},
+        {"name": "black pepper"},
+        {"name": "parmesan", "quantity": 40, "unit": "g", "note": "grated", "optional": true}
+      ],
+      "steps": [
+        "Heat the olive oil and soften the onion, carrot and celery for 8 minutes.",
+        "Add the garlic and the beef and cook, breaking it up, until browned.",
+        "Stir in the tomato paste, then the tomatoes. Season and simmer gently for 45 minutes, stirring now and then.",
+        "Cook the spaghetti in salted boiling water until al dente and drain.",
+        "Serve the sauce over the spaghetti with grated parmesan."
+      ],
+      "sample_ratings": [5, 4, 5, 4]
+    },
+    {
+      "title": "Chana Masala",
+      "image_url": "https://images.unsplash.com/photo-1788602564560-9bcbf0f9acb6?auto=format&fit=crop&w=1200&q=80",
+      "category": "main-courses",
+      "description": "A hearty vegetarian curry of chickpeas simmered in a fragrant onion, tomato and spice sauce.",
+      "prep_time": 10, "cook_time": 25, "servings": 4, "difficulty": "easy",
+      "ingredients": [
+        {"name": "chickpeas", "quantity": 480, "unit": "g", "note": "cooked or canned, drained"},
+        {"name": "onion", "quantity": 1, "unit": "pcs", "note": "chopped"},
+        {"name": "garlic", "quantity": 3, "unit": "clove", "note": "minced"},
+        {"name": "ginger", "quantity": 1, "unit": "tbsp", "note": "grated"},
+        {"name": "tomato", "quantity": 3, "unit": "pcs", "note": "chopped"},
+        {"name": "garam masala", "quantity": 2, "unit": "tsp"},
+        {"name": "cumin", "quantity": 1, "unit": "tsp"},
+        {"name": "vegetable oil", "quantity": 2, "unit": "tbsp"},
+        {"name": "lemon", "quantity": 0.5, "unit": "pcs"},
+        {"name": "rice", "quantity": 250, "unit": "g", "note": "to serve"},
+        {"name": "salt"},
+        {"name": "cilantro", "quantity": 2, "unit": "tbsp", "note": "chopped", "optional": true}
+      ],
+      "steps": [
+        "Heat the oil and fry the cumin for 30 seconds, then add the onion and cook for 8 minutes until golden.",
+        "Add the garlic, ginger and garam masala and cook for 1 minute.",
+        "Add the tomatoes and cook for 5 minutes until they break down.",
+        "Stir in the chickpeas with a splash of water and simmer for 10 minutes. Meanwhile, cook the rice.",
+        "Finish with lemon juice, salt and cilantro, and serve with the rice."
+      ],
+      "sample_ratings": [4, 5, 4]
+    },
+    {
+      "title": "Rosemary Garlic Lamb Chops",
+      "image_url": "https://images.unsplash.com/photo-1766589152485-9aafd9812a19?auto=format&fit=crop&w=1200&q=80",
+      "category": "main-courses",
+      "description": "Juicy pan-seared lamb chops with garlic, rosemary and lemon - ready in under half an hour.",
+      "prep_time": 15, "cook_time": 10, "servings": 4, "difficulty": "medium",
+      "ingredients": [
+        {"name": "lamb chops", "quantity": 8, "unit": "pcs"},
+        {"name": "garlic", "quantity": 3, "unit": "clove", "note": "minced"},
+        {"name": "rosemary", "quantity": 2, "unit": "tbsp", "note": "chopped"},
+        {"name": "olive oil", "quantity": 3, "unit": "tbsp"},
+        {"name": "lemon", "quantity": 1, "unit": "pcs"},
+        {"name": "salt"},
+        {"name": "black pepper"}
+      ],
+      "steps": [
+        "Mix the olive oil, garlic, rosemary, lemon zest, salt and pepper, and rub it over the chops. Leave for 10 minutes.",
+        "Heat a heavy frying pan over high heat.",
+        "Sear the chops for 3-4 minutes per side for medium-rare.",
+        "Rest for 5 minutes, then squeeze over the lemon juice and serve."
+      ],
+      "sample_ratings": [5, 4, 4, 5]
+    },
+    {
+      "title": "Beef Street Tacos",
+      "image_url": "https://images.unsplash.com/photo-1599974579688-8dbdd335c77f?auto=format&fit=crop&w=1200&q=80",
+      "category": "main-courses",
+      "description": "Small tortillas filled with seared, spiced beef, fresh onion, cilantro and a squeeze of lime.",
+      "prep_time": 15, "cook_time": 10, "servings": 4, "difficulty": "easy",
+      "ingredients": [
+        {"name": "beef sirloin", "quantity": 500, "unit": "g", "note": "thinly sliced"},
+        {"name": "tortilla", "quantity": 12, "unit": "pcs", "note": "small corn tortillas"},
+        {"name": "onion", "quantity": 1, "unit": "pcs", "note": "finely chopped"},
+        {"name": "cilantro", "quantity": 1, "unit": "handful", "note": "chopped"},
+        {"name": "lime", "quantity": 2, "unit": "pcs"},
+        {"name": "garlic", "quantity": 2, "unit": "clove", "note": "minced"},
+        {"name": "chili powder", "quantity": 2, "unit": "tsp"},
+        {"name": "cumin", "quantity": 1, "unit": "tsp"},
+        {"name": "vegetable oil", "quantity": 2, "unit": "tbsp"},
+        {"name": "salt"}
+      ],
+      "steps": [
+        "Toss the beef with the garlic, chili powder, cumin, salt and the juice of one lime.",
+        "Sear the beef in the hot oil in batches for 2-3 minutes until browned, then chop it into small pieces.",
+        "Warm the tortillas in a dry pan for 30 seconds per side.",
+        "Fill each tortilla with beef and top with onion and cilantro. Serve with lime wedges."
+      ],
+      "sample_ratings": [5, 4, 5]
+    },
+    {
+      "title": "French Onion Soup",
+      "image_url": "https://images.unsplash.com/photo-1782023035913-59403dfb45d2?auto=format&fit=crop&w=1200&q=80",
+      "category": "soups",
+      "description": "Deeply caramelised onions in a rich broth, topped with toasted bread and bubbling melted cheese.",
+      "prep_time": 15, "cook_time": 60, "servings": 4, "difficulty": "medium",
+      "ingredients": [
+        {"name": "onion", "quantity": 1, "unit": "kg", "note": "thinly sliced"},
+        {"name": "butter", "quantity": 50, "unit": "g"},
+        {"name": "flour", "quantity": 1, "unit": "tbsp"},
+        {"name": "beef broth", "quantity": 1, "unit": "l"},
+        {"name": "bread", "quantity": 4, "unit": "slice", "note": "baguette"},
+        {"name": "gruyere cheese", "quantity": 120, "unit": "g", "note": "grated"},
+        {"name": "salt"},
+        {"name": "black pepper"},
+        {"name": "thyme", "quantity": 1, "unit": "tsp", "optional": true}
+      ],
+      "steps": [
+        "Melt the butter in a large pot and cook the onions over low heat, stirring often, for 40 minutes until deep golden.",
+        "Sprinkle in the flour and stir for 1 minute.",
+        "Add the broth and thyme, season, and simmer for 15 minutes.",
+        "Toast the bread. Ladle the soup into ovenproof bowls and top with the bread and cheese.",
+        "Grill for 3-4 minutes until the cheese is melted and bubbling."
+      ],
+      "sample_ratings": [5, 5, 4, 4]
+    },
+    {
+      "title": "Hearty Minestrone",
+      "image_url": "https://images.unsplash.com/photo-1611068120813-eca5a8cbf793?auto=format&fit=crop&w=1200&q=80",
+      "category": "soups",
+      "description": "An Italian vegetable soup packed with beans, pasta and seasonal vegetables.",
+      "prep_time": 15, "cook_time": 35, "servings": 6, "difficulty": "easy",
+      "ingredients": [
+        {"name": "onion", "quantity": 1, "unit": "pcs", "note": "chopped"},
+        {"name": "carrot", "quantity": 2, "unit": "pcs", "note": "diced"},
+        {"name": "celery", "quantity": 2, "unit": "pcs", "note": "diced"},
+        {"name": "garlic", "quantity": 2, "unit": "clove", "note": "minced"},
+        {"name": "zucchini", "quantity": 1, "unit": "pcs", "note": "diced"},
+        {"name": "tomato", "quantity": 400, "unit": "g", "note": "chopped"},
+        {"name": "white beans", "quantity": 400, "unit": "g", "note": "cooked or canned, drained"},
+        {"name": "pasta", "quantity": 100, "unit": "g", "note": "small shapes"},
+        {"name": "vegetable broth", "quantity": 1.5, "unit": "l"},
+        {"name": "olive oil", "quantity": 3, "unit": "tbsp"},
+        {"name": "salt"},
+        {"name": "black pepper"},
+        {"name": "parmesan", "quantity": 30, "unit": "g", "note": "grated", "optional": true},
+        {"name": "basil", "quantity": 1, "unit": "handful", "optional": true}
+      ],
+      "steps": [
+        "Heat the oil and cook the onion, carrot and celery for 8 minutes.",
+        "Add the garlic and zucchini and cook for 2 minutes.",
+        "Add the tomatoes and broth, bring to the boil and simmer for 15 minutes.",
+        "Add the pasta and beans and cook for 10 minutes more, until the pasta is tender.",
+        "Season and serve topped with parmesan and basil."
+      ],
+      "sample_ratings": [4, 4, 5]
+    },
+    {
+      "title": "Red Lentil Soup",
+      "image_url": "https://images.unsplash.com/photo-1620791144170-8a443bf37a33?auto=format&fit=crop&w=1200&q=80",
+      "category": "soups",
+      "description": "A silky, warming soup of red lentils, carrot and cumin, brightened with lemon.",
+      "prep_time": 10, "cook_time": 30, "servings": 4, "difficulty": "easy",
+      "ingredients": [
+        {"name": "red lentils", "quantity": 250, "unit": "g", "note": "rinsed"},
+        {"name": "onion", "quantity": 1, "unit": "pcs", "note": "chopped"},
+        {"name": "carrot", "quantity": 2, "unit": "pcs", "note": "diced"},
+        {"name": "garlic", "quantity": 2, "unit": "clove"},
+        {"name": "cumin", "quantity": 2, "unit": "tsp"},
+        {"name": "vegetable broth", "quantity": 1.2, "unit": "l"},
+        {"name": "olive oil", "quantity": 2, "unit": "tbsp"},
+        {"name": "lemon", "quantity": 1, "unit": "pcs"},
+        {"name": "salt"},
+        {"name": "black pepper"}
+      ],
+      "steps": [
+        "Heat the oil and soften the onion and carrot for 6 minutes.",
+        "Add the garlic and cumin and cook for 1 minute.",
+        "Add the lentils and broth, bring to the boil and simmer for 20 minutes until the lentils fall apart.",
+        "Blend until smooth, season, and finish with lemon juice."
+      ],
+      "sample_ratings": [5, 4, 4, 5]
+    },
+    {
+      "title": "Roasted Butternut Squash Soup",
+      "image_url": "https://images.unsplash.com/photo-1476718406336-bb5a9690ee2a?auto=format&fit=crop&w=1200&q=80",
+      "category": "soups",
+      "description": "Velvety roasted squash soup with a hint of nutmeg, topped with toasted pumpkin seeds.",
+      "prep_time": 15, "cook_time": 35, "servings": 4, "difficulty": "easy",
+      "ingredients": [
+        {"name": "butternut squash", "quantity": 1, "unit": "kg", "note": "peeled and cubed"},
+        {"name": "onion", "quantity": 1, "unit": "pcs", "note": "chopped"},
+        {"name": "garlic", "quantity": 2, "unit": "clove"},
+        {"name": "vegetable broth", "quantity": 1, "unit": "l"},
+        {"name": "olive oil", "quantity": 2, "unit": "tbsp"},
+        {"name": "nutmeg", "quantity": 1, "unit": "pinch"},
+        {"name": "salt"},
+        {"name": "black pepper"},
+        {"name": "heavy cream", "quantity": 100, "unit": "ml", "optional": true},
+        {"name": "pumpkin seeds", "quantity": 2, "unit": "tbsp", "note": "toasted", "optional": true}
+      ],
+      "steps": [
+        "Preheat the oven to 200 °C. Toss the squash with half the oil, salt and pepper and roast for 25 minutes.",
+        "Meanwhile, soften the onion and garlic in the remaining oil for 5 minutes.",
+        "Add the roasted squash and the broth and simmer for 10 minutes.",
+        "Blend until smooth, then stir in the nutmeg and cream and season to taste.",
+        "Serve topped with toasted pumpkin seeds."
+      ],
+      "sample_ratings": [4, 5, 5]
+    },
+    {
+      "title": "Potato Leek Soup",
+      "image_url": "https://images.unsplash.com/photo-1616501268826-ee9731c915d4?auto=format&fit=crop&w=1200&q=80",
+      "category": "soups",
+      "description": "A simple, creamy French-style soup of potatoes and gently softened leeks.",
+      "prep_time": 15, "cook_time": 30, "servings": 4, "difficulty": "easy",
+      "ingredients": [
+        {"name": "potato", "quantity": 600, "unit": "g", "note": "diced"},
+        {"name": "leek", "quantity": 2, "unit": "pcs", "note": "sliced"},
+        {"name": "butter", "quantity": 2, "unit": "tbsp"},
+        {"name": "garlic", "quantity": 1, "unit": "clove"},
+        {"name": "vegetable broth", "quantity": 1, "unit": "l"},
+        {"name": "heavy cream", "quantity": 100, "unit": "ml"},
+        {"name": "salt"},
+        {"name": "black pepper"},
+        {"name": "chives", "quantity": 1, "unit": "tbsp", "note": "chopped", "optional": true}
+      ],
+      "steps": [
+        "Melt the butter and cook the leeks and garlic gently for 8 minutes without browning.",
+        "Add the potatoes and broth and simmer for 20 minutes until soft.",
+        "Blend until smooth, stir in the cream and season.",
+        "Serve sprinkled with chives."
+      ],
+      "sample_ratings": [4, 4]
+    },
+    {
+      "title": "Grilled Chicken Avocado Salad",
+      "image_url": "https://images.unsplash.com/photo-1761315600943-d8a5bb0c499f?auto=format&fit=crop&w=1200&q=80",
+      "category": "salads",
+      "description": "Juicy grilled chicken on crisp lettuce with avocado, tomatoes and a zesty lime dressing.",
+      "prep_time": 15, "cook_time": 15, "servings": 2, "difficulty": "easy",
+      "ingredients": [
+        {"name": "chicken breast", "quantity": 300, "unit": "g"},
+        {"name": "romaine lettuce", "quantity": 1, "unit": "pcs"},
+        {"name": "avocado", "quantity": 1, "unit": "pcs", "note": "sliced"},
+        {"name": "tomato", "quantity": 2, "unit": "pcs", "note": "cut into wedges"},
+        {"name": "red onion", "quantity": 0.25, "unit": "pcs", "note": "thinly sliced"},
+        {"name": "lime", "quantity": 1, "unit": "pcs"},
+        {"name": "olive oil", "quantity": 3, "unit": "tbsp"},
+        {"name": "honey", "quantity": 1, "unit": "tsp"},
+        {"name": "salt"},
+        {"name": "black pepper"}
+      ],
+      "steps": [
+        "Season the chicken with salt, pepper and 1 tablespoon of oil and grill for 6-7 minutes per side. Rest, then slice.",
+        "Whisk the remaining oil with the lime juice, honey, salt and pepper.",
+        "Arrange the lettuce, tomatoes, avocado and onion on plates.",
+        "Top with the chicken and drizzle with the dressing."
+      ],
+      "sample_ratings": [5, 4, 4]
+    },
+    {
+      "title": "Fresh Fruit Salad",
+      "image_url": "https://images.unsplash.com/photo-1760881592698-abbf44a47872?auto=format&fit=crop&w=1200&q=80",
+      "category": "salads",
+      "description": "A bright mix of seasonal fruit tossed in a light honey and lime dressing with fresh mint.",
+      "prep_time": 15, "cook_time": 0, "servings": 4, "difficulty": "easy",
+      "ingredients": [
+        {"name": "strawberries", "quantity": 250, "unit": "g", "note": "halved"},
+        {"name": "grapes", "quantity": 200, "unit": "g", "note": "halved"},
+        {"name": "apple", "quantity": 1, "unit": "pcs", "note": "diced"},
+        {"name": "banana", "quantity": 2, "unit": "pcs", "note": "sliced"},
+        {"name": "berries", "quantity": 100, "unit": "g"},
+        {"name": "honey", "quantity": 2, "unit": "tbsp"},
+        {"name": "lime", "quantity": 1, "unit": "pcs"},
+        {"name": "mint", "quantity": 1, "unit": "tbsp", "note": "chopped", "optional": true}
+      ],
+      "steps": [
+        "Prepare all the fruit and place it in a large bowl.",
+        "Whisk the honey with the lime juice.",
+        "Pour the dressing over the fruit and toss gently.",
+        "Chill for 15 minutes and sprinkle with mint before serving."
+      ],
+      "sample_ratings": [4, 5, 4]
+    },
+    {
+      "title": "Tabbouleh",
+      "image_url": "https://images.unsplash.com/photo-1786174044919-c2119725afa1?auto=format&fit=crop&w=1200&q=80",
+      "category": "salads",
+      "description": "A fresh Lebanese salad of parsley, mint, tomato and bulgur in a lemony olive oil dressing.",
+      "prep_time": 25, "cook_time": 0, "servings": 4, "difficulty": "easy",
+      "ingredients": [
+        {"name": "bulgur", "quantity": 80, "unit": "g", "note": "fine"},
+        {"name": "parsley", "quantity": 2, "unit": "handful", "note": "finely chopped"},
+        {"name": "mint", "quantity": 1, "unit": "handful", "note": "chopped"},
+        {"name": "tomato", "quantity": 3, "unit": "pcs", "note": "finely diced"},
+        {"name": "cucumber", "quantity": 0.5, "unit": "pcs", "note": "diced"},
+        {"name": "red onion", "quantity": 0.25, "unit": "pcs", "note": "finely chopped"},
+        {"name": "lemon", "quantity": 2, "unit": "pcs"},
+        {"name": "olive oil", "quantity": 4, "unit": "tbsp"},
+        {"name": "salt"}
+      ],
+      "steps": [
+        "Pour boiling water over the bulgur to just cover it and leave for 15 minutes, then drain well.",
+        "Combine the parsley, mint, tomato, cucumber and onion in a bowl.",
+        "Add the bulgur, lemon juice, olive oil and salt and mix.",
+        "Rest for 10 minutes so the flavours blend, then serve."
+      ],
+      "sample_ratings": [5, 4]
+    },
+    {
+      "title": "Classic Coleslaw",
+      "image_url": "https://images.unsplash.com/photo-1781019450251-26e5ef42e089?auto=format&fit=crop&w=1200&q=80",
+      "category": "salads",
+      "description": "Crunchy shredded cabbage and carrot in a creamy, tangy dressing - perfect for barbecues.",
+      "prep_time": 15, "cook_time": 0, "servings": 6, "difficulty": "easy",
+      "ingredients": [
+        {"name": "cabbage", "quantity": 500, "unit": "g", "note": "finely shredded"},
+        {"name": "carrot", "quantity": 2, "unit": "pcs", "note": "grated"},
+        {"name": "mayonnaise", "quantity": 5, "unit": "tbsp"},
+        {"name": "apple cider vinegar", "quantity": 1, "unit": "tbsp"},
+        {"name": "mustard", "quantity": 1, "unit": "tsp"},
+        {"name": "sugar", "quantity": 1, "unit": "tsp"},
+        {"name": "salt"},
+        {"name": "black pepper"},
+        {"name": "red onion", "quantity": 0.25, "unit": "pcs", "note": "finely sliced", "optional": true}
+      ],
+      "steps": [
+        "Combine the cabbage, carrot and onion in a large bowl.",
+        "Whisk the mayonnaise, vinegar, mustard, sugar, salt and pepper.",
+        "Toss the vegetables with the dressing.",
+        "Chill for at least 20 minutes before serving."
+      ],
+      "sample_ratings": [4, 3, 4]
+    },
+    {
+      "title": "Beet and Goat Cheese Salad",
+      "image_url": "https://images.unsplash.com/photo-1561043433-aaf687c4cf04?auto=format&fit=crop&w=1200&q=80",
+      "category": "salads",
+      "description": "Sweet roasted beetroot with creamy goat cheese, peppery greens and toasted walnuts.",
+      "prep_time": 15, "cook_time": 45, "servings": 4, "difficulty": "easy",
+      "ingredients": [
+        {"name": "beetroot", "quantity": 4, "unit": "pcs"},
+        {"name": "goat cheese", "quantity": 120, "unit": "g", "note": "crumbled"},
+        {"name": "arugula", "quantity": 2, "unit": "handful"},
+        {"name": "walnuts", "quantity": 50, "unit": "g", "note": "toasted"},
+        {"name": "balsamic vinegar", "quantity": 2, "unit": "tbsp"},
+        {"name": "olive oil", "quantity": 3, "unit": "tbsp"},
+        {"name": "honey", "quantity": 1, "unit": "tsp"},
+        {"name": "salt"},
+        {"name": "black pepper"}
+      ],
+      "steps": [
+        "Wrap the beetroot in foil and roast at 200 °C for 45 minutes until tender. Cool, peel and cut into wedges.",
+        "Whisk the balsamic vinegar, olive oil, honey, salt and pepper.",
+        "Arrange the arugula and beetroot on a platter.",
+        "Top with the goat cheese and walnuts and drizzle with the dressing."
+      ],
+      "sample_ratings": [5, 4, 5]
+    },
+    {
+      "title": "Classic Hummus",
+      "image_url": "https://images.unsplash.com/photo-1637949385162-e416fb15b2ce?auto=format&fit=crop&w=1200&q=80",
+      "category": "appetizers",
+      "description": "Smooth, creamy chickpea dip with tahini, lemon and garlic, finished with olive oil.",
+      "prep_time": 10, "cook_time": 0, "servings": 6, "difficulty": "easy",
+      "ingredients": [
+        {"name": "chickpeas", "quantity": 480, "unit": "g", "note": "cooked or canned, drained"},
+        {"name": "tahini", "quantity": 4, "unit": "tbsp"},
+        {"name": "lemon", "quantity": 1, "unit": "pcs"},
+        {"name": "garlic", "quantity": 1, "unit": "clove"},
+        {"name": "olive oil", "quantity": 3, "unit": "tbsp"},
+        {"name": "cumin", "quantity": 0.5, "unit": "tsp"},
+        {"name": "water", "quantity": 3, "unit": "tbsp", "note": "ice cold"},
+        {"name": "salt"},
+        {"name": "paprika", "quantity": 1, "unit": "pinch", "optional": true}
+      ],
+      "steps": [
+        "Blend the tahini and lemon juice for 1 minute until creamy.",
+        "Add the garlic, cumin, salt and chickpeas and blend until thick.",
+        "With the motor running, add the cold water until the hummus is very smooth.",
+        "Spoon into a bowl, drizzle with olive oil and sprinkle with paprika."
+      ],
+      "sample_ratings": [5, 5, 4, 5]
+    },
+    {
+      "title": "Avocado Deviled Eggs",
+      "image_url": "https://images.unsplash.com/photo-1763381655336-503db9bda21a?auto=format&fit=crop&w=1200&q=80",
+      "category": "appetizers",
+      "description": "A fresh twist on deviled eggs, with a creamy avocado and lime filling.",
+      "prep_time": 15, "cook_time": 12, "servings": 6, "difficulty": "easy",
+      "ingredients": [
+        {"name": "egg", "quantity": 6, "unit": "pcs"},
+        {"name": "avocado", "quantity": 1, "unit": "pcs"},
+        {"name": "mayonnaise", "quantity": 1, "unit": "tbsp"},
+        {"name": "lime", "quantity": 0.5, "unit": "pcs"},
+        {"name": "mustard", "quantity": 1, "unit": "tsp"},
+        {"name": "salt"},
+        {"name": "black pepper"},
+        {"name": "paprika", "quantity": 1, "unit": "pinch", "optional": true},
+        {"name": "chives", "quantity": 1, "unit": "tbsp", "note": "chopped", "optional": true}
+      ],
+      "steps": [
+        "Boil the eggs for 10-12 minutes, cool them in cold water and peel.",
+        "Halve the eggs and scoop the yolks into a bowl.",
+        "Mash the yolks with the avocado, mayonnaise, mustard, lime juice, salt and pepper until smooth.",
+        "Spoon or pipe the filling into the whites and sprinkle with paprika and chives."
+      ],
+      "sample_ratings": [4, 4, 5]
+    },
+    {
+      "title": "Fresh Spring Rolls",
+      "image_url": "https://images.unsplash.com/photo-1761315413785-0bf98364ceab?auto=format&fit=crop&w=1200&q=80",
+      "category": "appetizers",
+      "description": "Rice paper rolls filled with shrimp, crunchy vegetables and herbs, served with a dipping sauce.",
+      "prep_time": 30, "cook_time": 5, "servings": 4, "difficulty": "medium",
+      "ingredients": [
+        {"name": "rice paper", "quantity": 12, "unit": "pcs"},
+        {"name": "shrimp", "quantity": 200, "unit": "g", "note": "cooked and halved"},
+        {"name": "noodles", "quantity": 100, "unit": "g", "note": "thin rice noodles"},
+        {"name": "lettuce", "quantity": 6, "unit": "pcs", "note": "leaves"},
+        {"name": "carrot", "quantity": 1, "unit": "pcs", "note": "julienned"},
+        {"name": "cucumber", "quantity": 0.5, "unit": "pcs", "note": "julienned"},
+        {"name": "mint", "quantity": 1, "unit": "handful"},
+        {"name": "soy sauce", "quantity": 3, "unit": "tbsp", "note": "for dipping"},
+        {"name": "lime", "quantity": 1, "unit": "pcs"}
+      ],
+      "steps": [
+        "Cook the noodles for 3-5 minutes, rinse under cold water and drain.",
+        "Dip one rice paper in warm water for a few seconds until soft and lay it flat.",
+        "Place lettuce, noodles, vegetables, mint and shrimp on the lower third.",
+        "Fold in the sides and roll up tightly. Repeat with the remaining rice papers.",
+        "Mix the soy sauce with the lime juice and serve as a dip."
+      ],
+      "sample_ratings": [5, 4, 4]
+    },
+    {
+      "title": "Cheesy Garlic Bread",
+      "image_url": "https://images.unsplash.com/photo-1761344788266-5f6957aeea33?auto=format&fit=crop&w=1200&q=80",
+      "category": "appetizers",
+      "description": "Crispy baguette with garlic-herb butter and a golden layer of melted cheese.",
+      "prep_time": 10, "cook_time": 12, "servings": 6, "difficulty": "easy",
+      "ingredients": [
+        {"name": "bread", "quantity": 1, "unit": "pcs", "note": "baguette"},
+        {"name": "butter", "quantity": 100, "unit": "g", "note": "softened"},
+        {"name": "garlic", "quantity": 4, "unit": "clove", "note": "crushed"},
+        {"name": "parsley", "quantity": 2, "unit": "tbsp", "note": "chopped"},
+        {"name": "mozzarella", "quantity": 150, "unit": "g", "note": "grated"},
+        {"name": "salt", "quantity": 1, "unit": "pinch"},
+        {"name": "parmesan", "quantity": 30, "unit": "g", "note": "grated", "optional": true}
+      ],
+      "steps": [
+        "Preheat the oven to 200 °C.",
+        "Mix the butter with the garlic, parsley and salt.",
+        "Slice the baguette in half lengthways and spread with the garlic butter.",
+        "Top with the mozzarella and parmesan and bake for 10-12 minutes until golden.",
+        "Cut into slices and serve warm."
+      ],
+      "sample_ratings": [5, 5, 4]
+    },
+    {
+      "title": "Loaded Nachos",
+      "image_url": "https://images.unsplash.com/photo-1768252688649-13d169feadc0?auto=format&fit=crop&w=1200&q=80",
+      "category": "appetizers",
+      "description": "Crunchy tortilla chips piled high with melted cheese, crispy bacon, sour cream and chives.",
+      "prep_time": 10, "cook_time": 10, "servings": 4, "difficulty": "easy",
+      "ingredients": [
+        {"name": "tortilla chips", "quantity": 200, "unit": "g"},
+        {"name": "cheddar cheese", "quantity": 200, "unit": "g", "note": "grated"},
+        {"name": "bacon", "quantity": 6, "unit": "slice"},
+        {"name": "tomato", "quantity": 1, "unit": "pcs", "note": "diced"},
+        {"name": "red onion", "quantity": 0.25, "unit": "pcs", "note": "finely chopped"},
+        {"name": "chives", "quantity": 2, "unit": "tbsp", "note": "chopped"},
+        {"name": "sour cream", "quantity": 4, "unit": "tbsp", "optional": true},
+        {"name": "chili pepper", "quantity": 1, "unit": "pcs", "note": "sliced", "optional": true}
+      ],
+      "steps": [
+        "Fry the bacon until crisp, then chop it.",
+        "Preheat the oven to 200 °C and spread the chips on a baking tray.",
+        "Scatter over the cheese, bacon, tomato and onion.",
+        "Bake for 6-8 minutes until the cheese has melted.",
+        "Top with sour cream, chives and chili and serve immediately."
+      ],
+      "sample_ratings": [4, 5, 4]
+    },
+    {
+      "title": "Classic Tiramisu",
+      "image_url": "https://images.unsplash.com/photo-1766232333746-b0a2697d6d0d?auto=format&fit=crop&w=1200&q=80",
+      "category": "desserts",
+      "description": "Coffee-soaked sponge fingers layered with light mascarpone cream and dusted with cocoa.",
+      "prep_time": 30, "cook_time": 0, "servings": 8, "difficulty": "medium",
+      "ingredients": [
+        {"name": "ladyfingers", "quantity": 200, "unit": "g"},
+        {"name": "mascarpone", "quantity": 500, "unit": "g"},
+        {"name": "egg", "quantity": 3, "unit": "pcs", "note": "separated"},
+        {"name": "sugar", "quantity": 80, "unit": "g"},
+        {"name": "coffee", "quantity": 300, "unit": "ml", "note": "strong, cooled"},
+        {"name": "cocoa powder", "quantity": 2, "unit": "tbsp"}
+      ],
+      "steps": [
+        "Whisk the egg yolks with the sugar until pale, then beat in the mascarpone.",
+        "Whisk the egg whites to stiff peaks and fold them into the mascarpone mixture.",
+        "Quickly dip the ladyfingers in the coffee and lay half of them in a dish.",
+        "Spread with half the cream, then repeat the layers.",
+        "Chill for at least 4 hours and dust with cocoa before serving."
+      ],
+      "sample_ratings": [5, 5, 5, 4]
+    },
+    {
+      "title": "Blueberry Cheesecake",
+      "image_url": "https://images.unsplash.com/photo-1779282159217-226d9e831c03?auto=format&fit=crop&w=1200&q=80",
+      "category": "desserts",
+      "description": "A creamy baked vanilla cheesecake on a buttery biscuit base, topped with blueberry sauce.",
+      "prep_time": 30, "cook_time": 60, "servings": 10, "difficulty": "hard",
+      "ingredients": [
+        {"name": "biscuits", "quantity": 200, "unit": "g", "note": "digestive or graham"},
+        {"name": "butter", "quantity": 80, "unit": "g", "note": "melted"},
+        {"name": "cream cheese", "quantity": 600, "unit": "g"},
+        {"name": "sugar", "quantity": 150, "unit": "g"},
+        {"name": "egg", "quantity": 3, "unit": "pcs"},
+        {"name": "sour cream", "quantity": 150, "unit": "g"},
+        {"name": "vanilla extract", "quantity": 1, "unit": "tsp"},
+        {"name": "blueberries", "quantity": 250, "unit": "g"},
+        {"name": "lemon", "quantity": 0.5, "unit": "pcs"}
+      ],
+      "steps": [
+        "Preheat the oven to 160 °C. Crush the biscuits, mix with the butter and press into a lined 23 cm tin.",
+        "Beat the cream cheese with 120 g of the sugar until smooth, then beat in the eggs, sour cream and vanilla.",
+        "Pour over the base and bake for 50-60 minutes until just set. Cool in the oven with the door ajar.",
+        "Simmer the blueberries with the remaining sugar and the lemon juice for 5 minutes, then cool.",
+        "Chill the cheesecake for 4 hours and top with the blueberry sauce."
+      ],
+      "sample_ratings": [5, 4, 5]
+    },
+    {
+      "title": "Chocolate Chip Cookies",
+      "image_url": "https://images.unsplash.com/photo-1782227149180-2d321c5042ed?auto=format&fit=crop&w=1200&q=80",
+      "category": "desserts",
+      "description": "Classic cookies with crisp edges, chewy centres and plenty of chocolate chips.",
+      "prep_time": 15, "cook_time": 12, "servings": 20, "difficulty": "easy",
+      "ingredients": [
+        {"name": "flour", "quantity": 280, "unit": "g"},
+        {"name": "butter", "quantity": 170, "unit": "g", "note": "softened"},
+        {"name": "sugar", "quantity": 100, "unit": "g"},
+        {"name": "brown sugar", "quantity": 150, "unit": "g"},
+        {"name": "egg", "quantity": 1, "unit": "pcs"},
+        {"name": "vanilla extract", "quantity": 2, "unit": "tsp"},
+        {"name": "baking soda", "quantity": 1, "unit": "tsp"},
+        {"name": "chocolate chips", "quantity": 250, "unit": "g"},
+        {"name": "salt", "quantity": 1, "unit": "pinch"}
+      ],
+      "steps": [
+        "Preheat the oven to 180 °C and line two baking trays.",
+        "Cream the butter with both sugars until fluffy, then beat in the egg and vanilla.",
+        "Mix in the flour, baking soda and salt, then fold in the chocolate chips.",
+        "Scoop tablespoons of dough onto the trays, leaving space between them.",
+        "Bake for 10-12 minutes until golden at the edges, then cool on the tray for 5 minutes."
+      ],
+      "sample_ratings": [5, 5, 4, 5, 4]
+    },
+    {
+      "title": "Lemon Tart",
+      "image_url": "https://images.unsplash.com/photo-1768236360495-8c32c6645590?auto=format&fit=crop&w=1200&q=80",
+      "category": "desserts",
+      "description": "A crisp, buttery pastry shell filled with a silky, tangy lemon custard.",
+      "prep_time": 30, "cook_time": 40, "servings": 8, "difficulty": "hard",
+      "ingredients": [
+        {"name": "flour", "quantity": 200, "unit": "g"},
+        {"name": "butter", "quantity": 100, "unit": "g", "note": "cold, cubed"},
+        {"name": "sugar", "quantity": 200, "unit": "g"},
+        {"name": "egg", "quantity": 5, "unit": "pcs"},
+        {"name": "lemon", "quantity": 4, "unit": "pcs", "note": "zest and juice"},
+        {"name": "heavy cream", "quantity": 150, "unit": "ml"},
+        {"name": "salt", "quantity": 1, "unit": "pinch"},
+        {"name": "raspberries", "quantity": 100, "unit": "g", "optional": true}
+      ],
+      "steps": [
+        "Rub the butter into the flour, 25 g of the sugar and the salt, add 1 egg and bring together into a dough. Chill for 30 minutes.",
+        "Roll out the pastry, line a 23 cm tart tin and bake blind at 180 °C for 15 minutes.",
+        "Whisk the remaining eggs and sugar, then stir in the lemon zest, juice and cream.",
+        "Lower the oven to 150 °C, pour the filling into the shell and bake for 25 minutes until just set.",
+        "Cool completely and serve with raspberries."
+      ],
+      "sample_ratings": [4, 5, 4]
+    },
+    {
+      "title": "Creamy Rice Pudding",
+      "image_url": "https://images.unsplash.com/photo-1777613112969-d7511ddfbe15?auto=format&fit=crop&w=1200&q=80",
+      "category": "desserts",
+      "description": "Comforting slow-cooked rice pudding with vanilla and a touch of cinnamon.",
+      "prep_time": 5, "cook_time": 40, "servings": 4, "difficulty": "easy",
+      "ingredients": [
+        {"name": "rice", "quantity": 100, "unit": "g", "note": "short-grain"},
+        {"name": "milk", "quantity": 1, "unit": "l"},
+        {"name": "sugar", "quantity": 70, "unit": "g"},
+        {"name": "vanilla extract", "quantity": 1, "unit": "tsp"},
+        {"name": "cinnamon", "quantity": 0.5, "unit": "tsp"},
+        {"name": "butter", "quantity": 1, "unit": "tbsp"},
+        {"name": "salt", "quantity": 1, "unit": "pinch"},
+        {"name": "raisins", "quantity": 50, "unit": "g", "optional": true}
+      ],
+      "steps": [
+        "Rinse the rice and put it in a pan with the milk, sugar and salt.",
+        "Bring to a gentle simmer and cook for 35-40 minutes, stirring often, until thick and creamy.",
+        "Stir in the vanilla, butter and raisins.",
+        "Serve warm or cold, dusted with cinnamon."
+      ],
+      "sample_ratings": [4, 4, 5]
+    },
+    {
+      "title": "Shakshuka",
+      "image_url": "https://images.unsplash.com/photo-1757972367524-5272633a75df?auto=format&fit=crop&w=1200&q=80",
+      "category": "breakfast",
+      "description": "Eggs gently poached in a spiced tomato and pepper sauce - a one-pan breakfast to share.",
+      "prep_time": 10, "cook_time": 20, "servings": 2, "difficulty": "easy",
+      "ingredients": [
+        {"name": "egg", "quantity": 4, "unit": "pcs"},
+        {"name": "tomato", "quantity": 400, "unit": "g", "note": "chopped"},
+        {"name": "onion", "quantity": 1, "unit": "pcs", "note": "chopped"},
+        {"name": "bell pepper", "quantity": 1, "unit": "pcs", "note": "sliced"},
+        {"name": "garlic", "quantity": 2, "unit": "clove", "note": "minced"},
+        {"name": "cumin", "quantity": 1, "unit": "tsp"},
+        {"name": "paprika", "quantity": 1, "unit": "tsp"},
+        {"name": "olive oil", "quantity": 2, "unit": "tbsp"},
+        {"name": "salt"},
+        {"name": "black pepper"},
+        {"name": "feta cheese", "quantity": 50, "unit": "g", "note": "crumbled", "optional": true},
+        {"name": "parsley", "quantity": 1, "unit": "tbsp", "note": "chopped", "optional": true},
+        {"name": "bread", "quantity": 4, "unit": "slice", "note": "to serve", "optional": true}
+      ],
+      "steps": [
+        "Heat the oil in a frying pan and cook the onion and pepper for 6 minutes.",
+        "Add the garlic, cumin and paprika and cook for 1 minute.",
+        "Add the tomatoes, season and simmer for 8 minutes until thickened.",
+        "Make four hollows, crack in the eggs, cover and cook for 5-6 minutes until the whites are set.",
+        "Top with feta and parsley and serve with bread."
+      ],
+      "sample_ratings": [5, 5, 4, 5]
+    },
+    {
+      "title": "Cinnamon French Toast",
+      "image_url": "https://images.unsplash.com/photo-1484723091739-30a097e8f929?auto=format&fit=crop&w=1200&q=80",
+      "category": "breakfast",
+      "description": "Golden, custardy slices of bread with cinnamon and vanilla, topped with fresh berries.",
+      "prep_time": 5, "cook_time": 10, "servings": 2, "difficulty": "easy",
+      "ingredients": [
+        {"name": "bread", "quantity": 4, "unit": "slice", "note": "thick, slightly stale"},
+        {"name": "egg", "quantity": 2, "unit": "pcs"},
+        {"name": "milk", "quantity": 120, "unit": "ml"},
+        {"name": "sugar", "quantity": 1, "unit": "tbsp"},
+        {"name": "cinnamon", "quantity": 0.5, "unit": "tsp"},
+        {"name": "vanilla extract", "quantity": 1, "unit": "tsp"},
+        {"name": "butter", "quantity": 1, "unit": "tbsp"},
+        {"name": "salt", "quantity": 1, "unit": "pinch"},
+        {"name": "berries", "quantity": 100, "unit": "g", "optional": true},
+        {"name": "maple syrup", "quantity": 2, "unit": "tbsp", "optional": true}
+      ],
+      "steps": [
+        "Whisk the eggs, milk, sugar, cinnamon, vanilla and salt in a shallow dish.",
+        "Melt the butter in a frying pan over medium heat.",
+        "Dip each slice of bread in the egg mixture for a few seconds per side.",
+        "Fry for 2-3 minutes per side until golden.",
+        "Serve with berries and maple syrup."
+      ],
+      "sample_ratings": [5, 4, 5]
+    },
+    {
+      "title": "Breakfast Burrito",
+      "image_url": "https://images.unsplash.com/photo-1635107420756-9f930ed6c97b?auto=format&fit=crop&w=1200&q=80",
+      "category": "breakfast",
+      "description": "A warm tortilla wrapped around scrambled eggs, crispy potatoes, peppers and melted cheese.",
+      "prep_time": 10, "cook_time": 15, "servings": 2, "difficulty": "easy",
+      "ingredients": [
+        {"name": "tortilla", "quantity": 2, "unit": "pcs", "note": "large"},
+        {"name": "egg", "quantity": 4, "unit": "pcs"},
+        {"name": "potato", "quantity": 1, "unit": "pcs", "note": "diced small"},
+        {"name": "bell pepper", "quantity": 0.5, "unit": "pcs", "note": "diced"},
+        {"name": "onion", "quantity": 0.5, "unit": "pcs", "note": "diced"},
+        {"name": "cheddar cheese", "quantity": 60, "unit": "g", "note": "grated"},
+        {"name": "butter", "quantity": 1, "unit": "tbsp"},
+        {"name": "vegetable oil", "quantity": 1, "unit": "tbsp"},
+        {"name": "salt"},
+        {"name": "black pepper"},
+        {"name": "salsa", "quantity": 2, "unit": "tbsp", "optional": true}
+      ],
+      "steps": [
+        "Fry the potato in the oil for 10 minutes until crisp, adding the pepper and onion for the last 4 minutes.",
+        "Whisk the eggs with salt and pepper and scramble them gently in the butter.",
+        "Warm the tortillas in a dry pan.",
+        "Fill each tortilla with potatoes, eggs and cheese, fold in the sides and roll up.",
+        "Serve with salsa."
+      ],
+      "sample_ratings": [4, 5]
+    },
+    {
+      "title": "Blueberry Muffins",
+      "image_url": "https://images.unsplash.com/photo-1767634480773-37e4b962fa1d?auto=format&fit=crop&w=1200&q=80",
+      "category": "breakfast",
+      "description": "Light, fluffy muffins bursting with juicy blueberries - perfect for a weekend breakfast.",
+      "prep_time": 15, "cook_time": 22, "servings": 12, "difficulty": "easy",
+      "ingredients": [
+        {"name": "flour", "quantity": 280, "unit": "g"},
+        {"name": "sugar", "quantity": 150, "unit": "g"},
+        {"name": "baking powder", "quantity": 2, "unit": "tsp"},
+        {"name": "salt", "quantity": 1, "unit": "pinch"},
+        {"name": "milk", "quantity": 180, "unit": "ml"},
+        {"name": "egg", "quantity": 2, "unit": "pcs"},
+        {"name": "butter", "quantity": 90, "unit": "g", "note": "melted"},
+        {"name": "vanilla extract", "quantity": 1, "unit": "tsp"},
+        {"name": "blueberries", "quantity": 200, "unit": "g"}
+      ],
+      "steps": [
+        "Preheat the oven to 200 °C and line a 12-hole muffin tin.",
+        "Mix the flour, sugar, baking powder and salt in a bowl.",
+        "Whisk the milk, eggs, butter and vanilla, then stir into the dry ingredients until just combined.",
+        "Fold in the blueberries and divide the batter between the cases.",
+        "Bake for 20-22 minutes until risen and golden."
+      ],
+      "sample_ratings": [5, 4, 5, 4]
+    },
+    {
+      "title": "Eggs Benedict",
+      "image_url": "https://images.unsplash.com/photo-1785697383751-2331ab65e5af?auto=format&fit=crop&w=1200&q=80",
+      "category": "breakfast",
+      "description": "Toasted English muffins topped with ham, poached eggs and buttery hollandaise sauce.",
+      "prep_time": 10, "cook_time": 15, "servings": 2, "difficulty": "hard",
+      "ingredients": [
+        {"name": "egg", "quantity": 6, "unit": "pcs", "note": "4 for poaching, 2 yolks for the sauce"},
+        {"name": "english muffin", "quantity": 2, "unit": "pcs", "note": "halved"},
+        {"name": "ham", "quantity": 4, "unit": "slice"},
+        {"name": "butter", "quantity": 100, "unit": "g", "note": "melted"},
+        {"name": "lemon", "quantity": 0.5, "unit": "pcs"},
+        {"name": "salt"},
+        {"name": "black pepper"},
+        {"name": "chives", "quantity": 1, "unit": "tbsp", "note": "chopped", "optional": true}
+      ],
+      "steps": [
+        "Whisk 2 egg yolks with the lemon juice in a bowl over simmering water until thick.",
+        "Slowly whisk in the melted butter until the sauce is smooth. Season and keep warm.",
+        "Toast the muffins and warm the ham in a pan.",
+        "Poach the remaining eggs in gently simmering water for 3 minutes.",
+        "Top each muffin half with ham and an egg, spoon over the sauce and sprinkle with chives."
+      ],
+      "sample_ratings": [5, 4, 4]
+    }
+  ]
+}
