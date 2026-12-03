@@ -21,6 +21,8 @@
     {
       "title": "Creamy Garlic Chicken Pasta",
       "image_url": "https://images.unsplash.com/photo-1608219992759-8d74ed8d76eb?auto=format&fit=crop&w=1200&q=80",
+      "video_url": "https://www.youtube.com/watch?v=HzUUKh-iprw",
+      "nutrition": {"calories": 710, "protein": 45, "fat": 31, "carbs": 58},
       "category": "main-courses",
       "description": "Tender chicken and pasta in a silky garlic and parmesan cream sauce, ready in half an hour.",
       "prep_time": 10, "cook_time": 20, "servings": 4, "difficulty": "easy",
@@ -48,6 +50,8 @@
     {
       "title": "Beef Stir-Fry with Vegetables",
       "image_url": "https://images.unsplash.com/photo-1760504526069-ff0f8bf6e4ca?auto=format&fit=crop&w=1200&q=80",
+      "video_url": "https://www.youtube.com/watch?v=cyS8ycmGs1U",
+      "nutrition": {"calories": 505, "protein": 33, "fat": 15, "carbs": 58},
       "category": "main-courses",
       "description": "A quick, colourful stir-fry of beef strips, crisp vegetables and a savoury ginger-soy sauce, served over rice.",
       "prep_time": 15, "cook_time": 15, "servings": 4, "difficulty": "medium",
@@ -74,6 +78,8 @@
     {
       "title": "Lemon Herb Baked Salmon",
       "image_url": "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=1200&q=80",
+      "video_url": "https://www.youtube.com/watch?v=2uYoqclu6so",
+      "nutrition": {"calories": 520, "protein": 33, "fat": 30, "carbs": 27},
       "category": "main-courses",
       "description": "Juicy oven-baked salmon with lemon, garlic and dill, served with crispy roasted potatoes.",
       "prep_time": 15, "cook_time": 35, "servings": 4, "difficulty": "easy",
@@ -98,6 +104,8 @@
     {
       "title": "Mushroom and Pea Risotto",
       "image_url": "https://images.unsplash.com/photo-1572424075298-e17403e6f3bf?auto=format&fit=crop&w=1200&q=80",
+      "video_url": "https://www.youtube.com/watch?v=BEj99xr_pUg",
+      "nutrition": {"calories": 455, "protein": 12, "fat": 12, "carbs": 70},
       "category": "main-courses",
       "description": "Creamy Italian-style risotto with golden mushrooms, sweet peas and parmesan.",
       "prep_time": 10, "cook_time": 30, "servings": 4, "difficulty": "medium",
@@ -125,6 +133,8 @@
     {
       "title": "Classic Tomato Soup",
       "image_url": "https://images.unsplash.com/photo-1762647420988-5080acf33988?auto=format&fit=crop&w=1200&q=80",
+      "video_url": "https://www.youtube.com/watch?v=szjZ3vqwyXE",
+      "nutrition": {"calories": 150, "protein": 3, "fat": 9, "carbs": 14},
       "category": "soups",
       "description": "Velvety soup made from ripe tomatoes, onion and garlic - perfect with a slice of crusty bread.",
       "prep_time": 10, "cook_time": 30, "servings": 4, "difficulty": "easy",
@@ -151,6 +161,8 @@
     {
       "title": "Chicken Noodle Soup",
       "image_url": "https://images.unsplash.com/photo-1612966948332-81d747414a8f?auto=format&fit=crop&w=1200&q=80",
+      "video_url": "https://www.youtube.com/watch?v=06Vrqqo1SaU",
+      "nutrition": {"calories": 220, "protein": 21, "fat": 5, "carbs": 22},
       "category": "soups",
       "description": "The ultimate comfort food: a clear, golden broth with chicken, vegetables and soft noodles.",
       "prep_time": 15, "cook_time": 35, "servings": 6, "difficulty": "easy",
@@ -176,6 +188,8 @@
     {
       "title": "Ukrainian Borscht",
       "image_url": "https://images.unsplash.com/photo-1780814303735-686588637714?auto=format&fit=crop&w=1200&q=80",
+      "video_url": "https://www.youtube.com/watch?v=6CXgPVw_-0g",
+      "nutrition": {"calories": 170, "protein": 4, "fat": 8, "carbs": 21},
       "category": "soups",
       "description": "Traditional ruby-red beetroot soup with cabbage, potatoes and a dollop of sour cream.",
       "prep_time": 25, "cook_time": 60, "servings": 6, "difficulty": "medium",
@@ -206,6 +220,8 @@
     {
       "title": "Creamy Mushroom Soup",
       "image_url": "https://images.unsplash.com/photo-1619860859762-0569749bc607?auto=format&fit=crop&w=1200&q=80",
+      "video_url": "https://www.youtube.com/watch?v=4D6MD17X_yM",
+      "nutrition": {"calories": 240, "protein": 5, "fat": 21, "carbs": 10},
       "category": "soups",
       "description": "Earthy mushrooms simmered with thyme and finished with cream for a rich, silky soup.",
       "prep_time": 10, "cook_time": 30, "servings": 4, "difficulty": "easy",
@@ -232,6 +248,8 @@
     {
       "title": "Greek Salad",
       "image_url": "https://images.unsplash.com/photo-1769481614068-47cfb4d1f125?auto=format&fit=crop&w=1200&q=80",
+      "video_url": "https://www.youtube.com/watch?v=iFC7-urzfXw",
+      "nutrition": {"calories": 260, "protein": 6, "fat": 22, "carbs": 9},
       "category": "salads",
       "description": "Juicy tomatoes, crunchy cucumber, olives and creamy feta dressed with olive oil and oregano.",
       "prep_time": 15, "cook_time": 0, "servings": 4, "difficulty": "easy",
@@ -257,6 +275,8 @@
     {
       "title": "Chicken Caesar Salad",
       "image_url": "https://images.unsplash.com/photo-1782839577893-da9383e55c96?auto=format&fit=crop&w=1200&q=80",
+      "video_url": "https://www.youtube.com/watch?v=sSxx64Ku-5c",
+      "nutrition": {"calories": 650, "protein": 54, "fat": 40, "carbs": 18},
       "category": "salads",
       "description": "Crisp romaine, grilled chicken, crunchy croutons and a tangy homemade Caesar dressing.",
       "prep_time": 20, "cook_time": 15, "servings": 2, "difficulty": "medium",
@@ -283,6 +303,8 @@
     {
       "title": "Caprese Salad",
       "image_url": "https://images.unsplash.com/photo-1769458313937-b5ad8f84942e?auto=format&fit=crop&w=1200&q=80",
+      "video_url": "https://www.youtube.com/watch?v=pgLhokt0uAQ",
+      "nutrition": {"calories": 470, "protein": 29, "fat": 35, "carbs": 8},
       "category": "salads",
       "description": "Simple Italian salad of ripe tomatoes, fresh mozzarella and basil.",
       "prep_time": 10, "cook_time": 0, "servings": 2, "difficulty": "easy",
@@ -305,6 +327,8 @@
     {
       "title": "Quinoa Avocado Salad",
       "image_url": "https://images.unsplash.com/photo-1542814880-7e62cf14b7c8?auto=format&fit=crop&w=1200&q=80",
+      "video_url": "https://www.youtube.com/watch?v=UDbs3aAzbas",
+      "nutrition": {"calories": 290, "protein": 7, "fat": 18, "carbs": 26},
       "category": "salads",
       "description": "A filling, protein-rich salad with fluffy quinoa, creamy avocado and a zesty lemon dressing.",
       "prep_time": 15, "cook_time": 15, "servings": 4, "difficulty": "easy",
@@ -330,6 +354,8 @@
     {
       "title": "Tomato Bruschetta",
       "image_url": "https://images.unsplash.com/photo-1572695157366-5e585ab2b69f?auto=format&fit=crop&w=1200&q=80",
+      "video_url": "https://www.youtube.com/watch?v=Q3xg35pcLyo",
+      "nutrition": {"calories": 270, "protein": 6, "fat": 11, "carbs": 36},
       "category": "appetizers",
       "description": "Toasted bread rubbed with garlic and topped with juicy tomatoes and fresh basil.",
       "prep_time": 10, "cook_time": 5, "servings": 4, "difficulty": "easy",
@@ -353,6 +379,8 @@
     {
       "title": "Cheesy Stuffed Mushrooms",
       "image_url": "https://images.unsplash.com/photo-1640456604089-cc18763be2b5?auto=format&fit=crop&w=1200&q=80",
+      "video_url": "https://www.youtube.com/watch?v=Y3anbFCWjb4",
+      "nutrition": {"calories": 190, "protein": 6, "fat": 15, "carbs": 7},
       "category": "appetizers",
       "description": "Bite-sized mushrooms filled with garlicky cream cheese and baked under a crispy crumb.",
       "prep_time": 15, "cook_time": 20, "servings": 4, "difficulty": "easy",
@@ -378,6 +406,8 @@
     {
       "title": "Fresh Guacamole",
       "image_url": "https://images.unsplash.com/photo-1680992071073-cb1696ba8d3e?auto=format&fit=crop&w=1200&q=80",
+      "video_url": "https://www.youtube.com/watch?v=tHVzFLtvbGQ",
+      "nutrition": {"calories": 200, "protein": 3, "fat": 17, "carbs": 10},
       "category": "appetizers",
       "description": "Chunky avocado dip with lime, onion and tomato - ready in ten minutes.",
       "prep_time": 10, "cook_time": 0, "servings": 4, "difficulty": "easy",
@@ -400,6 +430,8 @@
     {
       "title": "Cheese Quesadillas",
       "image_url": "https://images.unsplash.com/photo-1673990349292-ed2dfa7988c9?auto=format&fit=crop&w=1200&q=80",
+      "video_url": "https://www.youtube.com/watch?v=mUA5m-113HQ",
+      "nutrition": {"calories": 435, "protein": 16, "fat": 25, "carbs": 35},
       "category": "appetizers",
       "description": "Golden, crispy tortillas filled with melted cheddar, peppers and onion.",
       "prep_time": 10, "cook_time": 10, "servings": 4, "difficulty": "easy",
@@ -422,6 +454,8 @@
     {
       "title": "Fudgy Chocolate Brownies",
       "image_url": "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=1200&q=80",
+      "video_url": "https://www.youtube.com/watch?v=X9hKRIQ3uxc",
+      "nutrition": {"calories": 300, "protein": 4, "fat": 18, "carbs": 32},
       "category": "desserts",
       "description": "Rich, dense brownies with a crackly top and a gooey chocolate centre.",
       "prep_time": 15, "cook_time": 25, "servings": 12, "difficulty": "easy",
@@ -447,6 +481,8 @@
     {
       "title": "Classic Apple Pie",
       "image_url": "https://images.unsplash.com/photo-1535920527002-b35e96722eb9?auto=format&fit=crop&w=1200&q=80",
+      "video_url": "https://www.youtube.com/watch?v=KbyahTnzbKA",
+      "nutrition": {"calories": 470, "protein": 5, "fat": 22, "carbs": 63},
       "category": "desserts",
       "description": "Buttery double-crust pie filled with cinnamon-spiced apples.",
       "prep_time": 40, "cook_time": 50, "servings": 8, "difficulty": "hard",
@@ -473,6 +509,8 @@
     {
       "title": "Vanilla Panna Cotta",
       "image_url": "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=1200&q=80",
+      "video_url": "https://www.youtube.com/watch?v=egUBoPK9v7I",
+      "nutrition": {"calories": 520, "protein": 5, "fat": 43, "carbs": 25},
       "category": "desserts",
       "description": "Silky Italian set cream flavoured with vanilla and served with fresh strawberries.",
       "prep_time": 15, "cook_time": 10, "servings": 4, "difficulty": "medium",
@@ -495,6 +533,8 @@
     {
       "title": "Moist Banana Bread",
       "image_url": "https://images.unsplash.com/photo-1632931057819-4eefffa8e007?auto=format&fit=crop&w=1200&q=80",
+      "video_url": "https://www.youtube.com/watch?v=3ZG1-o2aqeU",
+      "nutrition": {"calories": 275, "protein": 5, "fat": 11, "carbs": 39},
       "category": "desserts",
       "description": "A soft, fragrant loaf that turns overripe bananas into a treat.",
       "prep_time": 15, "cook_time": 55, "servings": 10, "difficulty": "easy",
@@ -519,6 +559,8 @@
     {
       "title": "Fluffy Pancakes",
       "image_url": "https://images.unsplash.com/photo-1528207776546-365bb710ee93?auto=format&fit=crop&w=1200&q=80",
+      "video_url": "https://www.youtube.com/watch?v=9zCVCL4V8JQ",
+      "nutrition": {"calories": 340, "protein": 10, "fat": 11, "carbs": 50},
       "category": "breakfast",
       "description": "Thick, golden American-style pancakes - perfect with maple syrup and berries.",
       "prep_time": 10, "cook_time": 15, "servings": 4, "difficulty": "easy",
@@ -543,6 +585,8 @@
     {
       "title": "Classic French Omelette",
       "image_url": "https://images.unsplash.com/photo-1677844592730-ce9c936d8f1a?auto=format&fit=crop&w=1200&q=80",
+      "video_url": "https://www.youtube.com/watch?v=bF4bp-lRbDg",
+      "nutrition": {"calories": 320, "protein": 19, "fat": 26, "carbs": 2},
       "category": "breakfast",
       "description": "A soft, buttery omelette that is ready in five minutes.",
       "prep_time": 5, "cook_time": 5, "servings": 1, "difficulty": "medium",
@@ -566,6 +610,8 @@
     {
       "title": "Avocado Toast with Poached Egg",
       "image_url": "https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=1200&q=80",
+      "video_url": "https://www.youtube.com/watch?v=VMRnBM7Au88",
+      "nutrition": {"calories": 290, "protein": 12, "fat": 17, "carbs": 24},
       "category": "breakfast",
       "description": "Crispy toast topped with lemony smashed avocado and a soft poached egg.",
       "prep_time": 5, "cook_time": 10, "servings": 2, "difficulty": "easy",
@@ -589,6 +635,8 @@
     {
       "title": "Berry Overnight Oats",
       "image_url": "https://images.unsplash.com/photo-1490371475955-4cb3bfc72f71?auto=format&fit=crop&w=1200&q=80",
+      "video_url": "https://www.youtube.com/watch?v=08MTATIFaPg",
+      "nutrition": {"calories": 610, "protein": 27, "fat": 17, "carbs": 85},
       "category": "breakfast",
       "description": "No-cook creamy oats prepared the night before - a healthy grab-and-go breakfast.",
       "prep_time": 5, "cook_time": 0, "servings": 1, "difficulty": "easy",
@@ -610,6 +658,8 @@
     {
       "title": "Chicken Tikka Masala",
       "image_url": "https://images.unsplash.com/photo-1772730064970-a7b2735c93b9?auto=format&fit=crop&w=1200&q=80",
+      "video_url": "https://www.youtube.com/watch?v=XY7k2k8QBNM",
+      "nutrition": {"calories": 770, "protein": 55, "fat": 30, "carbs": 70},
       "category": "main-courses",
       "description": "Tender marinated chicken in a rich, mildly spiced tomato and cream sauce - a curry-house classic.",
       "prep_time": 20, "cook_time": 30, "servings": 4, "difficulty": "medium",
@@ -640,6 +690,8 @@
     {
       "title": "Spaghetti Bolognese",
       "image_url": "https://images.unsplash.com/photo-1761545832779-bc0b4290fc5e?auto=format&fit=crop&w=1200&q=80",
+      "video_url": "https://www.youtube.com/watch?v=Sk_CGtA4HIY",
+      "nutrition": {"calories": 790, "protein": 45, "fat": 30, "carbs": 85},
       "category": "main-courses",
       "description": "A slow-simmered beef and tomato ragu tossed with spaghetti and finished with parmesan.",
       "prep_time": 15, "cook_time": 60, "servings": 4, "difficulty": "easy",
@@ -669,6 +721,8 @@
     {
       "title": "Chana Masala",
       "image_url": "https://images.unsplash.com/photo-1788602564560-9bcbf0f9acb6?auto=format&fit=crop&w=1200&q=80",
+      "video_url": "https://www.youtube.com/watch?v=W9jQkOyjmAs",
+      "nutrition": {"calories": 500, "protein": 16, "fat": 10, "carbs": 86},
       "category": "main-courses",
       "description": "A hearty vegetarian curry of chickpeas simmered in a fragrant onion, tomato and spice sauce.",
       "prep_time": 10, "cook_time": 25, "servings": 4, "difficulty": "easy",
@@ -698,6 +752,8 @@
     {
       "title": "Rosemary Garlic Lamb Chops",
       "image_url": "https://images.unsplash.com/photo-1766589152485-9aafd9812a19?auto=format&fit=crop&w=1200&q=80",
+      "video_url": "https://www.youtube.com/watch?v=oKACBWUXg0c",
+      "nutrition": {"calories": 550, "protein": 36, "fat": 45, "carbs": 1},
       "category": "main-courses",
       "description": "Juicy pan-seared lamb chops with garlic, rosemary and lemon - ready in under half an hour.",
       "prep_time": 15, "cook_time": 10, "servings": 4, "difficulty": "medium",
@@ -721,6 +777,8 @@
     {
       "title": "Beef Street Tacos",
       "image_url": "https://images.unsplash.com/photo-1599974579688-8dbdd335c77f?auto=format&fit=crop&w=1200&q=80",
+      "video_url": "https://www.youtube.com/watch?v=hkLRAOAOC6I",
+      "nutrition": {"calories": 440, "protein": 37, "fat": 17, "carbs": 32},
       "category": "main-courses",
       "description": "Small tortillas filled with seared, spiced beef, fresh onion, cilantro and a squeeze of lime.",
       "prep_time": 15, "cook_time": 10, "servings": 4, "difficulty": "easy",
@@ -747,6 +805,8 @@
     {
       "title": "French Onion Soup",
       "image_url": "https://images.unsplash.com/photo-1782023035913-59403dfb45d2?auto=format&fit=crop&w=1200&q=80",
+      "video_url": "https://www.youtube.com/watch?v=1qRir364aNk",
+      "nutrition": {"calories": 410, "protein": 15, "fat": 22, "carbs": 38},
       "category": "soups",
       "description": "Deeply caramelised onions in a rich broth, topped with toasted bread and bubbling melted cheese.",
       "prep_time": 15, "cook_time": 60, "servings": 4, "difficulty": "medium",
@@ -773,6 +833,8 @@
     {
       "title": "Hearty Minestrone",
       "image_url": "https://images.unsplash.com/photo-1611068120813-eca5a8cbf793?auto=format&fit=crop&w=1200&q=80",
+      "video_url": "https://www.youtube.com/watch?v=alU_S3c8XBo",
+      "nutrition": {"calories": 260, "protein": 10, "fat": 9, "carbs": 34},
       "category": "soups",
       "description": "An Italian vegetable soup packed with beans, pasta and seasonal vegetables.",
       "prep_time": 15, "cook_time": 35, "servings": 6, "difficulty": "easy",
@@ -804,6 +866,8 @@
     {
       "title": "Red Lentil Soup",
       "image_url": "https://images.unsplash.com/photo-1620791144170-8a443bf37a33?auto=format&fit=crop&w=1200&q=80",
+      "video_url": "https://www.youtube.com/watch?v=hL0q8o5OTwQ",
+      "nutrition": {"calories": 315, "protein": 16, "fat": 8, "carbs": 44},
       "category": "soups",
       "description": "A silky, warming soup of red lentils, carrot and cumin, brightened with lemon.",
       "prep_time": 10, "cook_time": 30, "servings": 4, "difficulty": "easy",
@@ -830,6 +894,8 @@
     {
       "title": "Roasted Butternut Squash Soup",
       "image_url": "https://images.unsplash.com/photo-1476718406336-bb5a9690ee2a?auto=format&fit=crop&w=1200&q=80",
+      "video_url": "https://www.youtube.com/watch?v=Fjf8rI6z9uY",
+      "nutrition": {"calories": 240, "protein": 4, "fat": 13, "carbs": 28},
       "category": "soups",
       "description": "Velvety roasted squash soup with a hint of nutmeg, topped with toasted pumpkin seeds.",
       "prep_time": 15, "cook_time": 35, "servings": 4, "difficulty": "easy",
@@ -857,6 +923,8 @@
     {
       "title": "Potato Leek Soup",
       "image_url": "https://images.unsplash.com/photo-1616501268826-ee9731c915d4?auto=format&fit=crop&w=1200&q=80",
+      "video_url": "https://www.youtube.com/watch?v=7og3ZBs81AU",
+      "nutrition": {"calories": 285, "protein": 5, "fat": 15, "carbs": 32},
       "category": "soups",
       "description": "A simple, creamy French-style soup of potatoes and gently softened leeks.",
       "prep_time": 15, "cook_time": 30, "servings": 4, "difficulty": "easy",
@@ -882,6 +950,8 @@
     {
       "title": "Grilled Chicken Avocado Salad",
       "image_url": "https://images.unsplash.com/photo-1761315600943-d8a5bb0c499f?auto=format&fit=crop&w=1200&q=80",
+      "video_url": "https://www.youtube.com/watch?v=brdYAn6EZcU",
+      "nutrition": {"calories": 600, "protein": 50, "fat": 38, "carbs": 14},
       "category": "salads",
       "description": "Juicy grilled chicken on crisp lettuce with avocado, tomatoes and a zesty lime dressing.",
       "prep_time": 15, "cook_time": 15, "servings": 2, "difficulty": "easy",
@@ -908,6 +978,8 @@
     {
       "title": "Fresh Fruit Salad",
       "image_url": "https://images.unsplash.com/photo-1760881592698-abbf44a47872?auto=format&fit=crop&w=1200&q=80",
+      "video_url": "https://www.youtube.com/watch?v=DJ_bAgvVNaA",
+      "nutrition": {"calories": 180, "protein": 2, "fat": 1, "carbs": 42},
       "category": "salads",
       "description": "A bright mix of seasonal fruit tossed in a light honey and lime dressing with fresh mint.",
       "prep_time": 15, "cook_time": 0, "servings": 4, "difficulty": "easy",
@@ -932,6 +1004,8 @@
     {
       "title": "Tabbouleh",
       "image_url": "https://images.unsplash.com/photo-1786174044919-c2119725afa1?auto=format&fit=crop&w=1200&q=80",
+      "video_url": "https://www.youtube.com/watch?v=mUdAO_oOfVM",
+      "nutrition": {"calories": 225, "protein": 4, "fat": 14, "carbs": 20},
       "category": "salads",
       "description": "A fresh Lebanese salad of parsley, mint, tomato and bulgur in a lemony olive oil dressing.",
       "prep_time": 25, "cook_time": 0, "servings": 4, "difficulty": "easy",
@@ -957,6 +1031,8 @@
     {
       "title": "Classic Coleslaw",
       "image_url": "https://images.unsplash.com/photo-1781019450251-26e5ef42e089?auto=format&fit=crop&w=1200&q=80",
+      "video_url": "https://www.youtube.com/watch?v=qMBq0t_nJW8",
+      "nutrition": {"calories": 115, "protein": 1, "fat": 9, "carbs": 7},
       "category": "salads",
       "description": "Crunchy shredded cabbage and carrot in a creamy, tangy dressing - perfect for barbecues.",
       "prep_time": 15, "cook_time": 0, "servings": 6, "difficulty": "easy",
@@ -982,6 +1058,8 @@
     {
       "title": "Beet and Goat Cheese Salad",
       "image_url": "https://images.unsplash.com/photo-1561043433-aaf687c4cf04?auto=format&fit=crop&w=1200&q=80",
+      "video_url": "https://www.youtube.com/watch?v=VOOUXDFw_KA",
+      "nutrition": {"calories": 340, "protein": 11, "fat": 26, "carbs": 15},
       "category": "salads",
       "description": "Sweet roasted beetroot with creamy goat cheese, peppery greens and toasted walnuts.",
       "prep_time": 15, "cook_time": 45, "servings": 4, "difficulty": "easy",
@@ -1007,6 +1085,8 @@
     {
       "title": "Classic Hummus",
       "image_url": "https://images.unsplash.com/photo-1637949385162-e416fb15b2ce?auto=format&fit=crop&w=1200&q=80",
+      "video_url": "https://www.youtube.com/watch?v=_JNhOq14irM",
+      "nutrition": {"calories": 260, "protein": 9, "fat": 16, "carbs": 21},
       "category": "appetizers",
       "description": "Smooth, creamy chickpea dip with tahini, lemon and garlic, finished with olive oil.",
       "prep_time": 10, "cook_time": 0, "servings": 6, "difficulty": "easy",
@@ -1032,6 +1112,8 @@
     {
       "title": "Avocado Deviled Eggs",
       "image_url": "https://images.unsplash.com/photo-1763381655336-503db9bda21a?auto=format&fit=crop&w=1200&q=80",
+      "video_url": "https://www.youtube.com/watch?v=R-qmU9kHXxM",
+      "nutrition": {"calories": 125, "protein": 7, "fat": 10, "carbs": 2},
       "category": "appetizers",
       "description": "A fresh twist on deviled eggs, with a creamy avocado and lime filling.",
       "prep_time": 15, "cook_time": 12, "servings": 6, "difficulty": "easy",
@@ -1057,6 +1139,8 @@
     {
       "title": "Fresh Spring Rolls",
       "image_url": "https://images.unsplash.com/photo-1761315413785-0bf98364ceab?auto=format&fit=crop&w=1200&q=80",
+      "video_url": "https://www.youtube.com/watch?v=dYgRHTSdOGE",
+      "nutrition": {"calories": 260, "protein": 15, "fat": 1, "carbs": 47},
       "category": "appetizers",
       "description": "Rice paper rolls filled with shrimp, crunchy vegetables and herbs, served with a dipping sauce.",
       "prep_time": 30, "cook_time": 5, "servings": 4, "difficulty": "medium",
@@ -1083,6 +1167,8 @@
     {
       "title": "Cheesy Garlic Bread",
       "image_url": "https://images.unsplash.com/photo-1761344788266-5f6957aeea33?auto=format&fit=crop&w=1200&q=80",
+      "video_url": "https://www.youtube.com/watch?v=GrYb6cXYR30",
+      "nutrition": {"calories": 290, "protein": 10, "fat": 17, "carbs": 23},
       "category": "appetizers",
       "description": "Crispy baguette with garlic-herb butter and a golden layer of melted cheese.",
       "prep_time": 10, "cook_time": 12, "servings": 6, "difficulty": "easy",
@@ -1107,6 +1193,8 @@
     {
       "title": "Loaded Nachos",
       "image_url": "https://images.unsplash.com/photo-1768252688649-13d169feadc0?auto=format&fit=crop&w=1200&q=80",
+      "video_url": "https://www.youtube.com/watch?v=Y73TVwFFNsE",
+      "nutrition": {"calories": 540, "protein": 22, "fat": 34, "carbs": 35},
       "category": "appetizers",
       "description": "Crunchy tortilla chips piled high with melted cheese, crispy bacon, sour cream and chives.",
       "prep_time": 10, "cook_time": 10, "servings": 4, "difficulty": "easy",
@@ -1132,6 +1220,8 @@
     {
       "title": "Classic Tiramisu",
       "image_url": "https://images.unsplash.com/photo-1766232333746-b0a2697d6d0d?auto=format&fit=crop&w=1200&q=80",
+      "video_url": "https://www.youtube.com/watch?v=7VTtenyKRg4",
+      "nutrition": {"calories": 435, "protein": 8, "fat": 31, "carbs": 32},
       "category": "desserts",
       "description": "Coffee-soaked sponge fingers layered with light mascarpone cream and dusted with cocoa.",
       "prep_time": 30, "cook_time": 0, "servings": 8, "difficulty": "medium",
@@ -1155,6 +1245,8 @@
     {
       "title": "Blueberry Cheesecake",
       "image_url": "https://images.unsplash.com/photo-1779282159217-226d9e831c03?auto=format&fit=crop&w=1200&q=80",
+      "video_url": "https://www.youtube.com/watch?v=beDAwNsKZUA",
+      "nutrition": {"calories": 480, "protein": 8, "fat": 32, "carbs": 40},
       "category": "desserts",
       "description": "A creamy baked vanilla cheesecake on a buttery biscuit base, topped with blueberry sauce.",
       "prep_time": 30, "cook_time": 60, "servings": 10, "difficulty": "hard",
@@ -1181,6 +1273,8 @@
     {
       "title": "Chocolate Chip Cookies",
       "image_url": "https://images.unsplash.com/photo-1782227149180-2d321c5042ed?auto=format&fit=crop&w=1200&q=80",
+      "video_url": "https://www.youtube.com/watch?v=PFJAuAWxuvI",
+      "nutrition": {"calories": 230, "protein": 3, "fat": 12, "carbs": 28},
       "category": "desserts",
       "description": "Classic cookies with crisp edges, chewy centres and plenty of chocolate chips.",
       "prep_time": 15, "cook_time": 12, "servings": 20, "difficulty": "easy",
@@ -1207,6 +1301,8 @@
     {
       "title": "Lemon Tart",
       "image_url": "https://images.unsplash.com/photo-1768236360495-8c32c6645590?auto=format&fit=crop&w=1200&q=80",
+      "video_url": "https://www.youtube.com/watch?v=CD7igrXVgVE",
+      "nutrition": {"calories": 400, "protein": 6, "fat": 22, "carbs": 45},
       "category": "desserts",
       "description": "A crisp, buttery pastry shell filled with a silky, tangy lemon custard.",
       "prep_time": 30, "cook_time": 40, "servings": 8, "difficulty": "hard",
@@ -1232,6 +1328,8 @@
     {
       "title": "Creamy Rice Pudding",
       "image_url": "https://images.unsplash.com/photo-1777613112969-d7511ddfbe15?auto=format&fit=crop&w=1200&q=80",
+      "video_url": "https://www.youtube.com/watch?v=f52Pyr6swKQ",
+      "nutrition": {"calories": 345, "protein": 10, "fat": 12, "carbs": 50},
       "category": "desserts",
       "description": "Comforting slow-cooked rice pudding with vanilla and a touch of cinnamon.",
       "prep_time": 5, "cook_time": 40, "servings": 4, "difficulty": "easy",
@@ -1256,6 +1354,8 @@
     {
       "title": "Shakshuka",
       "image_url": "https://images.unsplash.com/photo-1757972367524-5272633a75df?auto=format&fit=crop&w=1200&q=80",
+      "video_url": "https://www.youtube.com/watch?v=urMyZ1WosYE",
+      "nutrition": {"calories": 330, "protein": 15, "fat": 22, "carbs": 16},
       "category": "breakfast",
       "description": "Eggs gently poached in a spiced tomato and pepper sauce - a one-pan breakfast to share.",
       "prep_time": 10, "cook_time": 20, "servings": 2, "difficulty": "easy",
@@ -1286,6 +1386,8 @@
     {
       "title": "Cinnamon French Toast",
       "image_url": "https://images.unsplash.com/photo-1484723091739-30a097e8f929?auto=format&fit=crop&w=1200&q=80",
+      "video_url": "https://www.youtube.com/watch?v=njuQDii24Dk",
+      "nutrition": {"calories": 345, "protein": 14, "fat": 15, "carbs": 38},
       "category": "breakfast",
       "description": "Golden, custardy slices of bread with cinnamon and vanilla, topped with fresh berries.",
       "prep_time": 5, "cook_time": 10, "servings": 2, "difficulty": "easy",
@@ -1313,6 +1415,8 @@
     {
       "title": "Breakfast Burrito",
       "image_url": "https://images.unsplash.com/photo-1635107420756-9f930ed6c97b?auto=format&fit=crop&w=1200&q=80",
+      "video_url": "https://www.youtube.com/watch?v=8rWIIQfCG1k",
+      "nutrition": {"calories": 685, "protein": 30, "fat": 38, "carbs": 55},
       "category": "breakfast",
       "description": "A warm tortilla wrapped around scrambled eggs, crispy potatoes, peppers and melted cheese.",
       "prep_time": 10, "cook_time": 15, "servings": 2, "difficulty": "easy",
@@ -1341,6 +1445,8 @@
     {
       "title": "Blueberry Muffins",
       "image_url": "https://images.unsplash.com/photo-1767634480773-37e4b962fa1d?auto=format&fit=crop&w=1200&q=80",
+      "video_url": "https://www.youtube.com/watch?v=298pJ8G3Dj8",
+      "nutrition": {"calories": 220, "protein": 4, "fat": 8, "carbs": 33},
       "category": "breakfast",
       "description": "Light, fluffy muffins bursting with juicy blueberries - perfect for a weekend breakfast.",
       "prep_time": 15, "cook_time": 22, "servings": 12, "difficulty": "easy",
@@ -1367,6 +1473,8 @@
     {
       "title": "Eggs Benedict",
       "image_url": "https://images.unsplash.com/photo-1785697383751-2331ab65e5af?auto=format&fit=crop&w=1200&q=80",
+      "video_url": "https://www.youtube.com/watch?v=gBJjRYk0yC0",
+      "nutrition": {"calories": 750, "protein": 34, "fat": 57, "carbs": 28},
       "category": "breakfast",
       "description": "Toasted English muffins topped with ham, poached eggs and buttery hollandaise sauce.",
       "prep_time": 10, "cook_time": 15, "servings": 2, "difficulty": "hard",

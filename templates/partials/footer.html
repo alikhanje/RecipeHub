@@ -34,6 +34,8 @@
       <h2 class="footer-title">Account</h2>
       <ul>
         {% if user.is_authenticated %}
+          <li><a href="{% url 'recipes:submit' %}">Share a recipe</a></li>
+          <li><a href="{% url 'recipes:mine' %}">My recipes</a></li>
           <li><a href="{% url 'users:favorites' %}">My favorites</a></li>
         {% else %}
           <li><a href="{% url 'users:login' %}">Log in</a></li>

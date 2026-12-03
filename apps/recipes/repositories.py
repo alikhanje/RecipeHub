@@ -71,13 +71,24 @@ class RecipeRepository(BaseRepository):
         """Case-insensitive duplicate check used by imports."""
         return self.get_queryset().filter(title__iexact=title.strip()).exists()
 
-    def fill_missing_image_url(self, title: str, image_url: str) -> bool:
-        """Set ``image_url`` on the recipe with this title if it has none yet."""
-        updated = (
-            self.model.objects.filter(title__iexact=title.strip(), image_url="")
-            .update(image_url=image_url)
-        )
-        return updated > 0
+    def fill_missing_fields(self, title: str, **values) -> bool:
+        """Copy ``values`` onto the recipe with this title, but only into empty fields.
+
+        Existing values (e.g. set by an admin) are never overwritten.
+        Returns True if anything changed.
+        """
+        recipe = self.model.objects.filter(title__iexact=title.strip()).first()
+        if recipe is None:
+            return False
+        changed = [
+            name for name, value in values.items()
+            if value not in (None, "") and getattr(recipe, name) in (None, "")
+        ]
+        for name in changed:
+            setattr(recipe, name, values[name])
+        if changed:
+            recipe.save(update_fields=[*changed, "updated_at"])
+        return bool(changed)
 
     def add_ingredient(self, recipe: Recipe, ingredient, position: int, **fields) -> RecipeIngredient:
         """Link an ingredient to a recipe (quantity, unit, note, is_optional)."""
@@ -115,6 +126,10 @@ class RecipeRepository(BaseRepository):
             .filter(rating_count__gt=0)
             .order_by(*self.SORT_OPTIONS["popular"])[:limit]
         )
+
+    def list_by_author(self, user) -> models.QuerySet:
+        """Recipes shared by ``user``, newest first."""
+        return self.get_queryset().filter(author=user).order_by("-created_at", "title")
 
     def list_related(self, recipe: Recipe, limit: int = 4) -> models.QuerySet:
         """Other recipes of the same category, most popular first."""

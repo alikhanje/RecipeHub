@@ -8,11 +8,14 @@ from dataclasses import dataclass, field
 from decimal import Decimal
 
 from django.core.cache import cache
+from django.core.exceptions import PermissionDenied
 from django.core.paginator import Page, Paginator
+from django.db import transaction
 
 from apps.core.config import get_config
 
 from .adapters import RecipeSource
+from .dto import RecipeData
 from .factories import RecipeFactoryProvider, RecipeValidationError, UnknownCategoryError
 from .models import Category, Recipe
 from .repositories import CategoryRepository, RecipeRepository
@@ -145,3 +148,53 @@ class RecipeQueryService:
     @classmethod
     def invalidate_popular_cache(cls) -> None:
         cache.delete(cls.POPULAR_CACHE_KEY)
+
+
+class RecipeSubmissionService:
+    """Recipes shared by users through the website.
+
+    A submission goes through exactly the same path as an imported recipe:
+    the category's Factory validates it and builds it (Factory Method), so
+    category rules apply equally to every source. The service adds what is
+    specific to user content: the author, an uploaded photo, and the rule that
+    only the author (or staff) may delete it.
+    """
+
+    def __init__(
+        self,
+        recipe_repository: RecipeRepository | None = None,
+        factory_provider: type[RecipeFactoryProvider] = RecipeFactoryProvider,
+    ) -> None:
+        self.recipes = recipe_repository or RecipeRepository()
+        self.factory_provider = factory_provider
+
+    def submit(self, user, data: RecipeData, image=None) -> Recipe:
+        """Create the recipe; raises RecipeValidationError / UnknownCategoryError."""
+        if not getattr(user, "is_authenticated", False):
+            raise PermissionDenied("You must be logged in to share recipes.")
+        factory = self.factory_provider.get_factory(data.category_slug)
+        with transaction.atomic():
+            recipe = factory.create(data)
+            recipe.author = user
+            update_fields = ["author"]
+            if image:
+                recipe.image.save(image.name, image, save=False)
+                update_fields.append("image")
+            recipe.save(update_fields=update_fields)
+        return recipe
+
+    def list_for_user(self, user):
+        return self.recipes.list_by_author(user)
+
+    @staticmethod
+    def can_delete(user, recipe: Recipe) -> bool:
+        if not getattr(user, "is_authenticated", False):
+            return False
+        return user.is_staff or (recipe.author_id is not None and recipe.author_id == user.pk)
+
+    def delete(self, user, recipe: Recipe) -> None:
+        if not self.can_delete(user, recipe):
+            raise PermissionDenied("Only the author can delete this recipe.")
+        if recipe.image:
+            recipe.image.delete(save=False)  # remove the uploaded file as well
+        self.recipes.delete(recipe)

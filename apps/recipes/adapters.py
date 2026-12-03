@@ -31,7 +31,7 @@ import io
 import json
 import re
 from abc import ABC, abstractmethod
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 from fractions import Fraction
 from pathlib import Path
 from typing import Any
@@ -156,6 +156,26 @@ def _difficulty(value: Any) -> str | None:
     return text or None
 
 
+def _to_decimal(value: Any, field: str) -> Decimal | None:
+    """Optional decimal such as 12.5 or "12,5"; ``None`` if empty."""
+    if value is None or (isinstance(value, str) and not value.strip()):
+        return None
+    try:
+        return Decimal(str(value).strip().replace(",", "."))
+    except InvalidOperation as exc:
+        raise ValueError(f"{field} must be a number, got {value!r}") from exc
+
+
+def _nutrition(source: dict) -> dict:
+    """Translate calories / protein / fat / carbs into RecipeData fields."""
+    return {
+        "calories": _to_int(source.get("calories"), "calories", default=None),
+        "protein_grams": _to_decimal(source.get("protein"), "protein"),
+        "fat_grams": _to_decimal(source.get("fat"), "fat"),
+        "carbs_grams": _to_decimal(source.get("carbs"), "carbs"),
+    }
+
+
 # --- Target interface ----------------------------------------------------------
 
 
@@ -188,7 +208,10 @@ class JsonRecipeAdapter(RecipeSource):
             "ingredients": [{"name": "flour", "quantity": 200, "unit": "grams",
                              "note": "sifted", "optional": false}],
             "steps": ["...", "..."],
-            "image_url": "https://..."   (optional)
+            "image_url": "https://...",                         (optional)
+            "video_url": "https://www.youtube.com/watch?v=...",  (optional)
+            "nutrition": {"calories": 450, "protein": 30,       (optional,
+                          "fat": 18, "carbs": 40}                per serving)
         }]}
     """
 
@@ -236,6 +259,8 @@ class JsonRecipeAdapter(RecipeSource):
             ingredients=tuple(self._convert_ingredient(entry) for entry in item["ingredients"]),
             steps=tuple(str(step).strip() for step in item.get("steps", []) if str(step).strip()),
             image_url=str(item.get("image_url") or item.get("image") or "").strip(),
+            video_url=str(item.get("video_url") or item.get("video") or "").strip(),
+            **_nutrition(item.get("nutrition") or {}),
         )
 
     @staticmethod
@@ -260,7 +285,8 @@ class CsvRecipeAdapter(RecipeSource):
     """Adapts a flat CSV spreadsheet (one recipe per row) into RecipeData.
 
     Columns: ``title, category, description, prep_time, cook_time, servings,
-    difficulty, ingredients, steps`` and optionally ``image_url``.
+    difficulty, ingredients, steps`` and optionally ``image_url``,
+    ``video_url``, ``calories``, ``protein``, ``fat``, ``carbs``.
 
     * ``ingredients`` - lines separated by ``;``, each in the free-text form
       accepted by :func:`parse_ingredient_line`, e.g.
@@ -322,6 +348,8 @@ class CsvRecipeAdapter(RecipeSource):
             ingredients=ingredients,
             steps=steps,
             image_url=(row.get("image_url") or "").strip(),
+            video_url=(row.get("video_url") or "").strip(),
+            **_nutrition(row),
         )
 
 

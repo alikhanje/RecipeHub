@@ -4,9 +4,9 @@
 
 | Metric | Result |
 |---|---|
-| Automated tests | **355** (103 unit, 252 integration), all passing |
-| Statement coverage of application code | **99 %** (1,610 statements, 10 not executed) — [full report](reports/test-coverage.txt) |
-| Bandit static security analysis | **0 issues** (Low/Medium/High), 3,011 lines scanned, no `# nosec` — [full report](reports/bandit.txt) |
+| Automated tests | **428** (124 unit, 304 integration), all passing |
+| Statement coverage of application code | **99 %** (1,830 statements, 13 not executed) — [full report](reports/test-coverage.txt) |
+| Bandit static security analysis | **0 issues** (Low/Medium/High), 3,419 lines scanned, no `# nosec` — [full report](reports/bandit.txt) |
 | `manage.py check --deploy` (debug off) | 1 informational warning (HSTS preload, an opt-in browser list) |
 | Migrations in sync with models | Yes (`makemigrations --check`) |
 
@@ -67,6 +67,7 @@ Principles:
 | `unit/test_adapters.py` | 19 | Adapter: unit/category aliases, quantity and ingredient-line parsing, JSON and CSV translation, error reporting |
 | `unit/test_model_helpers.py` | 6 | Name normalization, quantity display, slugs, total time |
 | `unit/test_template_tags.py` | 5 | Star rating, time formatting, pagination query strings, fill steps |
+| `unit/test_video.py` | 4 | YouTube link parsing (watch, youtu.be, embed, shorts), rejection of other sites, canonical and embed URLs |
 | `integration/test_factory_method.py` | 10 | Factory Method: provider, per-category defaults and rules, validation, transactions |
 | `integration/test_recipe_import.py` | 5 | Adapter + Factory together; `import_recipes` command |
 | `integration/test_rating_observers.py` | 11 | Observer in the app: recalculation, cache invalidation, audit log, rollback, validation |
@@ -86,8 +87,10 @@ Principles:
 | `integration/test_recipe_images.py` | 6 | Image URLs through adapters/factories, placeholders, backfill |
 | `integration/test_edge_cases.py` | 12 | Edge cases found through the coverage report |
 | `integration/test_project_setup.py` | 5 | Apps installed, custom user model, basic page rendering |
+| `integration/test_nutrition_and_video.py` | 13 | Nutrition and video through import, factory rules, detail page and cards, CSP `frame-src`, sample data consistency, seed backfill, reserved slugs |
+| `integration/test_recipe_submission.py` | 25 | Sharing recipes: login, valid submission, photo upload, validation and size limits, Factory category rules, ingredient search, my recipes, deletion rights |
 
-\* Number of test functions; parametrized functions run several times, giving 355 test runs in total.
+\* Number of test functions; parametrized functions run several times, giving 428 test runs in total.
 
 ## 6. Test cases
 
@@ -179,10 +182,27 @@ Format: **ID — what is checked — input/steps — expected result — automat
 | TC-55 | POST-only state changes | GET to review, favorite and logout endpoints | 405 | `integration/test_security.py::test_state_changing_endpoints_reject_get` |
 | TC-56 | Production safety | Debug off without secret key; with key | Startup refused; secure cookies, HTTPS redirect, HSTS enabled | `integration/test_security.py::test_production_settings_refuse_to_start_without_secret_key`, `::test_production_settings_enable_https_protections` |
 
+### 6.7 Nutrition, video tutorials and user recipes
+
+| ID | Description | Steps / input | Expected result | Test |
+|---|---|---|---|---|
+| TC-57 | Nutrition and video on the recipe page | Recipe with 170 kcal, 4 / 8 / 21.5 g and a YouTube URL | Nutrition block with all four values; `youtube-nocookie.com` player embedded; "Watch on YouTube" link | `integration/test_nutrition_and_video.py::test_detail_page_shows_nutrition_and_embedded_video` |
+| TC-58 | Nutrition on recipe cards | Catalog page | "170 kcal · P 4 · F 8 · C 21.5" on the card | `integration/test_nutrition_and_video.py::test_recipe_card_shows_calories_and_macros` |
+| TC-59 | Only YouTube links | Vimeo link, playlist, look-alike domains, `javascript:` | Rejected | `unit/test_video.py::test_rejects_everything_else` |
+| TC-60 | Implausible nutrition rejected | 6000 kcal, negative protein | `RecipeValidationError`, nothing saved | `integration/test_nutrition_and_video.py::test_factory_rejects_invalid_nutrition_or_video` |
+| TC-61 | Sample data complete and consistent | Seed; compare macros with calories | Every recipe has nutrition and its own video; macros match calories within 8 % | `integration/test_nutrition_and_video.py::test_every_sample_recipe_has_nutrition_and_a_video`, `::test_sample_macros_add_up_to_the_calories` |
+| TC-62 | Sharing requires login | Anonymous GET `/recipes/new/` | Redirect to login | `integration/test_recipe_submission.py::test_submit_page_requires_login` |
+| TC-63 | Share a recipe | Valid form with free-text ingredients, steps, short YouTube link, nutrition | Recipe created with author, parsed quantities/units/notes, optional ingredient, steps, canonical video URL | `integration/test_recipe_submission.py::test_valid_submission_creates_complete_recipe` |
+| TC-64 | Photo upload | Valid PNG; fake "image"; oversized file | Saved under `media/recipes/`; fake and oversized files rejected | `integration/test_recipe_submission.py::test_submission_with_photo_upload`, `::test_non_image_upload_is_rejected`, `::test_oversized_photo_is_rejected` |
+| TC-65 | Unreadable ingredient line | "200 g" without a name on line 2 | Error naming line 2; nothing saved | `integration/test_recipe_submission.py::test_invalid_submission_shows_errors_and_saves_nothing` |
+| TC-66 | Factory rules apply to user recipes | Soup with cooking time 0 | "Soups recipes need a cooking time." | `integration/test_recipe_submission.py::test_category_rule_from_factory_is_shown` |
+| TC-67 | Shared recipe found by ingredient search | Submit, then search its ingredients | Recipe returned by Exact match | `integration/test_recipe_submission.py::test_submitted_recipe_is_found_by_ingredient_search` |
+| TC-68 | Deletion rights | Author, another user, staff, anonymous, GET | Author and staff delete; other user 403; anonymous redirected to login; GET 405 | `integration/test_recipe_submission.py::test_author_can_delete_own_recipe`, `::test_other_users_cannot_delete`, `::test_staff_can_delete_any_recipe`, `::test_delete_requires_post_and_login` |
+
 ## 7. Coverage
 
-From [reports/test-coverage.txt](reports/test-coverage.txt): 99 % of 1,610
-statements. The 10 lines not executed are:
+From [reports/test-coverage.txt](reports/test-coverage.txt): 99 % of 1,830
+statements. The 13 lines not executed are:
 
 * `config/settings.py` — the PostgreSQL branch and the "no secret key in debug
   mode" fallback (environment-dependent configuration);
@@ -190,7 +210,10 @@ statements. The 10 lines not executed are:
   cache calls (a race that cannot be reproduced reliably in a test);
 * two one-line helpers (`BaseRepository.list_all`, `IngredientRepository.get_by_name`)
   and one defensive adapter branch (an ingredient line that becomes empty
-  after removing "to taste").
+  after removing "to taste");
+* two defensive branches of the seed fill-in step: a data-file entry with an
+  invalid video link, and `RecipeRepository.fill_missing_fields` for a title
+  that no longer exists.
 
 `config/wsgi.py`, `config/asgi.py` (server entry points) and migrations are
 excluded from measurement.

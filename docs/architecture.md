@@ -127,7 +127,7 @@ step fails, nothing is saved.
 
 | To add ... | Do this | Code that does **not** change |
 |---|---|---|
-| A new recipe category | Create the Category, add a `RecipeFactory` subclass and register it in `RecipeFactoryProvider` | Import service, seed command, views |
+| A new recipe category | Create the Category, add a `RecipeFactory` subclass and register it in `RecipeFactoryProvider` | Import service, submission service, seed command, views |
 | A new import format (e.g. XML) | Write a `RecipeSource` adapter and add its file extension to `ADAPTERS_BY_EXTENSION` | Import service, factories |
 | A new reaction to ratings (e.g. e-mail the author) | Write an `Observer` and subscribe it in `register_observers` | `ReviewService`, views |
 | A new matching algorithm | Write a `MatchStrategy` with `@register_strategy` | `RecommendationService`; the form shows it automatically |
@@ -144,6 +144,9 @@ step fails, nothing is saved.
 | Brute-force login | Lockout after 5 failures per IP + username for 15 minutes |
 | Open redirect | `next` URLs validated with `url_has_allowed_host_and_scheme` |
 | Unauthorized actions | Login required for ratings and favorites; users can only change their own data; admin is staff-only |
+| Unsafe file uploads | Only real images (checked by Pillow), at most 5 MB, stored with sanitized names under `media/recipes/`; login required |
+| Malicious embedded content | Only YouTube video links accepted and normalized; CSP `frame-src` allows only `youtube-nocookie.com` |
+| Deleting other users' recipes | Only the author or staff may delete; others get HTTP 403 |
 | Weak passwords | Django password validators (length, common passwords, similarity, numeric) |
 | Secret leakage / unsafe production config | Secrets from environment; app refuses to start without a secret key when debug is off; secure cookies, HTTPS redirect and HSTS in production |
 

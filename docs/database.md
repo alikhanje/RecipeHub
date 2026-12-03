@@ -10,6 +10,7 @@ on SQLite (development) and PostgreSQL (production).
 erDiagram
     USER ||--o{ REVIEW : writes
     USER ||--o{ FAVORITE : saves
+    USER |o--o{ RECIPE : shares
     CATEGORY ||--o{ RECIPE : groups
     RECIPE ||--o{ RECIPE_INGREDIENT : contains
     INGREDIENT ||--o{ RECIPE_INGREDIENT : "used in"
@@ -39,14 +40,20 @@ erDiagram
         varchar slug UK
         text description
         bigint category_id FK
+        bigint author_id FK "NULL for sample recipes"
         varchar image "uploaded file"
         varchar image_url "external photo"
+        varchar video_url "YouTube tutorial"
         smallint prep_time_minutes
         smallint cook_time_minutes
         smallint servings
         varchar difficulty "easy | medium | hard"
         decimal average_rating "0.00 - 5.00, cached"
         int rating_count "cached"
+        smallint calories "kcal per serving, NULL = unknown"
+        decimal protein_grams "per serving"
+        decimal fat_grams "per serving"
+        decimal carbs_grams "per serving"
         datetime created_at
         datetime updated_at
     }
@@ -94,7 +101,7 @@ erDiagram
 |---|---|---|
 | `users_user` (`User`) | users | Registered users (custom model extending Django's `AbstractUser`). |
 | `recipes_category` (`Category`) | recipes | The six catalog categories. |
-| `recipes_recipe` (`Recipe`) | recipes | Recipes and their metadata. |
+| `recipes_recipe` (`Recipe`) | recipes | Recipes and their metadata, nutrition per serving, video tutorial and (for user recipes) the author. |
 | `ingredients_ingredient` (`Ingredient`) | ingredients | Shared ingredient dictionary. |
 | `recipes_recipeingredient` (`RecipeIngredient`) | recipes | Link table Recipe ↔ Ingredient with quantity and unit. |
 | `recipes_recipestep` (`RecipeStep`) | recipes | Numbered cooking instructions. |
@@ -106,6 +113,7 @@ erDiagram
 | Type | Relationship | Implemented by |
 |---|---|---|
 | One-to-many | Category → Recipe | `Recipe.category` FK, `on_delete=PROTECT` |
+| One-to-many (optional) | User → Recipe (shared recipes) | `Recipe.author` FK, nullable, `on_delete=SET_NULL` |
 | One-to-many | Recipe → RecipeStep | `RecipeStep.recipe` FK, `CASCADE` |
 | One-to-many | User → Review, Recipe → Review | `Review.user`, `Review.recipe` FKs, `CASCADE` |
 | Many-to-many | Recipe ↔ Ingredient | `Recipe.ingredients` through `RecipeIngredient` |
@@ -125,12 +133,14 @@ erDiagram
 | `recipe_average_rating_range` | recipe | CHECK 0 ≤ average_rating ≤ 5 |
 | `recipe_total_time_positive` | recipe | CHECK prep_time > 0 OR cook_time > 0 |
 | `recipe_servings_positive` | recipe | CHECK servings ≥ 1 |
+| `recipe_macros_not_negative` | recipe | CHECK protein, fat and carbs are NULL or ≥ 0 (`calories` is an unsigned column) |
 | `ingredient_name_not_empty` | ingredient | CHECK name ≠ '' |
 | UNIQUE columns | various | `user.username`, `user.email`, `category.name`, `category.slug`, `recipe.slug`, `ingredient.name` |
 
 Deletion rules: a category that still has recipes, and an ingredient that is
 used by any recipe, cannot be deleted (`PROTECT`). Deleting a recipe removes
-its ingredient links, steps, reviews and favorites (`CASCADE`).
+its ingredient links, steps, reviews and favorites (`CASCADE`). Deleting a
+user keeps the recipes they shared; their `author` becomes empty (`SET_NULL`).
 
 ## Design notes
 
@@ -147,6 +157,13 @@ its ingredient links, steps, reviews and favorites (`CASCADE`).
   which the recommendation engine can treat as always available.
 * **Optional ingredients.** `RecipeIngredient.is_optional` marks garnishes and
   extras that are never reported as "missing".
+* **Nutrition per serving.** `calories`, `protein_grams`, `fat_grams` and
+  `carbs_grams` are approximate values per serving; empty means unknown (user
+  recipes may leave them out). Factories reject implausible values.
+* **Video tutorials.** `video_url` only ever stores a canonical YouTube watch
+  URL; other links are rejected. Pages embed it through `youtube-nocookie.com`.
+* **Author.** `author` is set for recipes shared through the website and empty
+  for sample and imported recipes; only the author or staff may delete them.
 * **Indexes.** `recipe_popularity_idx` (average_rating, rating_count) for the
   popular list; `recipe_title_idx` for title search. Foreign keys and UNIQUE
   columns are indexed automatically.
@@ -156,7 +173,7 @@ its ingredient links, steps, reviews and favorites (`CASCADE`).
 | Repository | Module | Main operations |
 |---|---|---|
 | `BaseRepository` | `apps/core/repositories.py` | `get_by_id`, `list_all`, `count`, `create`, `update`, `delete` |
-| `RecipeRepository` | `apps/recipes/repositories.py` | `get_by_slug`, `get_detail`, `list_popular`, `list_related`, `search_by_title`, `filter_catalog`, `find_candidates_by_ingredients`, `update_rating_stats`, `exists_with_title`, `add_ingredient`, `add_steps`, `fill_missing_image_url` |
+| `RecipeRepository` | `apps/recipes/repositories.py` | `get_by_slug`, `get_detail`, `list_popular`, `list_related`, `search_by_title`, `filter_catalog`, `find_candidates_by_ingredients`, `update_rating_stats`, `list_by_author`, `exists_with_title`, `add_ingredient`, `add_steps`, `fill_missing_fields` |
 | `CategoryRepository` | `apps/recipes/repositories.py` | `get_by_slug`, `list_with_recipe_counts`, `list_with_covers` |
 | `IngredientRepository` | `apps/ingredients/repositories.py` | `get_by_name`, `get_or_create`, `find_by_names`, `search_by_prefix`, `list_staples`, `mark_as_staples` |
 | `ReviewRepository` | `apps/reviews/repositories.py` | `get_for`, `save_review` (create or update), `delete_for`, `list_for_recipe` |
@@ -171,5 +188,11 @@ ratings. The command is idempotent. Sample reviewers have unusable passwords.
 Every sample recipe has an `image_url` pointing to a free photo on Unsplash
 (Unsplash License), each checked by eye against its dish. `Recipe.image_src`
 shows an uploaded image first, then `image_url`, then a category placeholder
-from `static/img/placeholders/`. Re-running `seed_data` adds image URLs to
-existing recipes that have none. It never overwrites a picture set by an admin.
+from `static/img/placeholders/`.
+
+Every sample recipe also has approximate nutrition per serving (estimated from
+its ingredient amounts; protein, fat and carbs are checked to add up to the
+calories) and a matching YouTube tutorial (checked to allow embedding).
+
+Re-running `seed_data` fills in photos, videos and nutrition values on existing
+recipes that lack them. It never overwrites values set by an admin.

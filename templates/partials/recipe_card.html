@@ -11,6 +11,14 @@
         {% star_rating recipe.average_rating recipe.rating_count "sm" %}
         <span class="meta-time" title="Total time">&#9201; {{ recipe.total_time_minutes|minutes }}</span>
       </div>
+      {% if recipe.has_nutrition %}
+        <p class="recipe-card-nutrition" title="Per serving, approximate: calories, protein, fat, carbs">
+          <strong>{{ recipe.calories }} kcal</strong>
+          <span>P {{ recipe.protein_grams|floatformat:"-1"|default:"&ndash;" }}</span>
+          <span>F {{ recipe.fat_grams|floatformat:"-1"|default:"&ndash;" }}</span>
+          <span>C {{ recipe.carbs_grams|floatformat:"-1"|default:"&ndash;" }}</span>
+        </p>
+      {% endif %}
     </div>
   </a>
 </article>

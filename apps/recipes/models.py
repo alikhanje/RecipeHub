@@ -9,11 +9,15 @@ Relationships:
 
 from decimal import Decimal
 
+from django.conf import settings
 from django.core.validators import MinValueValidator
 from django.db import models
 from django.templatetags.static import static
+from django.utils.text import slugify
 
 from apps.core.utils import unique_slugify
+
+from .video import embed_url, youtube_video_id
 
 #: Category slugs that have their own placeholder picture in static/img/placeholders/.
 PLACEHOLDER_CATEGORIES = frozenset(
@@ -99,6 +103,24 @@ class Recipe(models.Model):
         max_digits=3, decimal_places=2, default=Decimal("0.00")
     )
     rating_count = models.PositiveIntegerField(default=0)
+
+    # Approximate nutrition per serving (empty = unknown).
+    calories = models.PositiveSmallIntegerField(null=True, blank=True, help_text="kcal per serving")
+    protein_grams = models.DecimalField(max_digits=5, decimal_places=1, null=True, blank=True)
+    fat_grams = models.DecimalField(max_digits=5, decimal_places=1, null=True, blank=True)
+    carbs_grams = models.DecimalField(max_digits=5, decimal_places=1, null=True, blank=True)
+
+    video_url = models.URLField(
+        max_length=300, blank=True, help_text="YouTube video tutorial (watch URL)."
+    )
+    # The user who submitted the recipe; empty for sample / imported recipes.
+    author = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,  # keep the recipe if the account is deleted
+        null=True,
+        blank=True,
+        related_name="submitted_recipes",
+    )
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -121,10 +143,34 @@ class Recipe(models.Model):
                 condition=models.Q(servings__gte=1),
                 name="recipe_servings_positive",
             ),
+            models.CheckConstraint(
+                condition=(
+                    (models.Q(protein_grams__isnull=True) | models.Q(protein_grams__gte=0))
+                    & (models.Q(fat_grams__isnull=True) | models.Q(fat_grams__gte=0))
+                    & (models.Q(carbs_grams__isnull=True) | models.Q(carbs_grams__gte=0))
+                ),
+                name="recipe_macros_not_negative",
+            ),
         ]
+
+    #: Slugs that would clash with fixed URLs under /recipes/.
+    RESERVED_SLUGS = frozenset({"new", "mine", "search"})
 
     def __str__(self) -> str:
         return self.title
+
+    @property
+    def has_nutrition(self) -> bool:
+        return self.calories is not None
+
+    @property
+    def youtube_video_id(self) -> str | None:
+        return youtube_video_id(self.video_url)
+
+    @property
+    def video_embed_url(self) -> str:
+        video_id = self.youtube_video_id
+        return embed_url(video_id) if video_id else ""
 
     @property
     def total_time_minutes(self) -> int:
@@ -146,7 +192,10 @@ class Recipe(models.Model):
 
     def save(self, *args, **kwargs) -> None:
         if not self.slug:
-            self.slug = unique_slugify(self, self.title)
+            title = self.title
+            if slugify(title) in self.RESERVED_SLUGS:
+                title = f"{title} recipe"  # "New" -> "new-recipe", not the /recipes/new/ page
+            self.slug = unique_slugify(self, title)
         super().save(*args, **kwargs)
 
 

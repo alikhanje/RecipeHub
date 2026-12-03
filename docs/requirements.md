@@ -9,12 +9,13 @@ starting from a recipe and buying everything for it.
 
 **In scope:** recipe catalog with categories and filters, recipe search,
 ingredient-based recommendations, recipe detail pages, user accounts,
-ratings and reviews, favorites, recipe import from files, staff back office
-(Django admin).
+ratings and reviews, favorites, approximate nutrition per serving, YouTube
+video tutorials, user-submitted recipes, recipe import from files, staff back
+office (Django admin).
 
-**Out of scope:** user-submitted recipes through the public site, social
-features (following, comments on reviews), meal planning, shopping lists,
-nutrition data, multiple languages.
+**Out of scope:** social features (following, comments on reviews), editing a
+shared recipe after publishing, moderation queue, meal planning, shopping
+lists, multiple languages.
 
 ### Actors
 
@@ -93,13 +94,24 @@ Priority: **M** = must have, **S** = should have.
 | FR-31 | Recipes are created according to the rules of their category | M | Factory Method pattern | `test_factory_method.py` |
 | FR-32 | Administrators manage recipes, ingredients, reviews and users in a back office | S | Django admin registrations | `test_review_deletion_paths.py`, `test_security.py` |
 
+### 2.7 Nutrition, video tutorials and user recipes
+
+| ID | Requirement | Pri. | Implementation | Verified by |
+|---|---|---|---|---|
+| FR-33 | Every recipe shows approximate nutrition per serving: calories, protein, fat, carbs — on the detail page and on recipe cards | M | `Recipe.calories`, `protein_grams`, `fat_grams`, `carbs_grams`; `detail.html`, `recipe_card.html` | `test_nutrition_and_video.py` |
+| FR-34 | Every recipe shows a matching YouTube video tutorial embedded on its page, with a link to YouTube | M | `Recipe.video_url`, `apps/recipes/video.py`, `detail.html` | `test_nutrition_and_video.py`, `unit/test_video.py` |
+| FR-35 | Logged-in users can share their own recipes (title, category, description, times, servings, difficulty, ingredients with quantities, steps, optional photo, YouTube link and nutrition) | M | `RecipeSubmissionForm`, `RecipeSubmissionService`, `recipes.views.submit_recipe` | `test_recipe_submission.py` |
+| FR-36 | Shared recipes follow the same category rules as imported ones (Factory Method) and appear in catalog, search and ingredient search | M | `RecipeFactoryProvider` used by `RecipeSubmissionService` | `test_recipe_submission.py` |
+| FR-37 | Users see a list of the recipes they shared; only the author (or staff) can delete a recipe | M | `recipes.views.my_recipes`, `delete_recipe`, `RecipeSubmissionService.can_delete` | `test_recipe_submission.py` |
+| FR-38 | Nutrition values and video links are validated (plausible ranges; YouTube links only) for imports and submissions | S | `RecipeFactory.validate`, form validation | `test_nutrition_and_video.py`, `test_recipe_submission.py` |
+
 ---
 
 ## 3. Non-functional requirements
 
 | ID | Category | Requirement | How it is met |
 |---|---|---|---|
-| NFR-01 | Security | Protection against SQL injection, XSS, CSRF, clickjacking, open redirects | ORM only, auto-escaping, CSP, CSRF middleware, `X-Frame-Options`, redirect validation (see [architecture.md §7](architecture.md#7-security-architecture-summary)) |
+| NFR-01 | Security | Protection against SQL injection, XSS, CSRF, clickjacking, open redirects, unsafe uploads | ORM only, auto-escaping, CSP, CSRF middleware, `X-Frame-Options`, redirect validation (see [architecture.md §7](architecture.md#7-security-architecture-summary)) |
 | NFR-02 | Security | Passwords stored hashed and validated for strength | Django PBKDF2 hashing, password validators |
 | NFR-03 | Security | Brute-force protection on login | Lockout after 5 failures / 15 min per IP + username |
 | NFR-04 | Security | Static analysis with Bandit shows no unresolved issues | Bandit: 0 issues, no `# nosec` ([report](reports/bandit.txt)) |
@@ -113,7 +125,7 @@ Priority: **M** = must have, **S** = should have.
 | NFR-12 | Reliability | The site degrades gracefully: works without JavaScript; shows placeholders when photos cannot load | Progressive enhancement; `data-fallback` images |
 | NFR-13 | Maintainability | Layered architecture with separate models, views, services, repositories, factories, strategies, adapters, templates | See [architecture.md](architecture.md) |
 | NFR-14 | Maintainability | All code, names and comments in English; documented modules | Module and class docstrings throughout |
-| NFR-15 | Testability | Automated unit and integration tests with pytest; high coverage | 355 tests, 99 % coverage ([report](reports/test-coverage.txt)) |
+| NFR-15 | Testability | Automated unit and integration tests with pytest; high coverage | 428 tests, 99 % coverage ([report](reports/test-coverage.txt)) |
 | NFR-16 | Portability | Migration from SQLite to PostgreSQL without code changes | Database selected via `DB_ENGINE`; ORM only |
 | NFR-17 | Compatibility | Python 3.12+; current desktop and mobile browsers | `requires-python = ">=3.12"`; standard HTML/CSS/JS |
 

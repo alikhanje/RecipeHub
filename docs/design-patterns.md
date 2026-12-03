@@ -53,7 +53,7 @@ class. Client code does not change.
 | Concrete creators | `MainCourseFactory`, `SoupFactory`, `SaladFactory`, `AppetizerFactory`, `DessertFactory`, `BreakfastFactory` |
 | Product | `Recipe` (Django model) |
 | Factory lookup | `RecipeFactoryProvider.get_factory(category_slug)` |
-| Clients | `RecipeImportService`, which is used by `seed_data` and `import_recipes` |
+| Clients | `RecipeImportService` (used by `seed_data` and `import_recipes`) and `RecipeSubmissionService` (recipes shared by users on the website) |
 
 **Location.** `apps/recipes/factories.py`
 
@@ -91,6 +91,7 @@ classDiagram
     }
     class Recipe { <<product>> }
     class RecipeImportService { <<client>> +import_from(source) ImportReport }
+    class RecipeSubmissionService { <<client>> +submit(user, data, image) Recipe }
 
     RecipeFactory <|-- MainCourseFactory
     RecipeFactory <|-- SoupFactory
@@ -101,6 +102,7 @@ classDiagram
     RecipeFactory ..> Recipe : creates
     RecipeFactoryProvider ..> RecipeFactory : returns
     RecipeImportService --> RecipeFactoryProvider
+    RecipeSubmissionService --> RecipeFactoryProvider
 ```
 
 ---

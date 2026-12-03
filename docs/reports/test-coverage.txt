@@ -5,17 +5,19 @@ rootdir: C:\Users\User\Desktop\cookingsite
 configfile: pyproject.toml
 testpaths: tests
 plugins: cov-7.1.0, django-4.14.0
-collected 355 items
+collected 428 items
 =============================== tests coverage ================================
 _______________ coverage: platform win32, python 3.14.5-final-0 _______________
-Name                               Stmts   Miss  Cover   Missing
-----------------------------------------------------------------
-apps\core\repositories.py             20      1    95%   36
-apps\ingredients\repositories.py      22      1    95%   16
-apps\recipes\adapters.py             170      1    99%   140
-apps\users\throttling.py              27      2    93%   45-46
-config\settings.py                    70      5    93%   55-60, 143-156
-----------------------------------------------------------------
-TOTAL                               1610     10    99%
-63 files skipped due to complete coverage.
-============================ 355 passed in 10.09s =============================
+Name                                            Stmts   Miss  Cover   Missing
+-----------------------------------------------------------------------------
+apps\core\repositories.py                          20      1    95%   36
+apps\ingredients\repositories.py                   22      1    95%   16
+apps\recipes\adapters.py                          179      1    99%   140
+apps\recipes\management\commands\seed_data.py      80      2    98%   90-91
+apps\recipes\repositories.py                       77      1    99%   82
+apps\users\throttling.py                           27      2    93%   45-46
+config\settings.py                                 70      5    93%   55-60, 143-156
+-----------------------------------------------------------------------------
+TOTAL                                            1830     13    99%
+62 files skipped due to complete coverage.
+============================ 428 passed in 11.54s =============================

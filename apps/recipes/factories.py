@@ -40,10 +40,15 @@ from apps.ingredients.repositories import IngredientRepository
 from .dto import RecipeData
 from .models import Category, Recipe, RecipeIngredient
 from .repositories import CategoryRepository, RecipeRepository
+from .video import normalize_youtube_url, youtube_video_id
 
 
 # Only web URLs are accepted for images (rejects e.g. "javascript:" links).
 _IMAGE_URL_VALIDATOR = URLValidator(schemes=["http", "https"])
+
+#: Plausibility limits for nutrition values per serving.
+MAX_CALORIES = 5000
+MAX_MACRO_GRAMS = 1000
 
 
 class RecipeValidationError(ValueError):
@@ -131,6 +136,16 @@ class RecipeFactory(ABC):
                 _IMAGE_URL_VALIDATOR(data.image_url)
             except ValidationError as exc:
                 raise RecipeValidationError(f"{data.title}: image URL must be an http(s) URL.") from exc
+        if data.video_url and youtube_video_id(data.video_url) is None:
+            raise RecipeValidationError(f"{data.title}: video link must be a YouTube video URL.")
+        if data.calories is not None and not 0 <= data.calories <= MAX_CALORIES:
+            raise RecipeValidationError(f"{data.title}: calories must be between 0 and {MAX_CALORIES}.")
+        for label, grams in (("protein", data.protein_grams), ("fat", data.fat_grams),
+                             ("carbs", data.carbs_grams)):
+            if grams is not None and not 0 <= grams <= MAX_MACRO_GRAMS:
+                raise RecipeValidationError(
+                    f"{data.title}: {label} must be between 0 and {MAX_MACRO_GRAMS} g."
+                )
         if not data.ingredients:
             raise RecipeValidationError(f"{data.title}: at least one ingredient is required.")
         if not data.steps:
@@ -168,6 +183,11 @@ class RecipeFactory(ABC):
             servings=data.servings or default_servings,
             difficulty=data.difficulty or default_difficulty,
             image_url=data.image_url,
+            video_url=normalize_youtube_url(data.video_url),
+            calories=data.calories,
+            protein_grams=data.protein_grams,
+            fat_grams=data.fat_grams,
+            carbs_grams=data.carbs_grams,
         )
 
 

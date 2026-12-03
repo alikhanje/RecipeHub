@@ -72,7 +72,8 @@ def user(make_user):
 
 @pytest.fixture
 def category(db):
-    return Category.objects.create(name="Soups", slug="soups", display_order=2)
+    """The "Soups" category (reused if ``all_categories`` already created it)."""
+    return Category.objects.get_or_create(slug="soups", defaults={"name": "Soups", "display_order": 2})[0]
 
 
 @pytest.fixture

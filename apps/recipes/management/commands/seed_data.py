@@ -11,9 +11,10 @@ How the design patterns are involved:
       **Observer**s recalculate each recipe's average rating.
 
 The command is idempotent: existing recipes are skipped, and reviews are only
-added to recipes created in this run. Existing recipes without a picture get
-the ``image_url`` from the data file, so new photos can be added later. Sample reviewers get an *unusable*
-password, so nobody can log in as them.
+added to recipes created in this run. Existing recipes that lack a picture,
+video or nutrition values get them from the data file (existing values are
+never overwritten). Sample reviewers get an *unusable* password, so nobody
+can log in as them.
 """
 
 import json
@@ -30,6 +31,7 @@ from apps.recipes.adapters import AdapterError, JsonRecipeAdapter
 from apps.recipes.models import Category
 from apps.recipes.repositories import RecipeRepository
 from apps.recipes.services import RecipeImportService
+from apps.recipes.video import normalize_youtube_url
 from apps.reviews.services import ReviewService
 
 DEFAULT_FILE = Path(settings.BASE_DIR) / "data" / "sample_recipes.json"
@@ -64,25 +66,39 @@ class Command(BaseCommand):
                 self._add_sample_reviews(document, set(report.created), users)
             finally:
                 audit_logger.setLevel(previous_level)
-            images_added = self._backfill_images(source, set(report.skipped))
+            updated = self._backfill_missing_details(source, set(report.skipped))
 
         for error in report.errors:
             self.stderr.write(self.style.WARNING(error))
         self.stdout.write(
             self.style.SUCCESS(
-                f"Seed complete: {report.summary}; {images_added} image URL(s) added to "
-                f"existing recipes. {RecipeRepository().count()} recipes in the database."
+                f"Seed complete: {report.summary}; {updated} existing recipe(s) received "
+                f"missing photos, videos or nutrition. "
+                f"{RecipeRepository().count()} recipes in the database."
             )
         )
 
-    def _backfill_images(self, source: JsonRecipeAdapter, existing_titles: set[str]) -> int:
-        """Give already-seeded recipes the image URL from the data file (never overwrites)."""
+    def _backfill_missing_details(self, source: JsonRecipeAdapter, existing_titles: set[str]) -> int:
+        """Give already-seeded recipes new details from the data file (never overwrites)."""
         recipes = RecipeRepository()
-        return sum(
-            recipes.fill_missing_image_url(data.title, data.image_url)
-            for data in source.get_recipes()
-            if data.image_url and data.title in existing_titles
-        )
+        updated = 0
+        for data in source.get_recipes():
+            if data.title not in existing_titles:
+                continue
+            try:
+                video_url = normalize_youtube_url(data.video_url)
+            except ValueError:
+                video_url = ""
+            updated += recipes.fill_missing_fields(
+                data.title,
+                image_url=data.image_url,
+                video_url=video_url,
+                calories=data.calories,
+                protein_grams=data.protein_grams,
+                fat_grams=data.fat_grams,
+                carbs_grams=data.carbs_grams,
+            )
+        return updated
 
     def _load_categories(self, items: list[dict]) -> None:
         for item in items:

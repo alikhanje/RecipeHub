@@ -13,6 +13,9 @@ their impact, and how they are (or could be) mitigated.
 | R-04 | **SQLite in production.** SQLite handles concurrent writes poorly. | Low (development database) | Medium | PostgreSQL is supported through environment variables only (no code changes). | Use PostgreSQL for any real deployment. |
 | R-05 | **Third-party dependency vulnerabilities.** Security problems may be published for Django, Pillow or other packages. | Medium (over time) | Medium–High | Current versions installed; Bandit checks *our* code. | Run `pip-audit` regularly and update dependencies. |
 | R-06 | **Rating manipulation.** Anyone can create several accounts to influence ratings. | Low | Low–Medium | One rating per account per recipe; e-mail must be unique. | E-mail verification, CAPTCHA on sign-up, moderation tools. |
+| R-08 | **Inappropriate user content.** Users can publish recipes (text, photos, video links) without review. | Medium | Medium | Login required; uploads limited to valid images ≤ 5 MB; only YouTube links accepted and embedded through the privacy-enhanced player; output escaped; authors and staff can delete. | Moderation queue or "report" button; rate limit for submissions. |
+| R-09 | **Embedded videos may disappear.** A YouTube video can be removed or have embedding disabled later. | Medium | Low | All sample videos were checked to allow embedding; a "Watch on YouTube" link is always shown. | Periodic link check (e.g. a management command using YouTube oEmbed). |
+| R-10 | **Uploaded photos in production.** Uploaded files are stored in `media/` and served by Django only in debug mode. | High (if deployed as is) | Medium | Works out of the box for development and the university demo. | Serve `media/` from the web server or object storage (e.g. S3) in production. |
 | R-07 | **Admin account compromise.** The Django admin gives full data access. | Low | High | Staff-only access, password validators, login lockout on the public login, CSRF/CSP. | Two-factor authentication for staff, limit admin access by network. |
 
 ## 2. Limitations
@@ -27,8 +30,12 @@ their impact, and how they are (or could be) mitigated.
 * **Pantry staples are fixed.** Salt, black pepper and water are always
   assumed to be available; users cannot change this list (it is a global
   setting, `assume_staples_available`).
-* **Recipes are added by administrators only** (admin, `seed_data`,
-  `import_recipes`); there is no public recipe submission form.
+* **Shared recipes cannot be edited** after publishing; the author can
+  delete one and share it again. There is no moderation queue: recipes are
+  published immediately (staff can delete them in the admin).
+* **Nutrition values are estimates.** Sample values were estimated from the
+  ingredient amounts; values entered by users are not checked against the
+  ingredients, only for plausible ranges.
 * **No password reset by e-mail** and no e-mail verification — the project has
   no e-mail sending configured.
 * **Search is a simple "name contains" search**; no full-text search,
@@ -57,7 +64,7 @@ their impact, and how they are (or could be) mitigated.
 
 1. Ingredient synonyms and categories (e.g. "cheddar cheese" counts as "cheese").
 2. Let users choose their own pantry staples and save their ingredient list.
-3. Public recipe submission with moderation.
+3. Editing shared recipes and a moderation queue for new submissions.
 4. Password reset and e-mail verification.
 5. Full-text search (PostgreSQL `SearchVector`) across names, descriptions and ingredients.
 6. Shopping list generated from the "Missing" ingredients.

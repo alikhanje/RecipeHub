@@ -20,6 +20,14 @@
     if (img.complete && img.naturalWidth === 0) useFallback(img);
   });
 
+  // Confirmation for destructive forms (e.g. deleting a recipe). Uses a data
+  // attribute because the Content Security Policy forbids inline onclick="".
+  document.querySelectorAll("form[data-confirm]").forEach(function (form) {
+    form.addEventListener("submit", function (event) {
+      if (!window.confirm(form.dataset.confirm)) event.preventDefault();
+    });
+  });
+
   // Mobile navigation toggle.
   const toggle = document.querySelector(".nav-toggle");
   const nav = document.getElementById("site-nav");

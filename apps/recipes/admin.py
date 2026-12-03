@@ -25,8 +25,9 @@ class RecipeStepInline(admin.TabularInline):
 
 @admin.register(Recipe)
 class RecipeAdmin(admin.ModelAdmin):
-    list_display = ("title", "category", "difficulty", "total_time_minutes", "average_rating", "rating_count")
+    list_display = ("title", "category", "author", "difficulty", "total_time_minutes", "calories", "average_rating", "rating_count")
     list_filter = ("category", "difficulty")
+    raw_id_fields = ("author",)
     search_fields = ("title", "description")
     prepopulated_fields = {"slug": ("title",)}
     # Rating statistics are maintained automatically from reviews.

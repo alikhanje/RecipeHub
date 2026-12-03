@@ -1,18 +1,24 @@
-"""Views of the recipes app: catalog, search and recipe details.
+"""Views of the recipes app: catalog, search, recipe details and user recipes.
 
-Views stay thin: validate input with a form, call RecipeQueryService, render
-a template. They contain no query or business logic of their own.
+Views stay thin: validate input with a form, call a service, render a
+template. They contain no query or business logic of their own.
 """
 
+from django.contrib import messages
+from django.contrib.auth.decorators import login_required
+from django.contrib.auth.views import redirect_to_login
 from django.http import Http404
-from django.shortcuts import render
+from django.shortcuts import redirect, render
+from django.urls import reverse
+from django.views.decorators.http import require_POST
 
 from apps.reviews.forms import ReviewForm
 from apps.reviews.services import ReviewService
 from apps.users.services import FavoriteService
 
-from .forms import CatalogFilterForm, RecipeSearchForm
-from .services import RecipeQueryService
+from .factories import RecipeValidationError, UnknownCategoryError
+from .forms import CatalogFilterForm, RecipeSearchForm, RecipeSubmissionForm
+from .services import RecipeQueryService, RecipeSubmissionService
 
 
 def catalog(request):
@@ -45,7 +51,7 @@ def search(request):
 
 
 def recipe_detail(request, slug):
-    """Everything about one recipe: ingredients, steps, rating and reviews."""
+    """Everything about one recipe: ingredients, steps, nutrition, video, reviews."""
     service = RecipeQueryService()
     recipe = service.get_recipe_detail(slug)
     if recipe is None:
@@ -65,5 +71,46 @@ def recipe_detail(request, slug):
             "user_review": user_review,
             "review_form": ReviewForm(initial=initial),
             "is_favorite": FavoriteService().is_favorite(request.user, recipe),
+            "is_author": request.user.is_authenticated and recipe.author_id == request.user.pk,
+            "can_delete": RecipeSubmissionService.can_delete(request.user, recipe),
         },
     )
+
+
+@login_required
+def submit_recipe(request):
+    """Form for logged-in users to share their own recipe."""
+    form = RecipeSubmissionForm(request.POST or None, request.FILES or None)
+    if request.method == "POST" and form.is_valid():
+        try:
+            recipe = RecipeSubmissionService().submit(
+                request.user, form.to_recipe_data(), form.cleaned_data.get("image")
+            )
+        except (RecipeValidationError, UnknownCategoryError) as exc:
+            # Category rules from the Factory, e.g. "soups recipes need a cooking time".
+            message = str(exc).split(": ", 1)[-1]
+            form.add_error(None, message[:1].upper() + message[1:])
+        else:
+            messages.success(request, f"Thank you! “{recipe.title}” has been published.")
+            return redirect("recipes:detail", slug=recipe.slug)
+    return render(request, "recipes/submit.html", {"form": form})
+
+
+@login_required
+def my_recipes(request):
+    """Recipes the current user has shared."""
+    recipes = RecipeSubmissionService().list_for_user(request.user)
+    return render(request, "recipes/my_recipes.html", {"recipes": recipes})
+
+
+@require_POST
+def delete_recipe(request, slug):
+    """Delete a recipe; only its author (or staff) may do this."""
+    recipe = RecipeQueryService().recipes.get_by_slug(slug)
+    if recipe is None:
+        raise Http404("Recipe not found")
+    if not request.user.is_authenticated:
+        return redirect_to_login(reverse("recipes:detail", args=[slug]))
+    RecipeSubmissionService().delete(request.user, recipe)  # PermissionDenied -> 403
+    messages.info(request, f"“{recipe.title}” has been deleted.")
+    return redirect("recipes:mine")

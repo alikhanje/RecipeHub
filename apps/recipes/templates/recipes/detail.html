@@ -37,6 +37,32 @@
         <div><dt>Difficulty</dt><dd>{{ recipe.get_difficulty_display }}</dd></div>
         <div><dt>Category</dt><dd>{{ recipe.category.name }}</dd></div>
       </dl>
+
+      {% if recipe.has_nutrition %}
+      <section class="nutrition" aria-labelledby="nutrition-heading">
+        <h2 id="nutrition-heading" class="nutrition-title">Nutrition <span class="muted">per serving, approximate</span></h2>
+        <dl class="nutrition-grid">
+          <div class="nutrition-kcal"><dt>Calories</dt><dd>{{ recipe.calories }} <small>kcal</small></dd></div>
+          <div><dt>Protein</dt><dd>{{ recipe.protein_grams|floatformat:"-1"|default:"&ndash;" }} <small>g</small></dd></div>
+          <div><dt>Fat</dt><dd>{{ recipe.fat_grams|floatformat:"-1"|default:"&ndash;" }} <small>g</small></dd></div>
+          <div><dt>Carbs</dt><dd>{{ recipe.carbs_grams|floatformat:"-1"|default:"&ndash;" }} <small>g</small></dd></div>
+        </dl>
+      </section>
+      {% endif %}
+
+      {% if recipe.author %}
+        <p class="recipe-author muted">
+          Shared by <strong>{{ recipe.author.username }}</strong>
+          {% if is_author %}&middot; <a href="{% url 'recipes:mine' %}">My recipes</a>{% endif %}
+        </p>
+      {% endif %}
+      {% if can_delete %}
+        <form method="post" action="{% url 'recipes:delete' recipe.slug %}" class="recipe-delete"
+              data-confirm="Delete &ldquo;{{ recipe.title }}&rdquo;? This cannot be undone.">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-ghost btn-sm">Delete this recipe</button>
+        </form>
+      {% endif %}
     </div>
   </header>
 
@@ -66,6 +92,26 @@
       </ol>
     </section>
   </div>
+
+  {% if recipe.video_embed_url %}
+  <section class="container recipe-video" aria-labelledby="video-heading">
+    <h2 id="video-heading">Video tutorial</h2>
+    <div class="video-frame">
+      {# referrerpolicy: YouTube's player needs to know the embedding site; #}
+      {# our site-wide policy would otherwise send no referrer at all.      #}
+      <iframe src="{{ recipe.video_embed_url }}"
+              title="Video tutorial: {{ recipe.title }}"
+              loading="lazy"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen></iframe>
+    </div>
+    <p class="video-note muted">
+      Video from YouTube, chosen as a matching tutorial for this dish.
+      <a href="{{ recipe.video_url }}" target="_blank" rel="noopener noreferrer">Watch on YouTube &#8599;</a>
+    </p>
+  </section>
+  {% endif %}
 
   <section class="container recipe-reviews" id="reviews" aria-labelledby="reviews-heading">
     <h2 id="reviews-heading">Reviews <span class="muted">({{ recipe.rating_count }})</span></h2>

@@ -35,3 +35,9 @@ class RecipeData:
     ingredients: tuple[IngredientLine, ...] = field(default_factory=tuple)
     steps: tuple[str, ...] = field(default_factory=tuple)
     image_url: str = ""  # external photo (http/https), optional
+    video_url: str = ""  # YouTube tutorial, optional
+    # Approximate nutrition per serving; None = unknown.
+    calories: int | None = None
+    protein_grams: Decimal | None = None
+    fat_grams: Decimal | None = None
+    carbs_grams: Decimal | None = None

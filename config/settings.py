@@ -234,13 +234,16 @@ SECURE_CONTENT_TYPE_NOSNIFF = True
 SECURE_REFERRER_POLICY = "same-origin"
 
 # Content Security Policy: the browser may only run scripts and styles served
-# by this site, and load images from this site and Unsplash (recipe photos).
+# by this site, load images from this site and Unsplash (recipe photos), and
+# embed video tutorials from YouTube's privacy-enhanced player.
 # No inline scripts or style attributes are used anywhere, so no 'unsafe-inline'.
 SECURE_CSP = {
     "default-src": [CSP.SELF],
     "script-src": [CSP.SELF],
     "style-src": [CSP.SELF],
     "img-src": [CSP.SELF, "https://images.unsplash.com", "data:"],
+    # Video tutorials: only YouTube's privacy-enhanced player may be embedded.
+    "frame-src": ["https://www.youtube-nocookie.com"],
     "connect-src": [CSP.SELF],
     "font-src": [CSP.SELF],
     "object-src": [CSP.NONE],

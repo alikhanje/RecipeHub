@@ -4,13 +4,14 @@ RecipeHub is a recipe discovery website built with **Python 3.12+ and Django**.
 Users can browse popular dishes, search recipes by name, filter a catalog by
 category, time and rating, and — the main feature — **find recipes that match
 the ingredients they already have**, with a match percentage and a list of
-what is missing. Registered users can rate and review recipes and save
-favorites.
+what is missing. Every recipe shows approximate calories, protein, fat and
+carbs per serving and an embedded YouTube video tutorial. Registered users can
+rate and review recipes, save favorites and share their own recipes.
 
 The project was developed for the university course on **Design Patterns** and
 implements all five required patterns (Factory Method, Singleton, Adapter,
 Observer, Strategy) in real application logic, plus a Repository-based data
-access layer, 355 automated tests (99 % coverage) and Bandit security analysis.
+access layer, 428 automated tests (99 % coverage) and Bandit security analysis.
 
 ![Home page](docs/screenshots/home.jpg)
 
@@ -42,10 +43,12 @@ access layer, 355 automated tests (99 % coverage) and Bandit security analysis.
 | Ingredient search ("What can I cook?") | Enter several ingredients (chips with autocomplete); choose **Exact**, **Partial** or **Best** match; results sorted by match percentage with *You have* / *Missing* lists |
 | Recipe catalog | Six categories (Main Courses, Soups, Salads, Appetizers, Desserts, Breakfast); filter by category, cooking time and rating; sorting; pagination |
 | Search | Find recipes by name (header search box on every page) |
-| Recipe details | Photo, description, ingredients with quantities, numbered steps, prep / cook / total time, category, average rating, reviews, related recipes |
+| Recipe details | Photo, description, ingredients with quantities, numbered steps, prep / cook / total time, category, **nutrition per serving** (calories, protein, fat, carbs), **YouTube video tutorial**, average rating, reviews, related recipes |
+| Recipe cards | Photo, name, rating, cooking time and calories / protein / fat / carbs |
 | Accounts | Sign up, log in, log out; brute-force protection on login |
 | Ratings and reviews | One rating per user per recipe (editable and deletable); averages update automatically |
 | Favorites | Save / remove recipes (works with and without JavaScript); "My favorites" page |
+| Share a recipe | Logged-in users publish their own recipes (ingredients, steps, photo upload, YouTube link, nutrition); "My recipes" page; authors (and staff) can delete their recipes |
 | Data import | Import recipes from JSON or CSV files (`import_recipes` command) |
 
 ## Technology stack
@@ -140,8 +143,9 @@ python manage.py migrate
 python manage.py seed_data
 ```
 
-`seed_data` loads 6 categories, 54 recipes (9 per category) with photos, ingredients, steps and
-sample ratings. It can be run again at any time without creating duplicates.
+`seed_data` loads 6 categories and 54 recipes (9 per category) with photos,
+video tutorials, nutrition values, ingredients, steps and sample ratings. It can
+be run again at any time without creating duplicates.
 
 ### 6. (Optional) Create an administrator account
 
@@ -267,14 +271,16 @@ pattern: **[docs/design-patterns.md](docs/design-patterns.md)**.
 
 ## Testing and security
 
-* **355 automated tests** — 103 unit tests and 252 integration tests — covering
+* **428 automated tests** — 124 unit tests and 304 integration tests — covering
   all five design patterns, the recommendation algorithm, registration and
-  authentication, ratings, favorites, database relationships and constraints,
-  repositories, views, security headers and access rules.
+  authentication, ratings, favorites, user-submitted recipes, nutrition and
+  video tutorials, database relationships and constraints, repositories,
+  views, security headers and access rules.
 * **Coverage: 99 %** of application code ([report](docs/reports/test-coverage.txt)).
 * **Bandit: no issues** at any severity, no `# nosec` exceptions ([report](docs/reports/bandit.txt)).
 * Security measures: Django ORM only (no raw SQL), CSRF protection, POST-only
-  state changes, open-redirect protection, login lockout, strict Content
+  state changes, open-redirect protection, login lockout, validated image
+  uploads, only the author can delete a shared recipe, strict Content
   Security Policy, secure cookies and HSTS in production, password validation.
 
 Details and the test case list: [docs/testing.md](docs/testing.md).

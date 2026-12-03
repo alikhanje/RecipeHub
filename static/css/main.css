@@ -472,8 +472,50 @@ input:focus, select:focus, textarea:focus { outline: 2px solid #9fd3ae; border-c
 .match-missing .label { color: var(--color-warning); font-weight: 700; }
 .match-complete { color: var(--color-primary-dark); font-weight: 700; }
 
+/* ---------- Nutrition and video ---------- */
+.recipe-card-nutrition {
+  display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline;
+  margin: 10px 0 0; padding-top: 8px; border-top: 1px dashed var(--color-border);
+  font-size: .82rem; color: var(--color-muted);
+}
+.recipe-card-nutrition strong { color: var(--color-text); }
+.nutrition { margin-top: 18px; }
+.nutrition-title { margin: 0 0 8px; font-size: 1rem; }
+.nutrition-title .muted { font-weight: 400; font-size: .85rem; }
+.nutrition-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 0; }
+.nutrition-grid div { padding: 10px; border: 1px solid var(--color-border); border-radius: var(--radius-sm); text-align: center; background: var(--color-surface); }
+.nutrition-grid dt { font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--color-muted); }
+.nutrition-grid dd { margin: 2px 0 0; font-weight: 700; font-size: 1.1rem; }
+.nutrition-grid small { font-weight: 400; color: var(--color-muted); }
+.nutrition-kcal { background: var(--color-primary-soft) !important; border-color: #cde7d5 !important; }
+.recipe-author { margin: 14px 0 0; }
+
+.recipe-video { margin-top: 48px; }
+.video-frame { position: relative; aspect-ratio: 16 / 9; max-width: 860px; border-radius: var(--radius-lg); overflow: hidden; background: #000; box-shadow: var(--shadow-md); }
+.video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.video-note { margin: 10px 0 0; font-size: .9rem; }
+
+/* ---------- Share a recipe ---------- */
+.submit-form { display: grid; gap: 18px; max-width: 980px; }
+.submit-section { padding: 20px 22px 6px; margin: 0; border: 1px solid var(--color-border); }
+.submit-section legend { padding: 0 6px; font-weight: 700; font-size: 1.05rem; }
+.submit-row { display: grid; gap: 0 16px; }
+.submit-row-2 { grid-template-columns: repeat(2, 1fr); }
+.submit-row-4 { grid-template-columns: repeat(4, 1fr); }
+.submit-form input[type="number"], .submit-form input[type="url"], .submit-form input[type="file"] {
+  width: 100%; padding: 10px 12px; border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm); background: var(--color-surface); font: inherit;
+}
+.submit-form textarea { font-family: inherit; line-height: 1.5; }
+.submit-actions { display: flex; gap: 10px; align-items: center; }
+.alert p { margin: 0; }
+.page-header-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+.recipe-delete { margin: 10px 0 0; }
+
 /* ---------- Accounts ---------- */
 .nav-account { display: flex; align-items: center; gap: 6px; margin-left: 6px; }
+.site-nav .nav-link, .site-nav .btn { white-space: nowrap; }
+.nav-account .muted { display: none; } /* username is in the button's tooltip */
 .logout-form { margin: 0; }
 .nav-button { border: 0; background: transparent; font: inherit; cursor: pointer; }
 .auth-page { display: grid; place-items: center; padding: 56px 20px; background: linear-gradient(180deg, var(--color-cream), var(--color-bg)); }
@@ -538,7 +580,7 @@ input:focus, select:focus, textarea:focus { outline: 2px solid #9fd3ae; border-c
 @media (max-width: 1180px) and (min-width: 769px) {
   .site-nav { gap: 2px; }
   .nav-link { padding: 8px 10px; }
-  .nav-account .muted { display: none; }
+  .search-form-sm input { width: 130px; }
 }
 
 @media (max-width: 1100px) and (min-width: 769px) {
@@ -546,6 +588,8 @@ input:focus, select:focus, textarea:focus { outline: 2px solid #9fd3ae; border-c
 }
 
 @media (max-width: 900px) {
+  .submit-row-2 { grid-template-columns: 1fr; }
+  .submit-row-4 { grid-template-columns: repeat(2, 1fr); }
   .catalog-layout, .recipe-hero, .recipe-body { grid-template-columns: 1fr; gap: 24px; }
   .filters, .recipe-ingredients { position: static; }
   .hero-inner, .ingredient-feature { grid-template-columns: 1fr; gap: 32px; }
@@ -557,6 +601,7 @@ input:focus, select:focus, textarea:focus { outline: 2px solid #9fd3ae; border-c
 
 @media (max-width: 560px) {
   .recipe-facts { grid-template-columns: repeat(2, 1fr); }
+  .nutrition-grid { grid-template-columns: repeat(2, 1fr); }
   .match-card { grid-template-columns: 1fr; }
   .match-image img { aspect-ratio: 16 / 9; min-height: 0; }
   .recipe-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
