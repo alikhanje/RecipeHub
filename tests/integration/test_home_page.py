@@ -90,7 +90,7 @@ def test_images_carry_a_local_fallback(client, rated_recipes):
 def test_quick_start_links_are_prefilled(client, rated_recipes):
     html = client.get(HOME).content.decode()
     for quick in QUICK_INGREDIENT_SETS:
-        assert quick["label"] in html
+        assert str(quick["label"]) in html
     assert "?ingredients=eggs%2C%20milk%2C%20butter%2C%20flour&amp;strategy=best" in html
 
 

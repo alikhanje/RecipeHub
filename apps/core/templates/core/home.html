@@ -1,7 +1,7 @@
 {% extends "base.html" %}
-{% load static recipehub_tags %}
+{% load i18n static recipehub_tags %}
 
-{% block title %}RecipeHub - Cook with what you have{% endblock %}
+{% block title %}{% translate "RecipeHub - Cook with what you have" %}{% endblock %}
 
 {% block content %}
 
@@ -9,26 +9,27 @@
 <section class="hero">
   <div class="container hero-inner">
     <div class="hero-text">
-      <p class="eyebrow">Smart cooking website</p>
-      <h1 class="hero-title">Discover recipes you can cook <span class="accent">today</span>.</h1>
-      <p class="hero-lead">
-        Tell us what's in your fridge and we'll find dishes you can make right now,
-        or browse the community's favourite recipes.
-      </p>
+      <p class="eyebrow">{% translate "Smart cooking website" %}</p>
+      <h1 class="hero-title">{% blocktranslate %}Discover recipes you can cook <span class="accent">today</span>.{% endblocktranslate %}</h1>
+      <p class="hero-lead">{% translate "Tell us what's in your fridge and we'll find dishes you can make right now, or browse the community's favourite recipes." %}</p>
 
       <form method="get" action="{% url 'recommendations:ingredient_search' %}" class="hero-search card" id="hero-ingredient-search">
-        <label for="hero-ingredients" class="hero-search-label">What ingredients do you have?</label>
-        <div class="chips-input" data-suggest-url="{% url 'ingredients:suggest' %}" data-target="hero-ingredients">
+        <label for="hero-ingredients" class="hero-search-label">{% translate "What ingredients do you have?" %}</label>
+        <div class="chips-input" data-suggest-url="{% url 'ingredients:suggest' %}" data-target="hero-ingredients"
+             data-placeholder="{% translate "Type an ingredient and press Enter" %}"
+             data-add-label="{% translate "Add an ingredient" %}"
+             data-remove-label="{% translate "Remove" %}"
+             data-list-label="{% translate "Selected ingredients" %}">
           <textarea id="hero-ingredients" name="ingredients" rows="1" maxlength="500"
-            placeholder="e.g. eggs, milk, flour"></textarea>
+            placeholder="{% translate "e.g. eggs, milk, flour" %}"></textarea>
         </div>
-        <button type="submit" class="btn btn-primary btn-lg hero-search-btn">Find recipes</button>
+        <button type="submit" class="btn btn-primary btn-lg hero-search-btn">{% translate "Find recipes" %}</button>
       </form>
 
       <p class="hero-alt">
-        Know what you want?
-        <a href="{% url 'recipes:search' %}">Search by name</a> or
-        <a href="{% url 'recipes:catalog' %}">browse all {{ categories|length }} categories</a>.
+        {% translate "Know what you want?" %}
+        <a href="{% url 'recipes:search' %}">{% translate "Search by name" %}</a> {% translate "or" %}
+        <a href="{% url 'recipes:catalog' %}">{% translate "browse all categories" %}</a>.
       </p>
     </div>
 
@@ -48,10 +49,10 @@
   <div class="container">
     <div class="section-head">
       <div>
-        <h2 id="popular-heading">Popular recipes</h2>
-        <p class="muted">The highest-rated dishes in our community.</p>
+        <h2 id="popular-heading">{% translate "Popular recipes" %}</h2>
+        <p class="muted">{% translate "The highest-rated dishes in our community." %}</p>
       </div>
-      <a href="{% url 'recipes:catalog' %}?sort=popular" class="btn btn-ghost">View all &rarr;</a>
+      <a href="{% url 'recipes:catalog' %}?sort=popular" class="btn btn-ghost">{% translate "View all" %} &rarr;</a>
     </div>
     {% if popular_recipes %}
       <div class="recipe-grid">
@@ -60,7 +61,7 @@
         {% endfor %}
       </div>
     {% else %}
-      <div class="empty-state"><p>No rated recipes yet. Be the first to rate one!</p></div>
+      <div class="empty-state"><p>{% translate "No rated recipes yet. Be the first to rate one!" %}</p></div>
     {% endif %}
   </div>
 </section>
@@ -70,8 +71,8 @@
   <div class="container">
     <div class="section-head">
       <div>
-        <h2 id="categories-heading">Food categories</h2>
-        <p class="muted">From quick breakfasts to show-stopping desserts.</p>
+        <h2 id="categories-heading">{% translate "Food categories" %}</h2>
+        <p class="muted">{% translate "From quick breakfasts to show-stopping desserts." %}</p>
       </div>
     </div>
     <div class="category-grid">
@@ -80,8 +81,8 @@
           <img src="{{ category.cover_src }}" data-fallback="{{ category.placeholder_src }}"
                alt="" loading="lazy" width="400" height="300">
           <span class="category-tile-text">
-            <strong>{{ category.name }}</strong>
-            <span>{{ category.recipe_count }} recipe{{ category.recipe_count|pluralize }}</span>
+            <strong>{{ category.display_name }}</strong>
+            <span>{% blocktranslate with count=category.recipe_count %}Recipes: {{ count }}{% endblocktranslate %}</span>
           </span>
         </a>
       {% endfor %}
@@ -93,21 +94,20 @@
 <section class="section" aria-labelledby="ingredients-heading">
   <div class="container ingredient-feature">
     <div class="ingredient-feature-text">
-      <p class="eyebrow">Cook with what you have</p>
-      <h2 id="ingredients-heading">Find recipes by ingredients</h2>
-      <p class="muted">No more wasted food or extra trips to the shop. Our matching engine compares
-        your ingredients with every recipe and tells you exactly what's missing.</p>
+      <p class="eyebrow">{% translate "Cook with what you have" %}</p>
+      <h2 id="ingredients-heading">{% translate "Find recipes by ingredients" %}</h2>
+      <p class="muted">{% translate "No more wasted food or extra trips to the shop. Our matching engine compares your ingredients with every recipe and tells you exactly what's missing." %}</p>
       <ol class="how-it-works">
-        <li><span class="how-step">1</span><div><strong>Add your ingredients</strong><p class="muted">Type what's in your fridge &mdash; suggestions help you along.</p></div></li>
-        <li><span class="how-step">2</span><div><strong>Choose how strict to be</strong><p class="muted">Exact, partial or best match &mdash; your call.</p></div></li>
-        <li><span class="how-step">3</span><div><strong>Cook!</strong><p class="muted">See the match percentage and the few items you still need.</p></div></li>
+        <li><span class="how-step">1</span><div><strong>{% translate "Add your ingredients" %}</strong><p class="muted">{% translate "Type what's in your fridge - suggestions help you along." %}</p></div></li>
+        <li><span class="how-step">2</span><div><strong>{% translate "Choose how strict to be" %}</strong><p class="muted">{% translate "Exact, partial or best match - your call." %}</p></div></li>
+        <li><span class="how-step">3</span><div><strong>{% translate "Cook!" %}</strong><p class="muted">{% translate "See the match percentage and the few items you still need." %}</p></div></li>
       </ol>
-      <a href="{% url 'recommendations:ingredient_search' %}" class="btn btn-primary btn-lg">Open ingredient search</a>
+      <a href="{% url 'recommendations:ingredient_search' %}" class="btn btn-primary btn-lg">{% translate "Open ingredient search" %}</a>
     </div>
 
     <div class="quick-sets card">
-      <h3>Try a quick start</h3>
-      <p class="muted">One click &mdash; we'll fill in the ingredients for you.</p>
+      <h3>{% translate "Try a quick start" %}</h3>
+      <p class="muted">{% translate "One click - we'll fill in the ingredients for you." %}</p>
       <ul>
         {% for set in quick_sets %}
           <li>
@@ -119,7 +119,7 @@
           </li>
         {% endfor %}
       </ul>
-      <p class="help-text">Salt, black pepper and water are always assumed.</p>
+      <p class="help-text">{% translate "Salt, black pepper and water are always assumed." %}</p>
     </div>
   </div>
 </section>

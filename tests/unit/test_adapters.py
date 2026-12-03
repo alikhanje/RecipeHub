@@ -36,7 +36,8 @@ def test_resolve_category(raw, expected):
 
 @pytest.mark.parametrize(
     ("raw", "expected"),
-    [("Tablespoons", "tbsp"), ("grams", "g"), ("cloves", "clove"), ("tsp.", "tsp"), ("bunch", None)],
+    [("Tablespoons", "tbsp"), ("grams", "g"), ("cloves", "clove"), ("tsp.", "tsp"), ("bunch", None),
+     ("г", "g"), ("мл", "ml"), ("ст.л.", "tbsp"), ("стакана", "cup"), ("шт", "pcs"), ("щепотка", "pinch")],
 )
 def test_normalize_unit(raw, expected):
     assert normalize_unit(raw) == expected
@@ -68,6 +69,13 @@ def test_parse_quantity_rejects_garbage(raw):
         ("2 tbsp parsley, chopped (optional)",
          IngredientLine("parsley", Decimal("2"), "tbsp", "chopped", is_optional=True)),
         ("1 onion", IngredientLine("onion", Decimal("1"), "")),  # "onion" is not a unit
+        # Russian units, decimal comma and markers
+        ("200 г flour", IngredientLine("flour", Decimal("200"), "g")),
+        ("0,5 кг potatoes, peeled", IngredientLine("potatoes", Decimal("0.50"), "kg", "peeled")),
+        ("2 ст. л. parsley (по желанию)", IngredientLine("parsley", Decimal("2"), "tbsp", is_optional=True)),
+        ("1 ч.л. sugar", IngredientLine("sugar", Decimal("1"), "tsp")),
+        ("3 зубчика garlic, рубленый", IngredientLine("garlic", Decimal("3"), "clove", "рубленый")),
+        ("salt по вкусу", IngredientLine("salt")),
     ],
 )
 def test_parse_ingredient_line(text, expected):

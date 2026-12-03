@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load recipehub_tags %}
+{% load i18n recipehub_tags %}
 
 {% block title %}{{ recipe.title }} - RecipeHub{% endblock %}
 {% block meta_description %}{{ recipe.description|truncatechars:150 }}{% endblock %}
@@ -11,56 +11,57 @@
       <img src="{{ recipe.image_src }}" data-fallback="{{ recipe.placeholder_src }}" alt="{{ recipe.title }}" width="800" height="600">
     </div>
     <div class="recipe-hero-info">
-      <nav class="breadcrumbs" aria-label="Breadcrumb">
-        <a href="{% url 'recipes:catalog' %}">Recipes</a> /
-        <a href="{% url 'recipes:catalog' %}?category={{ recipe.category.slug }}">{{ recipe.category.name }}</a>
+      <nav class="breadcrumbs" aria-label="{% translate "Breadcrumb" %}">
+        <a href="{% url 'recipes:catalog' %}">{% translate "Recipes" %}</a> /
+        <a href="{% url 'recipes:catalog' %}?category={{ recipe.category.slug }}">{{ recipe.category.display_name }}</a>
       </nav>
       <h1 class="recipe-title">{{ recipe.title }}</h1>
       <div class="recipe-rating">
         {% star_rating recipe.average_rating recipe.rating_count "lg" %}
-        <a href="#reviews" class="muted">Read reviews</a>
+        <a href="#reviews" class="muted">{% translate "Read reviews" %}</a>
       </div>
       <form method="post" action="{% url 'users:favorite_toggle' recipe.slug %}" class="favorite-form" data-favorite-form>
         {% csrf_token %}
-        <button type="submit" class="btn favorite-btn{% if is_favorite %} is-saved{% endif %}" aria-pressed="{{ is_favorite|yesno:'true,false' }}">
+        <button type="submit" class="btn favorite-btn{% if is_favorite %} is-saved{% endif %}" aria-pressed="{{ is_favorite|yesno:'true,false' }}"
+                data-label-saved="{% translate "Saved to favorites" %}" data-label-save="{% translate "Save to favorites" %}">
           <span class="favorite-icon" aria-hidden="true">{% if is_favorite %}&#9829;{% else %}&#9825;{% endif %}</span>
-          <span class="favorite-label">{% if is_favorite %}Saved to favorites{% else %}Save to favorites{% endif %}</span>
+          <span class="favorite-label">{% if is_favorite %}{% translate "Saved to favorites" %}{% else %}{% translate "Save to favorites" %}{% endif %}</span>
         </button>
       </form>
       <p class="recipe-description">{{ recipe.description }}</p>
 
       <dl class="recipe-facts">
-        <div><dt>Prep</dt><dd>{{ recipe.prep_time_minutes|minutes }}</dd></div>
-        <div><dt>Cook</dt><dd>{{ recipe.cook_time_minutes|minutes }}</dd></div>
-        <div><dt>Total</dt><dd>{{ recipe.total_time_minutes|minutes }}</dd></div>
-        <div><dt>Servings</dt><dd>{{ recipe.servings }}</dd></div>
-        <div><dt>Difficulty</dt><dd>{{ recipe.get_difficulty_display }}</dd></div>
-        <div><dt>Category</dt><dd>{{ recipe.category.name }}</dd></div>
+        <div><dt>{% translate "Prep" %}</dt><dd>{{ recipe.prep_time_minutes|minutes }}</dd></div>
+        <div><dt>{% translate "Cook" %}</dt><dd>{{ recipe.cook_time_minutes|minutes }}</dd></div>
+        <div><dt>{% translate "Total" %}</dt><dd>{{ recipe.total_time_minutes|minutes }}</dd></div>
+        <div><dt>{% translate "Servings" %}</dt><dd>{{ recipe.servings }}</dd></div>
+        <div><dt>{% translate "Difficulty" %}</dt><dd>{{ recipe.get_difficulty_display }}</dd></div>
+        <div><dt>{% translate "Category" %}</dt><dd>{{ recipe.category.display_name }}</dd></div>
       </dl>
 
       {% if recipe.has_nutrition %}
       <section class="nutrition" aria-labelledby="nutrition-heading">
-        <h2 id="nutrition-heading" class="nutrition-title">Nutrition <span class="muted">per serving, approximate</span></h2>
+        <h2 id="nutrition-heading" class="nutrition-title">{% translate "Nutrition" %} <span class="muted">{% translate "per serving, approximate" %}</span></h2>
         <dl class="nutrition-grid">
-          <div class="nutrition-kcal"><dt>Calories</dt><dd>{{ recipe.calories }} <small>kcal</small></dd></div>
-          <div><dt>Protein</dt><dd>{{ recipe.protein_grams|floatformat:"-1"|default:"&ndash;" }} <small>g</small></dd></div>
-          <div><dt>Fat</dt><dd>{{ recipe.fat_grams|floatformat:"-1"|default:"&ndash;" }} <small>g</small></dd></div>
-          <div><dt>Carbs</dt><dd>{{ recipe.carbs_grams|floatformat:"-1"|default:"&ndash;" }} <small>g</small></dd></div>
+          <div class="nutrition-kcal"><dt>{% translate "Calories" %}</dt><dd>{{ recipe.calories }} <small>{% translate "kcal" %}</small></dd></div>
+          <div><dt>{% translate "Protein" %}</dt><dd>{{ recipe.protein_grams|floatformat:"-1"|default:"&ndash;" }} <small>{% translate "g" context "unit" %}</small></dd></div>
+          <div><dt>{% translate "Fat" %}</dt><dd>{{ recipe.fat_grams|floatformat:"-1"|default:"&ndash;" }} <small>{% translate "g" context "unit" %}</small></dd></div>
+          <div><dt>{% translate "Carbs" %}</dt><dd>{{ recipe.carbs_grams|floatformat:"-1"|default:"&ndash;" }} <small>{% translate "g" context "unit" %}</small></dd></div>
         </dl>
       </section>
       {% endif %}
 
       {% if recipe.author %}
         <p class="recipe-author muted">
-          Shared by <strong>{{ recipe.author.username }}</strong>
-          {% if is_author %}&middot; <a href="{% url 'recipes:mine' %}">My recipes</a>{% endif %}
+          {% blocktranslate with name=recipe.author.username %}Shared by <strong>{{ name }}</strong>{% endblocktranslate %}
+          {% if is_author %}&middot; <a href="{% url 'recipes:mine' %}">{% translate "My recipes" %}</a>{% endif %}
         </p>
       {% endif %}
       {% if can_delete %}
         <form method="post" action="{% url 'recipes:delete' recipe.slug %}" class="recipe-delete"
-              data-confirm="Delete &ldquo;{{ recipe.title }}&rdquo;? This cannot be undone.">
+              data-confirm="{% blocktranslate with title=recipe.title %}Delete &ldquo;{{ title }}&rdquo;? This cannot be undone.{% endblocktranslate %}">
           {% csrf_token %}
-          <button type="submit" class="btn btn-ghost btn-sm">Delete this recipe</button>
+          <button type="submit" class="btn btn-ghost btn-sm">{% translate "Delete this recipe" %}</button>
         </form>
       {% endif %}
     </div>
@@ -68,15 +69,15 @@
 
   <div class="container recipe-body">
     <section class="recipe-ingredients card" aria-labelledby="ingredients-heading">
-      <h2 id="ingredients-heading">Ingredients</h2>
-      <p class="muted">For {{ recipe.servings }} serving{{ recipe.servings|pluralize }}</p>
+      <h2 id="ingredients-heading">{% translate "Ingredients" %}</h2>
+      <p class="muted">{% blocktranslate with count=recipe.servings %}Servings: {{ count }}{% endblocktranslate %}</p>
       <ul class="ingredient-list">
         {% for line in ingredients %}
           <li>
             <span class="ingredient-qty">{{ line.quantity_display }}</span>
             <span class="ingredient-name">
               {{ line.ingredient.name|capfirst }}{% if line.note %}<span class="muted">, {{ line.note }}</span>{% endif %}
-              {% if line.is_optional %}<span class="tag">optional</span>{% endif %}
+              {% if line.is_optional %}<span class="tag">{% translate "optional" %}</span>{% endif %}
             </span>
           </li>
         {% endfor %}
@@ -84,7 +85,7 @@
     </section>
 
     <section class="recipe-steps" aria-labelledby="steps-heading">
-      <h2 id="steps-heading">Instructions</h2>
+      <h2 id="steps-heading">{% translate "Instructions" %}</h2>
       <ol class="step-list">
         {% for step in steps %}
           <li><span class="step-number" aria-hidden="true">{{ step.order }}</span><p>{{ step.instruction }}</p></li>
@@ -95,33 +96,33 @@
 
   {% if recipe.video_embed_url %}
   <section class="container recipe-video" aria-labelledby="video-heading">
-    <h2 id="video-heading">Video tutorial</h2>
+    <h2 id="video-heading">{% translate "Video tutorial" %}</h2>
     <div class="video-frame">
       {# referrerpolicy: YouTube's player needs to know the embedding site; #}
       {# our site-wide policy would otherwise send no referrer at all.      #}
       <iframe src="{{ recipe.video_embed_url }}"
-              title="Video tutorial: {{ recipe.title }}"
+              title="{% blocktranslate with title=recipe.title %}Video tutorial: {{ title }}{% endblocktranslate %}"
               loading="lazy"
               referrerpolicy="strict-origin-when-cross-origin"
               allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowfullscreen></iframe>
     </div>
     <p class="video-note muted">
-      Video from YouTube, chosen as a matching tutorial for this dish.
-      <a href="{{ recipe.video_url }}" target="_blank" rel="noopener noreferrer">Watch on YouTube &#8599;</a>
+      {% translate "Video from YouTube, chosen as a matching tutorial for this dish." %}
+      <a href="{{ recipe.video_url }}" target="_blank" rel="noopener noreferrer">{% translate "Watch on YouTube" %} &#8599;</a>
     </p>
   </section>
   {% endif %}
 
   <section class="container recipe-reviews" id="reviews" aria-labelledby="reviews-heading">
-    <h2 id="reviews-heading">Reviews <span class="muted">({{ recipe.rating_count }})</span></h2>
+    <h2 id="reviews-heading">{% translate "Reviews" %} <span class="muted">({{ recipe.rating_count }})</span></h2>
 
     {% if user.is_authenticated %}
       <form method="post" action="{% url 'reviews:submit' recipe.slug %}" class="review-form card">
         {% csrf_token %}
-        <h3>{% if user_review %}Your review{% else %}Rate this recipe{% endif %}</h3>
+        <h3>{% if user_review %}{% translate "Your review" %}{% else %}{% translate "Rate this recipe" %}{% endif %}</h3>
         <fieldset class="star-input">
-          <legend class="visually-hidden">Your rating</legend>
+          <legend class="visually-hidden">{% translate "Your rating" %}</legend>
           {% for choice in review_form.rating %}
             <input type="radio" name="{{ choice.data.name }}" value="{{ choice.data.value }}" id="{{ choice.id_for_label }}"
               {% if choice.data.selected %}checked{% endif %} required>
@@ -132,19 +133,21 @@
         </fieldset>
         {% include "partials/form_field.html" with field=review_form.comment %}
         <div class="review-form-actions">
-          <button type="submit" class="btn btn-primary">{% if user_review %}Update review{% else %}Submit review{% endif %}</button>
+          <button type="submit" class="btn btn-primary">{% if user_review %}{% translate "Update review" %}{% else %}{% translate "Submit review" %}{% endif %}</button>
         </div>
       </form>
       {% if user_review %}
         <form method="post" action="{% url 'reviews:delete' recipe.slug %}" class="review-delete">
           {% csrf_token %}
-          <button type="submit" class="btn btn-ghost btn-sm">Delete my review</button>
+          <button type="submit" class="btn btn-ghost btn-sm">{% translate "Delete my review" %}</button>
         </form>
       {% endif %}
     {% else %}
       <div class="review-login card">
-        <p><a href="{% url 'users:login' %}?next={{ request.path|urlencode }}">Log in</a> or
-           <a href="{% url 'users:signup' %}?next={{ request.path|urlencode }}">create an account</a> to rate this recipe and leave a review.</p>
+        {% url 'users:login' as login_url %}{% url 'users:signup' as signup_url %}
+        {% with next=request.path|urlencode %}
+        <p>{% blocktranslate %}<a href="{{ login_url }}?next={{ next }}">Log in</a> or <a href="{{ signup_url }}?next={{ next }}">create an account</a> to rate this recipe and leave a review.{% endblocktranslate %}</p>
+        {% endwith %}
       </div>
     {% endif %}
 
@@ -153,22 +156,22 @@
         {% for review in reviews %}
           <li class="review card{% if review.user_id == user.pk %} is-own{% endif %}">
             <div class="review-head">
-              <strong>{{ review.user.username }}</strong>{% if review.user_id == user.pk %} <span class="tag">you</span>{% endif %}
+              <strong>{{ review.user.username }}</strong>{% if review.user_id == user.pk %} <span class="tag">{% translate "you" %}</span>{% endif %}
               {% star_rating review.rating None "sm" %}
-              <time class="muted" datetime="{{ review.created_at|date:'c' }}">{{ review.created_at|date:"M j, Y" }}</time>
+              <time class="muted" datetime="{{ review.created_at|date:'c' }}">{{ review.created_at|date:"DATE_FORMAT" }}</time>
             </div>
             {% if review.comment %}<p>{{ review.comment }}</p>{% endif %}
           </li>
         {% endfor %}
       </ul>
     {% else %}
-      <p class="muted">No reviews yet.</p>
+      <p class="muted">{% translate "No reviews yet." %}</p>
     {% endif %}
   </section>
 
   {% if related %}
   <section class="container related" aria-labelledby="related-heading">
-    <h2 id="related-heading">More {{ recipe.category.name|lower }}</h2>
+    <h2 id="related-heading">{% blocktranslate with category=recipe.category.display_name %}More in {{ category }}{% endblocktranslate %}</h2>
     <div class="recipe-grid">
       {% for recipe in related %}
         {% include "partials/recipe_card.html" %}

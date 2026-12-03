@@ -3,6 +3,7 @@
 import pytest
 from django.contrib.auth import get_user_model
 from django.core.cache import cache
+from django.utils import translation
 
 from apps.core.config import ConfigurationService
 from apps.ingredients.models import Ingredient
@@ -27,6 +28,14 @@ def isolated_cache_and_config():
     ConfigurationService().reload()
     yield
     cache.clear()
+
+
+@pytest.fixture(autouse=True)
+def english_by_default():
+    """Every test starts in English, even if a previous request switched to Russian."""
+    translation.activate("en")
+    yield
+    translation.activate("en")
 
 
 @pytest.fixture

@@ -6,12 +6,13 @@ category, time and rating, and — the main feature — **find recipes that matc
 the ingredients they already have**, with a match percentage and a list of
 what is missing. Every recipe shows approximate calories, protein, fat and
 carbs per serving and an embedded YouTube video tutorial. Registered users can
-rate and review recipes, save favorites and share their own recipes.
+rate and review recipes, save favorites and share their own recipes. The
+interface is available in **English and Russian** (EN / RU switch in the header).
 
 The project was developed for the university course on **Design Patterns** and
 implements all five required patterns (Factory Method, Singleton, Adapter,
 Observer, Strategy) in real application logic, plus a Repository-based data
-access layer, 428 automated tests (99 % coverage) and Bandit security analysis.
+access layer, 473 automated tests (99 % coverage) and Bandit security analysis.
 
 ![Home page](docs/screenshots/home.jpg)
 
@@ -50,6 +51,7 @@ access layer, 428 automated tests (99 % coverage) and Bandit security analysis.
 | Favorites | Save / remove recipes (works with and without JavaScript); "My favorites" page |
 | Share a recipe | Logged-in users publish their own recipes (ingredients, steps, photo upload, YouTube link, nutrition); "My recipes" page; authors (and staff) can delete their recipes |
 | Data import | Import recipes from JSON or CSV files (`import_recipes` command) |
+| Languages | English and Russian interface (menus, buttons, forms, messages, units, categories) with an **EN / RU** switch; Russian pages live under `/ru/` and the choice is remembered. Recipe content (titles, steps, ingredient names) stays in English |
 
 ## Technology stack
 
@@ -205,6 +207,7 @@ automatically.
 | `python manage.py runserver` | Start the development server |
 | `python manage.py seed_data` | Load / refresh the sample data (idempotent) |
 | `python manage.py import_recipes data/examples/recipes_import.csv` | Import recipes from a CSV or JSON file (Adapter + Factory Method) |
+| `python manage.py compiletranslations` | Compile `locale/*/LC_MESSAGES/django.po` into `.mo` after editing a translation |
 | `python -m pytest` | Run all tests |
 | `python -m pytest -m unit` / `-m integration` | Run only unit or only integration tests |
 | `python -m pytest --cov` | Tests with coverage report |
@@ -242,6 +245,7 @@ cookingsite/
 ├── templates/                 base layout, partials, error pages
 ├── static/                    css/main.css, js/, img/ (placeholders, favicon)
 ├── data/                      sample_recipes.json, examples/recipes_import.csv
+├── locale/ru/LC_MESSAGES/     Russian translation: django.po (text) + django.mo (compiled)
 ├── tests/
 │   ├── unit/                  fast tests without HTTP
 │   └── integration/           HTTP -> view -> service -> database
@@ -271,11 +275,11 @@ pattern: **[docs/design-patterns.md](docs/design-patterns.md)**.
 
 ## Testing and security
 
-* **428 automated tests** — 124 unit tests and 304 integration tests — covering
+* **473 automated tests** — 151 unit tests and 322 integration tests — covering
   all five design patterns, the recommendation algorithm, registration and
   authentication, ratings, favorites, user-submitted recipes, nutrition and
-  video tutorials, database relationships and constraints, repositories,
-  views, security headers and access rules.
+  video tutorials, the English / Russian interface, database relationships
+  and constraints, repositories, views, security headers and access rules.
 * **Coverage: 99 %** of application code ([report](docs/reports/test-coverage.txt)).
 * **Bandit: no issues** at any severity, no `# nosec` exceptions ([report](docs/reports/bandit.txt)).
 * Security measures: Django ORM only (no raw SQL), CSRF protection, POST-only

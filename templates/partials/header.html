@@ -1,37 +1,50 @@
+{% load i18n recipehub_tags %}
+{% get_current_language as LANGUAGE_CODE %}
 {% with current=request.resolver_match.view_name %}
 <header class="site-header">
   <div class="container header-inner">
-    <a class="logo" href="{% url 'core:home' %}" aria-label="RecipeHub home">
+    <a class="logo" href="{% url 'core:home' %}" aria-label="{% translate "RecipeHub home" %}">
       <span class="logo-mark" aria-hidden="true">&#127807;</span>
       <span class="logo-text">Recipe<strong>Hub</strong></span>
     </a>
 
     <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false">
-      <span class="visually-hidden">Toggle navigation</span>
+      <span class="visually-hidden">{% translate "Toggle navigation" %}</span>
       <span class="nav-toggle-bar" aria-hidden="true"></span>
     </button>
 
-    <nav id="site-nav" class="site-nav" aria-label="Main navigation">
-      <a href="{% url 'core:home' %}" class="nav-link{% if current == 'core:home' %} is-active{% endif %}">Home</a>
-      <a href="{% url 'recipes:catalog' %}" class="nav-link{% if current == 'recipes:catalog' or current == 'recipes:detail' %} is-active{% endif %}">Recipes</a>
-      <a href="{% url 'recommendations:ingredient_search' %}" class="nav-link{% if current == 'recommendations:ingredient_search' %} is-active{% endif %}">What can I cook?</a>
+    <nav id="site-nav" class="site-nav" aria-label="{% translate "Main navigation" %}">
+      <a href="{% url 'core:home' %}" class="nav-link{% if current == 'core:home' %} is-active{% endif %}">{% translate "Home" %}</a>
+      <a href="{% url 'recipes:catalog' %}" class="nav-link{% if current == 'recipes:catalog' or current == 'recipes:detail' %} is-active{% endif %}">{% translate "Recipes" %}</a>
+      <a href="{% url 'recommendations:ingredient_search' %}" class="nav-link{% if current == 'recommendations:ingredient_search' %} is-active{% endif %}">{% translate "What can I cook?" %}</a>
       <form class="search-form search-form-sm" method="get" action="{% url 'recipes:search' %}" role="search">
-        <label for="header-search" class="visually-hidden">Search recipes</label>
-        <input id="header-search" type="search" name="q" maxlength="100" placeholder="Search recipes..." value="{% if current == 'recipes:search' %}{{ request.GET.q }}{% endif %}">
-        <button type="submit" class="btn btn-primary btn-sm" aria-label="Search">&#128269;</button>
+        <label for="header-search" class="visually-hidden">{% translate "Search recipes" %}</label>
+        <input id="header-search" type="search" name="q" maxlength="100" placeholder="{% translate "Search recipes..." %}" value="{% if current == 'recipes:search' %}{{ request.GET.q }}{% endif %}">
+        <button type="submit" class="btn btn-primary btn-sm" aria-label="{% translate "Search" %}">&#128269;</button>
       </form>
       <div class="nav-account">
         {% if user.is_authenticated %}
-          <a href="{% url 'recipes:submit' %}" class="btn btn-primary btn-sm">+ Add recipe</a>
-          <a href="{% url 'users:favorites' %}" class="nav-link{% if current == 'users:favorites' %} is-active{% endif %}">&#9829; Favorites</a>
+          <a href="{% url 'recipes:submit' %}" class="btn btn-primary btn-sm">{% translate "+ Add recipe" %}</a>
+          <a href="{% url 'users:favorites' %}" class="nav-link{% if current == 'users:favorites' %} is-active{% endif %}">&#9829; {% translate "Favorites" %}</a>
           <form method="post" action="{% url 'users:logout' %}" class="logout-form">
             {% csrf_token %}
-            <button type="submit" class="nav-link nav-button" title="Log out {{ user.username }}">Log out <span class="muted">({{ user.username }})</span></button>
+            <button type="submit" class="nav-link nav-button" title="{% blocktranslate with name=user.username %}Log out {{ name }}{% endblocktranslate %}">{% translate "Log out" %} <span class="muted">({{ user.username }})</span></button>
           </form>
         {% else %}
-          <a href="{% url 'users:login' %}{% if current != 'users:login' and current != 'users:signup' %}?next={{ request.get_full_path|urlencode }}{% endif %}" class="nav-link{% if current == 'users:login' %} is-active{% endif %}">Log in</a>
-          <a href="{% url 'users:signup' %}" class="btn btn-primary btn-sm">Sign up</a>
+          <a href="{% url 'users:login' %}{% if current != 'users:login' and current != 'users:signup' %}?next={{ request.get_full_path|urlencode }}{% endif %}" class="nav-link{% if current == 'users:login' %} is-active{% endif %}">{% translate "Log in" %}</a>
+          <a href="{% url 'users:signup' %}" class="btn btn-primary btn-sm">{% translate "Sign up" %}</a>
         {% endif %}
+
+        {# Language switcher: posts to Django's set_language view, which #}
+        {# remembers the choice and redirects to this page in that language. #}
+        <form method="post" action="{% url 'set_language' %}" class="language-switcher" aria-label="{% translate "Language" %}">
+          {% csrf_token %}
+          <input type="hidden" name="next" value="{% default_language_path %}">
+          <button type="submit" name="language" value="en" lang="en" class="lang-btn{% if LANGUAGE_CODE == 'en' %} is-active{% endif %}"
+                  aria-label="English" {% if LANGUAGE_CODE == 'en' %}aria-current="true"{% endif %}>EN</button>
+          <button type="submit" name="language" value="ru" lang="ru" class="lang-btn{% if LANGUAGE_CODE == 'ru' %} is-active{% endif %}"
+                  aria-label="Русский" {% if LANGUAGE_CODE == 'ru' %}aria-current="true"{% endif %}>RU</button>
+        </form>
       </div>
     </nav>
   </div>

@@ -1,12 +1,13 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}Log in - RecipeHub{% endblock %}
+{% block title %}{% translate "Log in" %} - RecipeHub{% endblock %}
 
 {% block content %}
 <section class="auth-page">
   <div class="auth-card card">
-    <h1>Welcome back</h1>
-    <p class="muted">Log in to rate recipes, write reviews and save favorites.</p>
+    <h1>{% translate "Welcome back" %}</h1>
+    <p class="muted">{% translate "Log in to rate recipes, write reviews and save favorites." %}</p>
 
     <form method="post" novalidate>
       {% csrf_token %}
@@ -18,11 +19,11 @@
       {% endif %}
       {% for field in form %}{% include "partials/form_field.html" %}{% endfor %}
       <input type="hidden" name="next" value="{{ next }}">
-      <button type="submit" class="btn btn-primary btn-block">Log in</button>
+      <button type="submit" class="btn btn-primary btn-block">{% translate "Log in" %}</button>
     </form>
 
-    <p class="auth-switch">New to RecipeHub?
-      <a href="{% url 'users:signup' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Create an account</a>
+    <p class="auth-switch">{% translate "New to RecipeHub?" %}
+      <a href="{% url 'users:signup' %}{% if next %}?next={{ next|urlencode }}{% endif %}">{% translate "Create an account" %}</a>
     </p>
   </div>
 </section>

@@ -5,19 +5,57 @@ rootdir: C:\Users\User\Desktop\cookingsite
 configfile: pyproject.toml
 testpaths: tests
 plugins: cov-7.1.0, django-4.14.0
-collected 428 items
+collected 473 items
+
+tests\integration\test_authentication.py ...............                 [  3%]
+tests\integration\test_database_relationships.py .................       [  6%]
+tests\integration\test_edge_cases.py .............                       [  9%]
+tests\integration\test_factory_method.py ..............................  [ 15%]
+tests\integration\test_favorites.py ...........                          [ 18%]
+tests\integration\test_home_page.py ...............                      [ 21%]
+tests\integration\test_i18n.py ..................                        [ 25%]
+tests\integration\test_ingredient_search_page.py ...........             [ 27%]
+tests\integration\test_login_throttling.py .......                       [ 28%]
+tests\integration\test_nutrition_and_video.py ..................         [ 32%]
+tests\integration\test_project_setup.py ...                              [ 33%]
+tests\integration\test_rating_observers.py ................              [ 36%]
+tests\integration\test_recipe_images.py ........                         [ 38%]
+tests\integration\test_recipe_import.py .....                            [ 39%]
+tests\integration\test_recipe_pages.py .....................             [ 43%]
+tests\integration\test_recipe_submission.py ............................ [ 49%]
+......                                                                   [ 51%]
+tests\integration\test_recommendations.py ...............                [ 54%]
+tests\integration\test_repositories.py .................                 [ 57%]
+tests\integration\test_review_deletion_paths.py ......                   [ 59%]
+tests\integration\test_review_views.py ................                  [ 62%]
+tests\integration\test_security.py ............                          [ 65%]
+tests\integration\test_seed_data.py .......                              [ 66%]
+tests\unit\test_model_helpers.py ...                                     [ 67%]
+tests\integration\test_project_setup.py .......                          [ 68%]
+tests\unit\test_adapters.py ............................................ [ 78%]
+...........                                                              [ 80%]
+tests\unit\test_model_helpers.py .........                               [ 82%]
+tests\unit\test_observer.py ......                                       [ 83%]
+tests\unit\test_singleton.py ...........                                 [ 85%]
+tests\unit\test_strategies.py .........                                  [ 87%]
+tests\unit\test_template_tags.py ......................                  [ 92%]
+tests\unit\test_translations.py ...............                          [ 95%]
+tests\unit\test_video.py .....................                           [100%]
+
 =============================== tests coverage ================================
 _______________ coverage: platform win32, python 3.14.5-final-0 _______________
+
 Name                                            Stmts   Miss  Cover   Missing
 -----------------------------------------------------------------------------
 apps\core\repositories.py                          20      1    95%   36
 apps\ingredients\repositories.py                   22      1    95%   16
-apps\recipes\adapters.py                          179      1    99%   140
+apps\recipes\adapters.py                          184      1    99%   158
 apps\recipes\management\commands\seed_data.py      80      2    98%   90-91
 apps\recipes\repositories.py                       77      1    99%   82
 apps\users\throttling.py                           27      2    93%   45-46
-config\settings.py                                 70      5    93%   55-60, 143-156
+config\settings.py                                 72      5    93%   55-60, 146-159
 -----------------------------------------------------------------------------
-TOTAL                                            1830     13    99%
-62 files skipped due to complete coverage.
-============================ 428 passed in 11.54s =============================
+TOTAL                                            2002     13    99%
+
+67 files skipped due to complete coverage.
+============================ 473 passed in 12.39s =============================

@@ -40,7 +40,13 @@ their impact, and how they are (or could be) mitigated.
   no e-mail sending configured.
 * **Search is a simple "name contains" search**; no full-text search,
   spelling tolerance or search in descriptions/ingredients.
-* **English only**; no translation of the interface or recipes.
+* **Only the interface is translated into Russian.** Menus, buttons, forms,
+  messages, units and category names are in Russian; recipe titles,
+  descriptions, steps and ingredient names stay in English. Search by name
+  and ingredient search therefore need English words (the Russian hints say
+  so). When sharing a recipe, Russian units (г, ст. л., шт., …) are understood,
+  but ingredient names should be written in English to be found by the
+  ingredient search.
 * **The sample data is modest** (54 recipes, 121 ingredients), so ingredient
   searches often return partial matches.
 
@@ -54,6 +60,10 @@ their impact, and how they are (or could be) mitigated.
 * **Denormalized rating fields** (`average_rating`, `rating_count`) are kept
   correct by the Observer chain and a delete signal. Changes made outside
   Django (raw SQL directly in the database) would bypass both.
+* **Translations are compiled by a small own tool** (`compiletranslations`),
+  because GNU gettext is usually not installed on Windows. It supports what
+  the project uses (contexts, multi-line strings) but not plural forms, so
+  counts are phrased without them ("Найдено рецептов: 5").
 * **Not load-tested.** Query counts are bounded and tested, but no
   performance testing under many concurrent users was done.
 * **Browser support:** current versions of Chrome, Edge, Firefox and Safari.
@@ -69,4 +79,5 @@ their impact, and how they are (or could be) mitigated.
 5. Full-text search (PostgreSQL `SearchVector`) across names, descriptions and ingredients.
 6. Shopping list generated from the "Missing" ingredients.
 7. Redis cache, PostgreSQL and HTTPS deployment configuration (Docker).
-8. Automated dependency auditing (`pip-audit`) and CI pipeline running tests and Bandit on every change.
+8. Translated recipe content (e.g. `django-modeltranslation`) and Russian ingredient synonyms for the ingredient search.
+9. Automated dependency auditing (`pip-audit`) and CI pipeline running tests and Bandit on every change.

@@ -7,6 +7,7 @@ from django.contrib.auth.views import LoginView, LogoutView, redirect_to_login
 from django.http import Http404, JsonResponse
 from django.shortcuts import redirect, render, resolve_url
 from django.urls import reverse
+from django.utils.translation import gettext
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_POST
 
@@ -37,7 +38,7 @@ def signup(request):
     if request.method == "POST" and form.is_valid():
         user = form.save()
         login(request, user)
-        messages.success(request, f"Welcome to RecipeHub, {user.username}!")
+        messages.success(request, gettext("Welcome to RecipeHub, %(name)s!") % {"name": user.username})
         return redirect(_safe_next_url(request, "core:home"))
     return render(request, "users/signup.html", {"form": form, "next": request.GET.get("next", "")})
 
@@ -52,16 +53,15 @@ class RecipeHubLoginView(LoginView):
         if throttle.is_locked():
             # Do not even check the password while locked.
             context = self.get_context_data(form=self.get_form_class()(request))
-            context["lockout_message"] = (
-                "Too many failed login attempts. "
-                f"Please wait {throttle.lockout_minutes} minutes and try again."
-            )
+            context["lockout_message"] = gettext(
+                "Too many failed login attempts. Please wait %(minutes)s minutes and try again."
+            ) % {"minutes": throttle.lockout_minutes}
             return self.render_to_response(context, status=429)
         return super().post(request, *args, **kwargs)
 
     def form_valid(self, form):
         LoginThrottle.for_request(self.request).reset()
-        messages.success(self.request, f"Welcome back, {form.get_user().username}!")
+        messages.success(self.request, gettext("Welcome back, %(name)s!") % {"name": form.get_user().username})
         return super().form_valid(form)
 
     def form_invalid(self, form):
@@ -76,7 +76,7 @@ class RecipeHubLogoutView(LogoutView):
     next_page = "core:home"
 
     def post(self, request, *args, **kwargs):
-        messages.info(request, "You have been logged out.")
+        messages.info(request, gettext("You have been logged out."))
         return super().post(request, *args, **kwargs)
 
 
@@ -98,10 +98,9 @@ def toggle_favorite(request, slug):
     is_favorite = FavoriteService().toggle(request.user, recipe)
     if wants_json:
         return JsonResponse({"is_favorite": is_favorite})
-    messages.success(
-        request,
-        f"{recipe.title} {'saved to' if is_favorite else 'removed from'} your favorites.",
-    )
+    message = (gettext("%(title)s saved to your favorites.") if is_favorite
+               else gettext("%(title)s removed from your favorites."))
+    messages.success(request, message % {"title": recipe.title})
     return redirect(_safe_next_url(request, recipe_url))
 
 

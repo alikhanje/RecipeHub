@@ -10,6 +10,7 @@ from django.contrib.auth.views import redirect_to_login
 from django.http import Http404
 from django.shortcuts import redirect, render
 from django.urls import reverse
+from django.utils.translation import gettext
 from django.views.decorators.http import require_POST
 
 from apps.reviews.forms import ReviewForm
@@ -91,7 +92,7 @@ def submit_recipe(request):
             message = str(exc).split(": ", 1)[-1]
             form.add_error(None, message[:1].upper() + message[1:])
         else:
-            messages.success(request, f"Thank you! “{recipe.title}” has been published.")
+            messages.success(request, gettext("Thank you! “%(title)s” has been published.") % {"title": recipe.title})
             return redirect("recipes:detail", slug=recipe.slug)
     return render(request, "recipes/submit.html", {"form": form})
 
@@ -112,5 +113,5 @@ def delete_recipe(request, slug):
     if not request.user.is_authenticated:
         return redirect_to_login(reverse("recipes:detail", args=[slug]))
     RecipeSubmissionService().delete(request.user, recipe)  # PermissionDenied -> 403
-    messages.info(request, f"“{recipe.title}” has been deleted.")
+    messages.info(request, gettext("“%(title)s” has been deleted.") % {"title": recipe.title})
     return redirect("recipes:mine")

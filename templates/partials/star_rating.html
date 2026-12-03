@@ -1,6 +1,7 @@
+{% load i18n %}
 <span class="rating rating-{{ size }}">
-  <span class="stars" data-fill="{{ percent }}" role="img" aria-label="Rated {{ rating|floatformat:1 }} out of 5"></span>
+  <span class="stars" data-fill="{{ percent }}" role="img" aria-label="{% blocktranslate with value=rating|floatformat:1 %}Rated {{ value }} out of 5{% endblocktranslate %}"></span>
   {% if count is not None %}
-    <span class="rating-text">{% if count %}{{ rating|floatformat:1 }} <span class="muted">({{ count }})</span>{% else %}<span class="muted">No ratings yet</span>{% endif %}</span>
+    <span class="rating-text">{% if count %}{{ rating|floatformat:1 }} <span class="muted">({{ count }})</span>{% else %}<span class="muted">{% translate "No ratings yet" %}</span>{% endif %}</span>
   {% endif %}
 </span>

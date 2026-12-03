@@ -4,6 +4,9 @@ Load with ``{% load recipehub_tags %}``.
 """
 
 from django import template
+from django.conf import settings
+from django.urls import translate_url
+from django.utils.translation import get_language, gettext
 
 register = template.Library()
 
@@ -34,17 +37,17 @@ def star_rating(value, count=None, size="md"):
 
 @register.filter
 def minutes(value):
-    """75 -> "1 h 15 min", 45 -> "45 min", 0 -> "0 min"."""
+    """75 -> "1 h 15 min", 45 -> "45 min", 0 -> "0 min" (in the active language)."""
     try:
         total = int(value)
     except (TypeError, ValueError):
         return ""
     hours, mins = divmod(total, 60)
     if hours and mins:
-        return f"{hours} h {mins} min"
+        return gettext("%(hours)s h %(minutes)s min") % {"hours": hours, "minutes": mins}
     if hours:
-        return f"{hours} h"
-    return f"{mins} min"
+        return gettext("%(hours)s h") % {"hours": hours}
+    return gettext("%(minutes)s min") % {"minutes": mins}
 
 
 @register.simple_tag(takes_context=True)
@@ -60,3 +63,22 @@ def query_replace(context, **changes):
         else:
             params[key] = value
     return params.urlencode()
+
+
+@register.simple_tag(takes_context=True)
+def default_language_path(context):
+    """The current page's address in the default language (English, no prefix).
+
+    The language switcher posts this as ``next``. Django's ``set_language``
+    view runs in the default language, so it can only translate addresses it
+    understands in that language: given "/ru/recipes/" it would keep the
+    Russian prefix and switching back to English would not work.
+    """
+    request = context["request"]
+    path = request.get_full_path()
+    translated = translate_url(path, settings.LANGUAGE_CODE)
+    current = get_language()
+    prefix = f"/{current}/"
+    if translated == path and current != settings.LANGUAGE_CODE and path.startswith(prefix):
+        translated = "/" + path[len(prefix):]  # e.g. a 404 page that resolves to no view
+    return translated

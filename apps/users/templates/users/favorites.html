@@ -1,12 +1,13 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}My favorites - RecipeHub{% endblock %}
+{% block title %}{% translate "My favorites" %} - RecipeHub{% endblock %}
 
 {% block content %}
 <section class="page-header">
   <div class="container">
-    <h1>My favorites</h1>
-    <p class="muted">Recipes you've saved, most recent first.</p>
+    <h1>{% translate "My favorites" %}</h1>
+    <p class="muted">{% translate "Recipes you've saved, most recent first." %}</p>
   </div>
 </section>
 
@@ -19,16 +20,16 @@
           <form method="post" action="{% url 'users:favorite_toggle' recipe.slug %}" class="favorite-remove">
             {% csrf_token %}
             <input type="hidden" name="next" value="{% url 'users:favorites' %}">
-            <button type="submit" class="btn btn-ghost btn-sm btn-block">Remove from favorites</button>
+            <button type="submit" class="btn btn-ghost btn-sm btn-block">{% translate "Remove from favorites" %}</button>
           </form>
         </div>
       {% endfor %}
     </div>
   {% else %}
     <div class="empty-state">
-      <p>You haven't saved any recipes yet.</p>
-      <p class="muted">Tap &ldquo;Save&rdquo; on any recipe to keep it here.</p>
-      <a class="btn btn-primary" href="{% url 'recipes:catalog' %}">Browse recipes</a>
+      <p>{% translate "You haven't saved any recipes yet." %}</p>
+      <p class="muted">{% translate "Tap “Save to favorites” on any recipe to keep it here." %}</p>
+      <a class="btn btn-primary" href="{% url 'recipes:catalog' %}">{% translate "Browse recipes" %}</a>
     </div>
   {% endif %}
 </div>

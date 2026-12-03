@@ -16,6 +16,15 @@
   const suggestUrl = container.dataset.suggestUrl;
   if (!textarea || !suggestUrl) return;
 
+  // Interface texts come from data-* attributes, already translated by the
+  // template into the page's language (English fallbacks below).
+  const text = {
+    placeholder: container.dataset.placeholder || "Type an ingredient and press Enter",
+    add: container.dataset.addLabel || "Add an ingredient",
+    remove: container.dataset.removeLabel || "Remove",
+    list: container.dataset.listLabel || "Selected ingredients",
+  };
+
   const chips = [];
   let suggestions = [];
   let activeIndex = -1;
@@ -28,19 +37,19 @@
 
   const chipList = document.createElement("ul");
   chipList.className = "chip-list";
-  chipList.setAttribute("aria-label", "Selected ingredients");
+  chipList.setAttribute("aria-label", text.list);
 
   const input = document.createElement("input");
   input.type = "text";
   input.className = "chips-text";
-  input.placeholder = "Type an ingredient and press Enter";
+  input.placeholder = text.placeholder;
   input.autocomplete = "off";
   input.maxLength = 50;
   input.setAttribute("role", "combobox");
   input.setAttribute("aria-autocomplete", "list");
   input.setAttribute("aria-expanded", "false");
   input.setAttribute("aria-controls", "ingredient-suggestions");
-  input.setAttribute("aria-label", "Add an ingredient");
+  input.setAttribute("aria-label", text.add);
 
   const list = document.createElement("ul");
   list.className = "suggestions";
@@ -79,7 +88,7 @@
         const remove = document.createElement("button");
         remove.type = "button";
         remove.className = "chip-remove";
-        remove.setAttribute("aria-label", "Remove " + name);
+        remove.setAttribute("aria-label", text.remove + " " + name);
         remove.textContent = "×";
         remove.addEventListener("click", function () { removeChip(index); });
         li.append(remove);

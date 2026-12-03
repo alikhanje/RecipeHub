@@ -1,12 +1,17 @@
 """Rating and review form."""
 
 from django import forms
+from django.utils.translation import gettext_lazy as _
 
-from .models import MAX_RATING, MIN_RATING
 from .services import MAX_COMMENT_LENGTH
 
-RATING_CHOICES = [(value, f"{value} star{'s' if value > 1 else ''}")
-                  for value in range(MAX_RATING, MIN_RATING - 1, -1)]  # 5 .. 1
+RATING_CHOICES = [  # 5 .. 1
+    (5, _("5 stars")),
+    (4, _("4 stars")),
+    (3, _("3 stars")),
+    (2, _("2 stars")),
+    (1, _("1 star")),
+]
 
 
 class ReviewForm(forms.Form):
@@ -14,11 +19,11 @@ class ReviewForm(forms.Form):
         choices=RATING_CHOICES,
         coerce=int,
         widget=forms.RadioSelect,
-        error_messages={"required": "Please choose a star rating."},
+        error_messages={"required": _("Please choose a star rating.")},
     )
     comment = forms.CharField(
         required=False,
         max_length=MAX_COMMENT_LENGTH,
-        label="Your review (optional)",
-        widget=forms.Textarea(attrs={"rows": 3, "placeholder": "What did you think of this recipe?"}),
+        label=_("Your review (optional)"),
+        widget=forms.Textarea(attrs={"rows": 3, "placeholder": _("What did you think of this recipe?")}),
     )

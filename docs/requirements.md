@@ -105,6 +105,14 @@ Priority: **M** = must have, **S** = should have.
 | FR-37 | Users see a list of the recipes they shared; only the author (or staff) can delete a recipe | M | `recipes.views.my_recipes`, `delete_recipe`, `RecipeSubmissionService.can_delete` | `test_recipe_submission.py` |
 | FR-38 | Nutrition values and video links are validated (plausible ranges; YouTube links only) for imports and submissions | S | `RecipeFactory.validate`, form validation | `test_nutrition_and_video.py`, `test_recipe_submission.py` |
 
+### 2.8 Languages
+
+| ID | Requirement | Pri. | Implementation | Verified by |
+|---|---|---|---|---|
+| FR-39 | The interface is available in English and Russian: navigation, buttons, forms, validation and flash messages, units, times, difficulty and category names | S | Django i18n (`gettext`, `{% translate %}`), `locale/ru/LC_MESSAGES/django.po` | `test_i18n.py`, `unit/test_translations.py` |
+| FR-40 | Users switch the language with an EN / RU control in the header and stay on the same page; the choice is remembered; Russian pages have their own addresses under `/ru/` | S | `set_language` view, `LocaleMiddleware`, `i18n_patterns`, `default_language_path` tag | `test_i18n.py` |
+| FR-41 | Russian units (г, кг, мл, ч. л., ст. л., шт., …), a decimal comma and «по желанию» / «по вкусу» are understood when sharing a recipe | C | `UNIT_ALIASES` and `parse_ingredient_line` in `apps/recipes/adapters.py` | `unit/test_adapters.py`, `test_i18n.py` |
+
 ---
 
 ## 3. Non-functional requirements
@@ -125,7 +133,7 @@ Priority: **M** = must have, **S** = should have.
 | NFR-12 | Reliability | The site degrades gracefully: works without JavaScript; shows placeholders when photos cannot load | Progressive enhancement; `data-fallback` images |
 | NFR-13 | Maintainability | Layered architecture with separate models, views, services, repositories, factories, strategies, adapters, templates | See [architecture.md](architecture.md) |
 | NFR-14 | Maintainability | All code, names and comments in English; documented modules | Module and class docstrings throughout |
-| NFR-15 | Testability | Automated unit and integration tests with pytest; high coverage | 428 tests, 99 % coverage ([report](reports/test-coverage.txt)) |
+| NFR-15 | Testability | Automated unit and integration tests with pytest; high coverage | 473 tests, 99 % coverage ([report](reports/test-coverage.txt)) |
 | NFR-16 | Portability | Migration from SQLite to PostgreSQL without code changes | Database selected via `DB_ENGINE`; ORM only |
 | NFR-17 | Compatibility | Python 3.12+; current desktop and mobile browsers | `requires-python = ">=3.12"`; standard HTML/CSS/JS |
 

@@ -5,6 +5,7 @@ from django.contrib.auth.views import redirect_to_login
 from django.http import Http404
 from django.shortcuts import redirect
 from django.urls import reverse
+from django.utils.translation import gettext
 from django.views.decorators.http import require_POST
 
 from apps.recipes.repositories import RecipeRepository
@@ -37,10 +38,10 @@ def submit_review(request, slug):
         ReviewService().submit_review(
             request.user, recipe, form.cleaned_data["rating"], form.cleaned_data["comment"]
         )
-        messages.success(request, "Thanks! Your review has been saved.")
+        messages.success(request, gettext("Thanks! Your review has been saved."))
     else:
         first_error = next(iter(form.errors.values()))[0]
-        messages.error(request, f"Your review was not saved: {first_error}")
+        messages.error(request, gettext("Your review was not saved: %(error)s") % {"error": first_error})
     return redirect(_reviews_url(slug))
 
 
@@ -52,5 +53,5 @@ def delete_review(request, slug):
         return redirect_to_login(reverse("recipes:detail", args=[slug]))
 
     if ReviewService().delete_review(request.user, recipe):
-        messages.info(request, "Your review has been deleted.")
+        messages.info(request, gettext("Your review has been deleted."))
     return redirect(_reviews_url(slug))

@@ -33,6 +33,8 @@ from typing import ClassVar
 from django.core.exceptions import ValidationError
 from django.core.validators import URLValidator
 from django.db import transaction
+from django.utils.translation import gettext
+from django.utils.translation import gettext_lazy as _
 
 from apps.ingredients.models import Ingredient
 from apps.ingredients.repositories import IngredientRepository
@@ -55,6 +57,11 @@ class RecipeValidationError(ValueError):
     """The recipe data breaks a rule of its category."""
 
 
+def _invalid(data: RecipeData, message: str) -> RecipeValidationError:
+    """Error for one recipe: "Title: message"."""
+    return RecipeValidationError(f"{data.title.strip()}: {message}")
+
+
 class UnknownCategoryError(LookupError):
     """No factory (or no Category row) exists for the given category slug."""
 
@@ -64,6 +71,8 @@ class RecipeFactory(ABC):
 
     #: Slug of the Category this factory produces recipes for.
     category_slug: ClassVar[str]
+    #: Category name shown in messages (translated).
+    category_name: ClassVar[str]
     #: Whether recipes of this category must have a cooking time > 0.
     requires_cooking: ClassVar[bool] = False
 
@@ -96,7 +105,7 @@ class RecipeFactory(ABC):
             recipe = self.create_recipe(data, category)
             recipe.save()
             for position, line in enumerate(data.ingredients, start=1):
-                ingredient, _ = self.ingredients.get_or_create(line.name)
+                ingredient, _created = self.ingredients.get_or_create(line.name)
                 self.recipes.add_ingredient(
                     recipe,
                     ingredient,
@@ -110,60 +119,62 @@ class RecipeFactory(ABC):
         return recipe
 
     def validate(self, data: RecipeData) -> None:
-        """Rules shared by all categories, plus ``requires_cooking``."""
+        """Rules shared by all categories, plus ``requires_cooking``.
+
+        Messages are translated into the active language; they start with the
+        recipe title ("Title: message") so import reports stay readable.
+        """
         if data.category_slug != self.category_slug:
             raise RecipeValidationError(
                 f"{type(self).__name__} cannot create a {data.category_slug!r} recipe"
             )
         if not data.title.strip():
-            raise RecipeValidationError("A recipe needs a title.")
+            raise RecipeValidationError(gettext("A recipe needs a title."))
         if not data.description.strip():
-            raise RecipeValidationError(f"{data.title}: a description is required.")
+            raise _invalid(data, gettext("a description is required."))
         if data.prep_time_minutes < 0 or data.cook_time_minutes < 0:
-            raise RecipeValidationError(f"{data.title}: times cannot be negative.")
+            raise _invalid(data, gettext("times cannot be negative."))
         if data.prep_time_minutes + data.cook_time_minutes <= 0:
-            raise RecipeValidationError(f"{data.title}: total time must be greater than zero.")
+            raise _invalid(data, gettext("total time must be greater than zero."))
         if self.requires_cooking and data.cook_time_minutes <= 0:
-            raise RecipeValidationError(
-                f"{data.title}: {self.category_slug} recipes need a cooking time."
-            )
+            raise _invalid(data, gettext("%(category)s recipes need a cooking time.")
+                           % {"category": self.category_name})
         if data.servings is not None and data.servings < 1:
-            raise RecipeValidationError(f"{data.title}: servings must be at least 1.")
+            raise _invalid(data, gettext("servings must be at least 1."))
         if data.difficulty is not None and data.difficulty not in Recipe.Difficulty.values:
-            raise RecipeValidationError(f"{data.title}: unknown difficulty {data.difficulty!r}.")
+            raise _invalid(data, gettext("unknown difficulty %(value)r.") % {"value": data.difficulty})
         if data.image_url:
             try:
                 _IMAGE_URL_VALIDATOR(data.image_url)
             except ValidationError as exc:
-                raise RecipeValidationError(f"{data.title}: image URL must be an http(s) URL.") from exc
+                raise _invalid(data, gettext("image URL must be an http(s) URL.")) from exc
         if data.video_url and youtube_video_id(data.video_url) is None:
-            raise RecipeValidationError(f"{data.title}: video link must be a YouTube video URL.")
+            raise _invalid(data, gettext("video link must be a YouTube video URL."))
         if data.calories is not None and not 0 <= data.calories <= MAX_CALORIES:
-            raise RecipeValidationError(f"{data.title}: calories must be between 0 and {MAX_CALORIES}.")
-        for label, grams in (("protein", data.protein_grams), ("fat", data.fat_grams),
-                             ("carbs", data.carbs_grams)):
+            raise _invalid(data, gettext("calories must be between 0 and %(max)s.") % {"max": MAX_CALORIES})
+        for label, grams in ((gettext("protein"), data.protein_grams), (gettext("fat"), data.fat_grams),
+                             (gettext("carbs"), data.carbs_grams)):
             if grams is not None and not 0 <= grams <= MAX_MACRO_GRAMS:
-                raise RecipeValidationError(
-                    f"{data.title}: {label} must be between 0 and {MAX_MACRO_GRAMS} g."
-                )
+                raise _invalid(data, gettext("%(nutrient)s must be between 0 and %(max)s g.")
+                               % {"nutrient": label, "max": MAX_MACRO_GRAMS})
         if not data.ingredients:
-            raise RecipeValidationError(f"{data.title}: at least one ingredient is required.")
+            raise _invalid(data, gettext("at least one ingredient is required."))
         if not data.steps:
-            raise RecipeValidationError(f"{data.title}: at least one step is required.")
+            raise _invalid(data, gettext("at least one step is required."))
 
         valid_units = set(RecipeIngredient.Unit.values)
         seen: set[str] = set()
         for line in data.ingredients:
             name = Ingredient.normalize_name(line.name)
             if not name:
-                raise RecipeValidationError(f"{data.title}: ingredient name is empty.")
+                raise _invalid(data, gettext("ingredient name is empty."))
             if name in seen:
-                raise RecipeValidationError(f"{data.title}: {name!r} is listed twice.")
+                raise _invalid(data, gettext("%(name)r is listed twice.") % {"name": name})
             seen.add(name)
             if line.quantity is not None and line.quantity <= 0:
-                raise RecipeValidationError(f"{data.title}: quantity of {name!r} must be positive.")
+                raise _invalid(data, gettext("quantity of %(name)r must be positive.") % {"name": name})
             if line.unit not in valid_units:
-                raise RecipeValidationError(f"{data.title}: unknown unit {line.unit!r}.")
+                raise _invalid(data, gettext("unknown unit %(unit)r.") % {"unit": line.unit})
 
     # -- helper for concrete creators ---------------------------------------
 
@@ -196,6 +207,7 @@ class RecipeFactory(ABC):
 
 class MainCourseFactory(RecipeFactory):
     category_slug = "main-courses"
+    category_name = _("Main Courses")
     requires_cooking = True
 
     def create_recipe(self, data: RecipeData, category: Category) -> Recipe:
@@ -205,6 +217,7 @@ class MainCourseFactory(RecipeFactory):
 
 class SoupFactory(RecipeFactory):
     category_slug = "soups"
+    category_name = _("Soups")
     requires_cooking = True
 
     def create_recipe(self, data: RecipeData, category: Category) -> Recipe:
@@ -213,7 +226,8 @@ class SoupFactory(RecipeFactory):
 
 
 class SaladFactory(RecipeFactory):
-    category_slug = "salads"  # no cooking required
+    category_slug = "salads"
+    category_name = _("Salads")  # no cooking required
 
     def create_recipe(self, data: RecipeData, category: Category) -> Recipe:
         return self._new_recipe(data, category, default_servings=2,
@@ -222,6 +236,7 @@ class SaladFactory(RecipeFactory):
 
 class AppetizerFactory(RecipeFactory):
     category_slug = "appetizers"
+    category_name = _("Appetizers")
 
     def create_recipe(self, data: RecipeData, category: Category) -> Recipe:
         return self._new_recipe(data, category, default_servings=4,
@@ -230,6 +245,7 @@ class AppetizerFactory(RecipeFactory):
 
 class DessertFactory(RecipeFactory):
     category_slug = "desserts"
+    category_name = _("Desserts")
 
     def create_recipe(self, data: RecipeData, category: Category) -> Recipe:
         return self._new_recipe(data, category, default_servings=8,
@@ -238,6 +254,7 @@ class DessertFactory(RecipeFactory):
 
 class BreakfastFactory(RecipeFactory):
     category_slug = "breakfast"
+    category_name = _("Breakfast")
 
     def create_recipe(self, data: RecipeData, category: Category) -> Recipe:
         return self._new_recipe(data, category, default_servings=2,

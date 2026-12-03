@@ -9,7 +9,7 @@ their features independently at the defence.
 | | Student 1 — Recipes | Student 2 — Users, Ratings and Recommendations |
 |---|---|---|
 | Name | _Alikhan_ | _Temirlan_ |
-| Features | Recipe catalog, search, recipe details, nutrition (calories, protein, fat, carbs), YouTube video tutorials, recipe import, sample data, home page | Ingredient-based search, ratings and reviews, accounts, favorites, sharing own recipes |
+| Features | Recipe catalog, search, recipe details, nutrition (calories, protein, fat, carbs), YouTube video tutorials, recipe import, sample data, home page | Ingredient-based search, ratings and reviews, accounts, favorites, sharing own recipes, Russian version of the interface |
 | Database tables | `Category`, `Recipe`, `RecipeIngredient`, `RecipeStep` | `User`, `Review`, `Favorite`, `Ingredient` |
 | Design patterns | **Factory Method**, **Adapter**, **Singleton** | **Strategy**, **Observer** |
 | Cross-cutting | Project setup and configuration, visual design (CSS) | Security (CSRF, CSP, login lockout, Bandit) |
@@ -73,6 +73,9 @@ Singleton sections of `docs/design-patterns.md`; recipe tables in `docs/database
   "Share a recipe" and "My recipes"
 * **Cross-cutting:** security — CSRF and POST-only actions, open-redirect
   protection, login lockout, Content Security Policy, Bandit analysis
+* **Russian version:** Django i18n setup, EN / RU switch, Russian
+  translation of all interface text, `.po` → `.mo` compiler, Russian units
+  in the ingredient-line parser
 
 **Code**
 
@@ -84,12 +87,14 @@ Singleton sections of `docs/design-patterns.md`; recipe tables in `docs/database
 | Accounts, reviews, favorites | `apps/users/views.py`, `apps/users/forms.py`, `apps/users/services.py`, `apps/users/throttling.py`, `apps/reviews/views.py`, `apps/reviews/forms.py`, `apps/ingredients/views.py` |
 | Sharing recipes | `RecipeSubmissionForm` in `apps/recipes/forms.py`, `RecipeSubmissionService` in `apps/recipes/services.py`, `submit_recipe` / `my_recipes` / `delete_recipe` views, `recipes/submit.html`, `recipes/my_recipes.html` |
 | Templates and scripts | `apps/recommendations/templates/`, `apps/users/templates/`, `static/js/ingredient-input.js`, `static/js/main.js` |
+| Russian version | `locale/ru/LC_MESSAGES/django.po`, `apps/core/translations.py`, `apps/core/i18n_extract.py`, `apps/core/management/commands/compiletranslations.py`, language settings in `config/settings.py` and `config/urls.py`, switcher in `templates/partials/header.html` |
 
 **Tests:** `test_observer.py`, `test_strategies.py`, `test_recommendations.py`,
 `test_ingredient_search_page.py`, `test_rating_observers.py`,
 `test_review_deletion_paths.py`, `test_review_views.py`,
 `test_authentication.py`, `test_login_throttling.py`, `test_favorites.py`,
-`test_security.py`, `test_recipe_submission.py`
+`test_security.py`, `test_recipe_submission.py`, `test_i18n.py`,
+`test_translations.py`
 
 **Documentation:** `docs/requirements.md` (requirements and use cases),
 `docs/testing.md`, `docs/risks-and-limitations.md`; Strategy and Observer

@@ -37,7 +37,7 @@ def test_catalog_lists_all_recipes_by_popularity(client, catalog_data):
 
     assert response.status_code == 200
     assert titles(response) == ["Slow Soup", "Quick Soup", "Chocolate Cake"]
-    assert b"3 recipes found" in response.content
+    assert b"Recipes found: 3" in response.content
 
 
 @pytest.mark.parametrize(
@@ -92,7 +92,7 @@ def test_catalog_pagination_keeps_filters(client, make_recipe, recipehub_setting
 def test_search_by_name(client, catalog_data):
     response = client.get(SEARCH, {"q": "soup"})
     assert titles(response) == ["Slow Soup", "Quick Soup"]
-    assert b"2 results for" in response.content
+    assert "Results for &ldquo;soup&rdquo;: 2".encode() in response.content
 
 
 def test_search_without_query_shows_prompt(client, catalog_data):

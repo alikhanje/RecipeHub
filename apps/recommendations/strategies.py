@@ -26,6 +26,7 @@ from dataclasses import dataclass
 from typing import ClassVar
 
 from django.core.exceptions import ImproperlyConfigured
+from django.utils.translation import gettext_lazy as _
 
 from apps.core.config import get_config
 
@@ -108,8 +109,8 @@ def available_strategies() -> list[type[MatchStrategy]]:
 @register_strategy
 class ExactMatchStrategy(MatchStrategy):
     key = "exact"
-    label = "Exact match"
-    description = "Only recipes you can cook right now with the ingredients you have."
+    label = _("Exact match")
+    description = _("Only recipes you can cook right now with the ingredients you have.")
 
     def select(self, matches: Sequence[RecipeMatch]) -> list[RecipeMatch]:
         complete = [m for m in matches if m.is_complete]
@@ -119,8 +120,8 @@ class ExactMatchStrategy(MatchStrategy):
 @register_strategy
 class PartialMatchStrategy(MatchStrategy):
     key = "partial"
-    label = "Partial match"
-    description = "Recipes that use some of your ingredients - you only need to buy a few more."
+    label = _("Partial match")
+    description = _("Recipes that use some of your ingredients - you only need to buy a few more.")
 
     def __init__(self, min_percent: int | None = None) -> None:
         self.min_percent = (
@@ -141,8 +142,8 @@ class PartialMatchStrategy(MatchStrategy):
 @register_strategy
 class BestMatchStrategy(MatchStrategy):
     key = "best"
-    label = "Best match"
-    description = "All recipes that use your ingredients, ranked by match percentage."
+    label = _("Best match")
+    description = _("All recipes that use your ingredients, ranked by match percentage.")
 
     def select(self, matches: Sequence[RecipeMatch]) -> list[RecipeMatch]:
         relevant = [m for m in matches if m.matched_required_count > 0 or m.is_complete]

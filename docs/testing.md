@@ -4,11 +4,12 @@
 
 | Metric | Result |
 |---|---|
-| Automated tests | **428** (124 unit, 304 integration), all passing |
-| Statement coverage of application code | **99 %** (1,830 statements, 13 not executed) — [full report](reports/test-coverage.txt) |
-| Bandit static security analysis | **0 issues** (Low/Medium/High), 3,419 lines scanned, no `# nosec` — [full report](reports/bandit.txt) |
+| Automated tests | **473** (151 unit, 322 integration), all passing |
+| Statement coverage of application code | **99 %** (2,002 statements, 13 not executed) — [full report](reports/test-coverage.txt) |
+| Bandit static security analysis | **0 issues** (Low/Medium/High), 3,681 lines scanned, no `# nosec` — [full report](reports/bandit.txt) |
 | `manage.py check --deploy` (debug off) | 1 informational warning (HSTS preload, an opt-in browser list) |
 | Migrations in sync with models | Yes (`makemigrations --check`) |
+| Russian catalog complete and compiled | Yes — every interface string translated, `.mo` matches `.po` (checked by tests) |
 
 ## 2. Tools
 
@@ -67,6 +68,7 @@ Principles:
 | `unit/test_adapters.py` | 19 | Adapter: unit/category aliases, quantity and ingredient-line parsing, JSON and CSV translation, error reporting |
 | `unit/test_model_helpers.py` | 6 | Name normalization, quantity display, slugs, total time |
 | `unit/test_template_tags.py` | 5 | Star rating, time formatting, pagination query strings, fill steps |
+| `unit/test_translations.py` | 15 | `.po` parser and `.mo` writer (read back with Python's `gettext`), `compiletranslations` command, string extractor, every interface string translated with the same placeholders, committed `.mo` up to date |
 | `unit/test_video.py` | 4 | YouTube link parsing (watch, youtu.be, embed, shorts), rejection of other sites, canonical and embed URLs |
 | `integration/test_factory_method.py` | 10 | Factory Method: provider, per-category defaults and rules, validation, transactions |
 | `integration/test_recipe_import.py` | 5 | Adapter + Factory together; `import_recipes` command |
@@ -88,9 +90,10 @@ Principles:
 | `integration/test_edge_cases.py` | 12 | Edge cases found through the coverage report |
 | `integration/test_project_setup.py` | 5 | Apps installed, custom user model, basic page rendering |
 | `integration/test_nutrition_and_video.py` | 13 | Nutrition and video through import, factory rules, detail page and cards, CSP `frame-src`, sample data consistency, seed backfill, reserved slugs |
+| `integration/test_i18n.py` | 18 | English / Russian: `/ru/` addresses, switching both ways from any page, cookie, external `next` ignored, translated pages, units, times, counts, flash messages, form errors, Russian units in shared recipes |
 | `integration/test_recipe_submission.py` | 25 | Sharing recipes: login, valid submission, photo upload, validation and size limits, Factory category rules, ingredient search, my recipes, deletion rights |
 
-\* Number of test functions; parametrized functions run several times, giving 428 test runs in total.
+\* Number of test functions; parametrized functions run several times, giving 473 test runs in total.
 
 ## 6. Test cases
 
@@ -199,9 +202,21 @@ Format: **ID — what is checked — input/steps — expected result — automat
 | TC-67 | Shared recipe found by ingredient search | Submit, then search its ingredients | Recipe returned by Exact match | `integration/test_recipe_submission.py::test_submitted_recipe_is_found_by_ingredient_search` |
 | TC-68 | Deletion rights | Author, another user, staff, anonymous, GET | Author and staff delete; other user 403; anonymous redirected to login; GET 405 | `integration/test_recipe_submission.py::test_author_can_delete_own_recipe`, `::test_other_users_cannot_delete`, `::test_staff_can_delete_any_recipe`, `::test_delete_requires_post_and_login` |
 
+### 6.8 English / Russian interface
+
+| ID | Description | Steps / input | Expected result | Test |
+|---|---|---|---|---|
+| TC-69 | Switch to Russian | POST `/i18n/setlang/` with `ru`, next `/recipes/?sort=newest` | Redirect to `/ru/recipes/?sort=newest`; `django_language=ru` cookie | `integration/test_i18n.py::test_switching_to_russian_redirects_to_the_same_page_in_russian` |
+| TC-70 | Switch back to English from a Russian page | Open `/ru/recipes/…`, press EN | Switcher posts the English address; redirect without `/ru/` | `integration/test_i18n.py::test_switcher_posts_the_english_address_of_the_current_page`, `::test_switching_back_to_english_drops_the_prefix` |
+| TC-71 | No open redirect through the switcher | next = `https://evil.example.com/` | Redirect stays on the site | `integration/test_i18n.py::test_language_switch_ignores_external_redirects` |
+| TC-72 | Russian recipe page | `/ru/recipes/<slug>/` | «200 г», «по вкусу», «1 ч 30 мин», Russian headings; recipe title unchanged | `integration/test_i18n.py::test_recipe_page_in_russian_translates_units_times_and_labels` |
+| TC-73 | Russian messages and errors | Add a favorite; submit an unreadable ingredient line | «… добавлен в избранное.»; «Не удалось разобрать строку 2 …» | `integration/test_i18n.py::test_flash_messages_are_translated`, `::test_form_errors_are_translated` |
+| TC-74 | Russian units when sharing | «0,5 кг beet», «2 ст. л. sour cream (по желанию)», «salt по вкусу» | 0.5 kg; tbsp, optional; no quantity | `integration/test_i18n.py::test_russian_units_are_understood_when_sharing_a_recipe` |
+| TC-75 | Nothing left untranslated | All `{% translate %}` / `gettext` strings in the code | Each has a Russian translation with the same placeholders; compiled `.mo` is current | `unit/test_translations.py::test_every_interface_string_has_a_russian_translation`, `::test_translations_keep_every_placeholder`, `::test_committed_mo_file_matches_the_po_file` |
+
 ## 7. Coverage
 
-From [reports/test-coverage.txt](reports/test-coverage.txt): 99 % of 1,830
+From [reports/test-coverage.txt](reports/test-coverage.txt): 99 % of 2,002
 statements. The 13 lines not executed are:
 
 * `config/settings.py` — the PostgreSQL branch and the "no secret key in debug

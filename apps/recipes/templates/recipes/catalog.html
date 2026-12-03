@@ -1,20 +1,21 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}{% if active_category %}{{ active_category.name }}{% else %}Recipe catalog{% endif %} - RecipeHub{% endblock %}
+{% block title %}{% if active_category %}{{ active_category.display_name }}{% else %}{% translate "Recipe catalog" %}{% endif %} - RecipeHub{% endblock %}
 
 {% block content %}
 <section class="page-header">
   <div class="container">
-    <h1>{% if active_category %}{{ active_category.name }}{% else %}Recipe catalog{% endif %}</h1>
+    <h1>{% if active_category %}{{ active_category.display_name }}{% else %}{% translate "Recipe catalog" %}{% endif %}</h1>
     <p class="muted">
-      {% if active_category %}{{ active_category.description }}{% else %}Browse all recipes or narrow them down by category, time and rating.{% endif %}
+      {% if active_category %}{{ active_category.display_description }}{% else %}{% translate "Browse all recipes or narrow them down by category, time and rating." %}{% endif %}
     </p>
 
-    <nav class="category-pills" aria-label="Categories">
-      <a href="{% url 'recipes:catalog' %}" class="pill{% if not filters.category %} is-active{% endif %}">All</a>
+    <nav class="category-pills" aria-label="{% translate "Categories" %}">
+      <a href="{% url 'recipes:catalog' %}" class="pill{% if not filters.category %} is-active{% endif %}">{% translate "All" %}</a>
       {% for category in categories %}
         <a href="?category={{ category.slug }}" class="pill{% if filters.category == category.slug %} is-active{% endif %}">
-          {{ category.name }} <span class="pill-count">{{ category.recipe_count }}</span>
+          {{ category.display_name }} <span class="pill-count">{{ category.recipe_count }}</span>
         </a>
       {% endfor %}
     </nav>
@@ -22,25 +23,25 @@
 </section>
 
 <div class="container catalog-layout">
-  <aside class="filters" aria-label="Filters">
+  <aside class="filters" aria-label="{% translate "Filters" %}">
     <form method="get" class="filter-form">
-      <h2 class="filters-title">Filters</h2>
+      <h2 class="filters-title">{% translate "Filters" %}</h2>
       {% for field in form %}
         <div class="form-field">
           <label for="{{ field.id_for_label }}">{{ field.label }}</label>
           {{ field }}
         </div>
       {% endfor %}
-      <button type="submit" class="btn btn-primary btn-block">Apply filters</button>
+      <button type="submit" class="btn btn-primary btn-block">{% translate "Apply filters" %}</button>
       {% if filters.is_active %}
-        <a class="btn btn-ghost btn-block" href="{% url 'recipes:catalog' %}">Clear filters</a>
+        <a class="btn btn-ghost btn-block" href="{% url 'recipes:catalog' %}">{% translate "Clear filters" %}</a>
       {% endif %}
     </form>
   </aside>
 
   <section class="catalog-results" aria-live="polite">
     <p class="results-count">
-      {{ page_obj.paginator.count }} recipe{{ page_obj.paginator.count|pluralize }} found
+      {% blocktranslate with count=page_obj.paginator.count %}Recipes found: {{ count }}{% endblocktranslate %}
     </p>
     {% if page_obj.object_list %}
       <div class="recipe-grid">
@@ -51,8 +52,8 @@
       {% include "partials/pagination.html" %}
     {% else %}
       <div class="empty-state">
-        <p>No recipes match these filters.</p>
-        <a class="btn btn-primary" href="{% url 'recipes:catalog' %}">Show all recipes</a>
+        <p>{% translate "No recipes match these filters." %}</p>
+        <a class="btn btn-primary" href="{% url 'recipes:catalog' %}">{% translate "Show all recipes" %}</a>
       </div>
     {% endif %}
   </section>

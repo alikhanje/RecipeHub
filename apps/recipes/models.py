@@ -14,6 +14,9 @@ from django.core.validators import MinValueValidator
 from django.db import models
 from django.templatetags.static import static
 from django.utils.text import slugify
+from django.utils.translation import gettext
+from django.utils.translation import gettext_lazy as _
+from django.utils.translation import pgettext_lazy
 
 from apps.core.utils import unique_slugify
 
@@ -48,6 +51,15 @@ class Category(models.Model):
         return self.name
 
     @property
+    def display_name(self) -> str:
+        """Name in the active language (the six fixed categories are translated)."""
+        return gettext(self.name)
+
+    @property
+    def display_description(self) -> str:
+        return gettext(self.description) if self.description else ""
+
+    @property
     def placeholder_src(self) -> str:
         return category_placeholder(self.slug)
 
@@ -70,9 +82,9 @@ class Recipe(models.Model):
     """
 
     class Difficulty(models.TextChoices):
-        EASY = "easy", "Easy"
-        MEDIUM = "medium", "Medium"
-        HARD = "hard", "Hard"
+        EASY = "easy", _("Easy")
+        MEDIUM = "medium", _("Medium")
+        HARD = "hard", _("Hard")
 
     title = models.CharField(max_length=150)
     slug = models.SlugField(max_length=170, unique=True, blank=True)
@@ -203,19 +215,19 @@ class RecipeIngredient(models.Model):
     """Association table between Recipe and Ingredient, plus the amount."""
 
     class Unit(models.TextChoices):
-        NONE = "", "(none)"
-        GRAM = "g", "g"
-        KILOGRAM = "kg", "kg"
-        MILLILITER = "ml", "ml"
-        LITER = "l", "l"
-        TEASPOON = "tsp", "tsp"
-        TABLESPOON = "tbsp", "tbsp"
-        CUP = "cup", "cup"
-        PIECE = "pcs", "pcs"
-        CLOVE = "clove", "clove"
-        SLICE = "slice", "slice"
-        PINCH = "pinch", "pinch"
-        HANDFUL = "handful", "handful"
+        NONE = "", pgettext_lazy("unit", "(none)")
+        GRAM = "g", pgettext_lazy("unit", "g")
+        KILOGRAM = "kg", pgettext_lazy("unit", "kg")
+        MILLILITER = "ml", pgettext_lazy("unit", "ml")
+        LITER = "l", pgettext_lazy("unit", "l")
+        TEASPOON = "tsp", pgettext_lazy("unit", "tsp")
+        TABLESPOON = "tbsp", pgettext_lazy("unit", "tbsp")
+        CUP = "cup", pgettext_lazy("unit", "cup")
+        PIECE = "pcs", pgettext_lazy("unit", "pcs")
+        CLOVE = "clove", pgettext_lazy("unit", "clove")
+        SLICE = "slice", pgettext_lazy("unit", "slice")
+        PINCH = "pinch", pgettext_lazy("unit", "pinch")
+        HANDFUL = "handful", pgettext_lazy("unit", "handful")
 
     recipe = models.ForeignKey(
         Recipe, on_delete=models.CASCADE, related_name="recipe_ingredients"
@@ -252,12 +264,16 @@ class RecipeIngredient(models.Model):
 
     @property
     def quantity_display(self) -> str:
-        """Human-friendly amount: Decimal("2.00") + "g" -> "2 g"; None -> "to taste"."""
+        """Human-friendly amount: Decimal("2.00") + "g" -> "2 g"; None -> "to taste".
+
+        The unit is shown in the active language ("2 g" / "2 г").
+        """
         if self.quantity is None:
-            return "to taste"
+            return gettext("to taste")
         # normalize() drops trailing zeros: 2.00 -> 2, 0.50 -> 0.5
         amount = format(self.quantity.normalize(), "f")
-        return f"{amount} {self.unit}".strip()
+        unit = self.get_unit_display() if self.unit else ""
+        return f"{amount} {unit}".strip()
 
 
 class RecipeStep(models.Model):

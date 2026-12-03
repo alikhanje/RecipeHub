@@ -2,6 +2,7 @@
 
 from django import forms
 from django.contrib.auth.forms import AuthenticationForm, UserCreationForm
+from django.utils.translation import gettext_lazy as _
 
 from .models import User
 
@@ -11,7 +12,8 @@ class SignUpForm(UserCreationForm):
 
     email = forms.EmailField(
         max_length=254,
-        help_text="Used only to identify your account.",
+        label=_("Email"),
+        help_text=_("Used only to identify your account."),
         widget=forms.EmailInput(attrs={"autocomplete": "email"}),
     )
 
@@ -22,7 +24,7 @@ class SignUpForm(UserCreationForm):
     def clean_email(self) -> str:
         email = self.cleaned_data["email"].strip().lower()
         if User.objects.filter(email__iexact=email).exists():
-            raise forms.ValidationError("An account with this e-mail already exists.")
+            raise forms.ValidationError(_("An account with this e-mail already exists."))
         return email
 
 

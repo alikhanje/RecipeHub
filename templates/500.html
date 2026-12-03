@@ -1,11 +1,12 @@
-{% load static %}<!DOCTYPE html>
+{% load static i18n %}<!DOCTYPE html>
 {# Self-contained on purpose: a server error page must not depend on the database, #}
 {# the session or other templates, any of which may be the cause of the error.     #}
-<html lang="en">
+{% get_current_language as LANGUAGE_CODE %}
+<html lang="{{ LANGUAGE_CODE }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Something went wrong - RecipeHub</title>
+  <title>{% translate "Something went wrong" %} - RecipeHub</title>
   <link rel="stylesheet" href="{% static 'css/main.css' %}">
 </head>
 <body>
@@ -13,9 +14,9 @@
     <section class="error-page">
       <div class="container">
         <p class="error-code" aria-hidden="true">500</p>
-        <h1>Something burnt in the kitchen</h1>
-        <p class="muted">An unexpected error occurred. Please try again in a moment.</p>
-        <div class="error-actions"><a class="btn btn-primary" href="/">Go to home page</a></div>
+        <h1>{% translate "Something burnt in the kitchen" %}</h1>
+        <p class="muted">{% translate "An unexpected error occurred. Please try again in a moment." %}</p>
+        <div class="error-actions"><a class="btn btn-primary" href="/">{% translate "Go to home page" %}</a></div>
       </div>
     </section>
   </main>

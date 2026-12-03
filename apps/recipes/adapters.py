@@ -75,11 +75,24 @@ UNIT_ALIASES = {
     "slice": "slice", "slices": "slice",
     "pinch": "pinch", "pinches": "pinch",
     "handful": "handful", "handfuls": "handful",
+    # Russian spellings (for recipes typed on the Russian version of the site).
+    "г": "g", "гр": "g", "грамм": "g", "граммов": "g",
+    "кг": "kg", "мл": "ml", "л": "l",
+    "ч.л": "tsp", "чл": "tsp", "ст.л": "tbsp", "стл": "tbsp",
+    "стакан": "cup", "стакана": "cup", "стаканов": "cup",
+    "шт": "pcs",
+    "зубчик": "clove", "зубчика": "clove", "зубчиков": "clove",
+    "ломтик": "slice", "ломтика": "slice", "ломтиков": "slice",
+    "щепотка": "pinch", "щепотки": "pinch",
+    "горсть": "handful", "горсти": "handful",
 }
 
-_OPTIONAL_MARK = re.compile(r"\(\s*optional\s*\)", re.IGNORECASE)
+_OPTIONAL_MARK = re.compile(r"\(\s*(?:optional|по желанию|необязательно)\s*\)", re.IGNORECASE)
+_TO_TASTE = (" to taste", " по вкусу")
 _NUMBER = re.compile(r"^\d+(?:[.,]\d+)?$")
 _FRACTION = re.compile(r"^\d+/\d+$")
+# A comma starts the note, except a decimal comma such as "0,5 кг".
+_NOTE_SEPARATOR = re.compile(r"(?<!\d),|,(?!\d)")
 
 
 def resolve_category(raw: str) -> str:
@@ -113,12 +126,13 @@ def parse_quantity(raw: Any) -> Decimal | None:
 def parse_ingredient_line(text: str) -> IngredientLine:
     """Parse free text such as "2 tbsp parsley, chopped (optional)".
 
-    Format: ``[quantity] [unit] name[, note] [(optional)]``
+    Format: ``[quantity] [unit] name[, note] [(optional)]``. Russian input is
+    understood too: "2 ст. л. петрушки, рубленой (по желанию)".
     """
     text = str(text).strip()
     is_optional = bool(_OPTIONAL_MARK.search(text))
     text = _OPTIONAL_MARK.sub("", text).strip()
-    main, _, note = text.partition(",")
+    main, note = (_NOTE_SEPARATOR.split(text, maxsplit=1) + [""])[:2]
     tokens = main.split()
 
     quantity = None
@@ -128,14 +142,18 @@ def parse_ingredient_line(text: str) -> IngredientLine:
         if tokens and _FRACTION.match(tokens[0]) and not _FRACTION.match(quantity_tokens[0]):
             quantity_tokens.append(tokens.pop(0))  # "1 1/2"
         quantity = parse_quantity(" ".join(quantity_tokens))
+        if (len(tokens) >= 2 and normalize_unit(tokens[0]) is None
+                and normalize_unit(tokens[0] + tokens[1]) is not None):
+            tokens[:2] = [tokens[0] + tokens[1]]  # "ст. л." -> "ст.л."
         if tokens and normalize_unit(tokens[0]) is not None:
             if len(tokens) == 1:  # "200 g" - a unit but no ingredient
                 raise ValueError(f"no ingredient name in {text!r}")
             unit = normalize_unit(tokens.pop(0))
 
     name = " ".join(tokens)
-    if name.lower().endswith(" to taste"):
-        name = name[: -len(" to taste")]
+    for suffix in _TO_TASTE:
+        if name.lower().endswith(suffix):
+            name = name[: -len(suffix)]
     if not name:
         raise ValueError(f"no ingredient name in {text!r}")
     return IngredientLine(name=name, quantity=quantity, unit=unit,

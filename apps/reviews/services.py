@@ -2,6 +2,7 @@
 
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import transaction
+from django.utils.translation import gettext
 
 from apps.core.patterns.observer import EventManager, get_event_manager
 
@@ -33,10 +34,11 @@ class ReviewService:
         """Create or update the user's single review of ``recipe``."""
         self._require_login(user)
         if isinstance(rating, bool) or not isinstance(rating, int) or not MIN_RATING <= rating <= MAX_RATING:
-            raise ValidationError(f"Rating must be a whole number from {MIN_RATING} to {MAX_RATING}.")
+            raise ValidationError(gettext("Rating must be a whole number from %(min)s to %(max)s.")
+                                  % {"min": MIN_RATING, "max": MAX_RATING})
         comment = (comment or "").strip()
         if len(comment) > MAX_COMMENT_LENGTH:
-            raise ValidationError(f"Comment is limited to {MAX_COMMENT_LENGTH} characters.")
+            raise ValidationError(gettext("Comment is limited to %(max)s characters.") % {"max": MAX_COMMENT_LENGTH})
 
         # Saving and the observers' updates succeed or fail together.
         with transaction.atomic():

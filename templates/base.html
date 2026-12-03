@@ -1,9 +1,10 @@
-{% load static %}<!DOCTYPE html>
-<html lang="en">
+{% load static i18n %}<!DOCTYPE html>
+{% get_current_language as LANGUAGE_CODE %}
+<html lang="{{ LANGUAGE_CODE }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="{% block meta_description %}RecipeHub - discover recipes and cook with what you already have.{% endblock %}">
+  <meta name="description" content="{% block meta_description %}{% translate "RecipeHub - discover recipes and cook with what you already have." %}{% endblock %}">
   <meta name="theme-color" content="#2f8f4e">
   <title>{% block title %}RecipeHub{% endblock %}</title>
   <link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
@@ -11,7 +12,7 @@
   {% block extra_head %}{% endblock %}
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main">{% translate "Skip to content" %}</a>
 
   {% include "partials/header.html" %}
 

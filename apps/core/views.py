@@ -5,16 +5,17 @@ templates. Business logic lives in the apps' service modules.
 """
 
 from django.shortcuts import render
+from django.utils.translation import gettext_lazy as _
 
 from apps.recipes.services import RecipeQueryService
 
 #: Ready-made ingredient combinations offered on the home page. Each one
 #: matches at least one sample recipe completely.
 QUICK_INGREDIENT_SETS = [
-    {"label": "Breakfast basics", "ingredients": "eggs, milk, butter, flour"},
-    {"label": "Italian salad", "ingredients": "tomato, mozzarella, basil, olive oil"},
-    {"label": "Pasta pantry", "ingredients": "pasta, chicken breast, garlic, heavy cream, parmesan, butter, olive oil"},
-    {"label": "Avocado lover", "ingredients": "avocado, lime, red onion, tomato"},
+    {"label": _("Breakfast basics"), "ingredients": "eggs, milk, butter, flour"},
+    {"label": _("Italian salad"), "ingredients": "tomato, mozzarella, basil, olive oil"},
+    {"label": _("Pasta pantry"), "ingredients": "pasta, chicken breast, garlic, heavy cream, parmesan, butter, olive oil"},
+    {"label": _("Avocado lover"), "ingredients": "avocado, lime, red onion, tomato"},
 ]
 
 

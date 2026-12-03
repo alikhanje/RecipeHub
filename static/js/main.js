@@ -63,7 +63,10 @@
           button.classList.toggle("is-saved", saved);
           button.setAttribute("aria-pressed", String(saved));
           button.querySelector(".favorite-icon").textContent = saved ? "♥" : "♡";
-          button.querySelector(".favorite-label").textContent = saved ? "Saved to favorites" : "Save to favorites";
+          // Labels come from data attributes so they are in the page's language.
+          button.querySelector(".favorite-label").textContent = saved
+            ? (button.dataset.labelSaved || "Saved to favorites")
+            : (button.dataset.labelSave || "Save to favorites");
         })
         .catch(function () { form.submit(); }) // fall back to a normal form post
         .finally(function () { button.disabled = false; });
