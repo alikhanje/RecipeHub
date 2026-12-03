@@ -15,7 +15,8 @@ office (Django admin).
 
 **Out of scope:** social features (following, comments on reviews), editing a
 shared recipe after publishing, moderation queue, meal planning, shopping
-lists, multiple languages.
+lists, translated recipe content (only the interface is available in English
+and Russian).
 
 ### Actors
 

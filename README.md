@@ -155,7 +155,8 @@ be run again at any time without creating duplicates.
 python manage.py createsuperuser
 ```
 
-The staff back office is then available at <http://127.0.0.1:8000/admin/>.
+The staff back office is then available at <http://127.0.0.1:8000/admin/>
+(in English only). The same account can also log in on the site itself.
 
 ### 7. Start the development server
 
@@ -163,7 +164,9 @@ The staff back office is then available at <http://127.0.0.1:8000/admin/>.
 python manage.py runserver
 ```
 
-Open <http://127.0.0.1:8000/> in your browser.
+Open <http://127.0.0.1:8000/> in your browser. The Russian version is at
+<http://127.0.0.1:8000/ru/>, or use the **EN / RU** switch in the header.
+Stop the server with `Ctrl+C`.
 
 ### 8. Run the tests
 
