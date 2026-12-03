@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "My recipes" %} - RecipeHub{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <div class="container page-header-row">
+    <div>
+      <h1>{% translate "My recipes" %}</h1>
+      <p class="muted">{% translate "Recipes you have shared, newest first." %}</p>
+    </div>
+    <a href="{% url 'recipes:submit' %}" class="btn btn-primary">{% translate "+ Share a recipe" %}</a>
+  </div>
+</section>
+
+<div class="container">
+  {% if recipes %}
+    <div class="recipe-grid">
+      {% for recipe in recipes %}
+        <div class="favorite-item">
+          {% include "partials/recipe_card.html" %}
+          <form method="post" action="{% url 'recipes:delete' recipe.slug %}" data-confirm="{% blocktranslate with title=recipe.title %}Delete &ldquo;{{ title }}&rdquo;? This cannot be undone.{% endblocktranslate %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-ghost btn-sm btn-block">{% translate "Delete recipe" %}</button>
+          </form>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state">
+      <p>{% translate "You haven't shared any recipes yet." %}</p>
+      <a class="btn btn-primary" href="{% url 'recipes:submit' %}">{% translate "Share your first recipe" %}</a>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

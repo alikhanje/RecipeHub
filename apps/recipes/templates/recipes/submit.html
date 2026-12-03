@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Share a recipe" %} - RecipeHub{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <div class="container">
+    <h1>{% translate "Share a recipe" %}</h1>
+    <p class="muted">{% translate "Add your own dish to RecipeHub. It is published straight away under your name." %}</p>
+  </div>
+</section>
+
+<div class="container">
+  <form method="post" enctype="multipart/form-data" class="submit-form" novalidate>
+    {% csrf_token %}
+
+    {% if form.non_field_errors %}
+      <div class="alert alert-error" role="alert">
+        {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+      </div>
+    {% endif %}
+    {% if form.errors and not form.non_field_errors %}
+      <div class="alert alert-error" role="alert">{% translate "Please correct the highlighted fields below." %}</div>
+    {% endif %}
+
+    <fieldset class="submit-section card">
+      <legend>{% translate "1. About the dish" %}</legend>
+      {% include "partials/form_field.html" with field=form.title %}
+      {% include "partials/form_field.html" with field=form.category %}
+      {% include "partials/form_field.html" with field=form.description %}
+      <div class="submit-row submit-row-4">
+        {% include "partials/form_field.html" with field=form.prep_time %}
+        {% include "partials/form_field.html" with field=form.cook_time %}
+        {% include "partials/form_field.html" with field=form.servings %}
+        {% include "partials/form_field.html" with field=form.difficulty %}
+      </div>
+    </fieldset>
+
+    <fieldset class="submit-section card">
+      <legend>{% translate "2. Ingredients and instructions" %}</legend>
+      <div class="submit-row submit-row-2">
+        {% include "partials/form_field.html" with field=form.ingredients %}
+        {% include "partials/form_field.html" with field=form.steps %}
+      </div>
+    </fieldset>
+
+    <fieldset class="submit-section card">
+      <legend>{% translate "3. Photo and video" %} <span class="muted">{% translate "(optional)" %}</span></legend>
+      <div class="submit-row submit-row-2">
+        {% include "partials/form_field.html" with field=form.image %}
+        {% include "partials/form_field.html" with field=form.video_url %}
+      </div>
+    </fieldset>
+
+    <fieldset class="submit-section card">
+      <legend>{% translate "4. Nutrition per serving" %} <span class="muted">{% translate "(optional, approximate)" %}</span></legend>
+      <div class="submit-row submit-row-4">
+        {% include "partials/form_field.html" with field=form.calories %}
+        {% include "partials/form_field.html" with field=form.protein %}
+        {% include "partials/form_field.html" with field=form.fat %}
+        {% include "partials/form_field.html" with field=form.carbs %}
+      </div>
+    </fieldset>
+
+    <div class="submit-actions">
+      <button type="submit" class="btn btn-primary btn-lg">{% translate "Publish recipe" %}</button>
+      <a href="{% url 'recipes:mine' %}" class="btn btn-ghost">{% translate "Cancel" %}</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

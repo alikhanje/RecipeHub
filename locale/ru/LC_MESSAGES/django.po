@@ -1,0 +1,948 @@
+# Russian translation of the RecipeHub interface.
+# Recipe content (titles, descriptions, steps, ingredient names) stays in English.
+# After editing, run:  python manage.py compiletranslations
+msgid ""
+msgstr ""
+"Project-Id-Version: RecipeHub\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "%(category)s recipes need a cooking time."
+msgstr "Для рецептов категории «%(category)s» нужно указать время готовки."
+
+msgid "%(have)s of %(total)s main ingredients"
+msgstr "%(have)s из %(total)s основных ингредиентов"
+
+msgid "%(hours)s h"
+msgstr "%(hours)s ч"
+
+msgid "%(hours)s h %(minutes)s min"
+msgstr "%(hours)s ч %(minutes)s мин"
+
+msgid "%(minutes)s min"
+msgstr "%(minutes)s мин"
+
+msgid "%(name)r is listed twice."
+msgstr "ингредиент %(name)r указан дважды."
+
+msgid "%(nutrient)s must be between 0 and %(max)s g."
+msgstr "%(nutrient)s: значение должно быть от 0 до %(max)s г."
+
+msgid "%(percent)s%% match"
+msgstr "совпадение %(percent)s%%"
+
+msgid "%(strategy)s - recipes found: %(count)s"
+msgstr "%(strategy)s — найдено рецептов: %(count)s"
+
+msgid "%(title)s removed from your favorites."
+msgstr "«%(title)s» удалён из избранного."
+
+msgid "%(title)s saved to your favorites."
+msgstr "«%(title)s» добавлен в избранное."
+
+msgid "(optional)"
+msgstr "(необязательно)"
+
+msgid "(optional, approximate)"
+msgstr "(необязательно, примерно)"
+
+msgid "+ Add recipe"
+msgstr "+ Добавить рецепт"
+
+msgid "+ Share a recipe"
+msgstr "+ Поделиться рецептом"
+
+msgid "1 star"
+msgstr "1 звезда"
+
+msgid "1. About the dish"
+msgstr "1. О блюде"
+
+msgid "2 stars"
+msgstr "2 звезды"
+
+msgid "2. Ingredients and instructions"
+msgstr "2. Ингредиенты и приготовление"
+
+msgid "3 stars"
+msgstr "3 звезды"
+
+msgid "3+ stars"
+msgstr "От 3 звёзд"
+
+msgid "3. Photo and video"
+msgstr "3. Фото и видео"
+
+msgid "300 g pasta\n2 eggs, beaten\n50 g parmesan, grated\nsalt\n1 tbsp parsley (optional)"
+msgstr "300 г пасты\n2 яйца, взбитые\n50 г пармезана, тёртого\nсоль\n1 ст.л. петрушки (по желанию)"
+
+msgid "4 stars"
+msgstr "4 звезды"
+
+msgid "4+ stars"
+msgstr "От 4 звёзд"
+
+msgid "4. Nutrition per serving"
+msgstr "4. КБЖУ на порцию"
+
+msgid "4.5+ stars"
+msgstr "От 4,5 звезды"
+
+msgid "5 stars"
+msgstr "5 звёзд"
+
+msgid "<a href=\"%(login_url)s?next=%(next)s\">Log in</a> or <a href=\"%(signup_url)s?next=%(next)s\">create an account</a> to rate this recipe and leave a review."
+msgstr "<a href=\"%(login_url)s?next=%(next)s\">Войдите</a> или <a href=\"%(signup_url)s?next=%(next)s\">создайте аккаунт</a>, чтобы оценить рецепт и оставить отзыв."
+
+msgid "a description is required."
+msgstr "нужно описание."
+
+msgid "A recipe needs a title."
+msgstr "У рецепта должно быть название."
+
+msgid "Account"
+msgstr "Аккаунт"
+
+msgid "Add an ingredient"
+msgstr "Добавить ингредиент"
+
+msgid "Add your ingredients"
+msgstr "Добавьте ингредиенты"
+
+msgid "Add your own dish to RecipeHub. It is published straight away under your name."
+msgstr "Добавьте своё блюдо на RecipeHub. Оно сразу будет опубликовано под вашим именем."
+
+msgid "All"
+msgstr "Все"
+
+msgid "All categories"
+msgstr "Все категории"
+
+msgid "All recipes"
+msgstr "Все рецепты"
+
+msgid "All recipes that use your ingredients, ranked by match percentage."
+msgstr "Все рецепты с вашими ингредиентами, по проценту совпадения."
+
+msgid "Already have an account?"
+msgstr "Уже есть аккаунт?"
+
+msgid "An account with this e-mail already exists."
+msgstr "Аккаунт с такой электронной почтой уже существует."
+
+msgid "An unexpected error occurred. Please try again in a moment."
+msgstr "Произошла непредвиденная ошибка. Попробуйте ещё раз чуть позже."
+
+msgid "Any rating"
+msgstr "Любой рейтинг"
+
+msgid "Any time"
+msgstr "Любое время"
+
+msgid "Appetizers"
+msgstr "Закуски"
+
+msgid "Apply filters"
+msgstr "Применить фильтры"
+
+msgid "at least one ingredient is required."
+msgstr "нужен хотя бы один ингредиент."
+
+msgid "at least one step is required."
+msgstr "нужен хотя бы один шаг."
+
+msgid "Avocado lover"
+msgstr "Любителям авокадо"
+
+msgid "Best match"
+msgstr "Лучшее совпадение"
+
+msgid "Breadcrumb"
+msgstr "Навигационная цепочка"
+
+msgid "Breakfast"
+msgstr "Завтраки"
+
+msgid "Breakfast basics"
+msgstr "Простой завтрак"
+
+msgid "browse all categories"
+msgstr "посмотрите все категории"
+
+msgid "Browse all recipes or narrow them down by category, time and rating."
+msgstr "Смотрите все рецепты или отберите их по категории, времени и рейтингу."
+
+msgid "Browse recipes"
+msgstr "Смотреть рецепты"
+
+msgid "Browse the catalog"
+msgstr "Открыть каталог"
+
+msgid "Calories"
+msgstr "Калории"
+
+msgid "Calories (kcal)"
+msgstr "Калории (ккал)"
+
+msgid "calories must be between 0 and %(max)s."
+msgstr "калорийность должна быть от 0 до %(max)s."
+
+msgid "Cancel"
+msgstr "Отмена"
+
+msgid "carbs"
+msgstr "углеводы"
+
+msgid "Carbs"
+msgstr "Углеводы"
+
+msgid "Carbs (g)"
+msgstr "Углеводы (г)"
+
+msgid "Categories"
+msgstr "Категории"
+
+msgid "Category"
+msgstr "Категория"
+
+msgid "Choose a category"
+msgstr "Выберите категорию"
+
+msgid "Choose how strict to be"
+msgstr "Выберите строгость подбора"
+
+msgid "Clear filters"
+msgstr "Сбросить фильтры"
+
+msgid "Comment is limited to %(max)s characters."
+msgstr "Отзыв может содержать не более %(max)s символов."
+
+msgid "Cook"
+msgstr "Готовка"
+
+msgid "Cook the pasta in salted water.\nWhisk the eggs with the parmesan.\nToss everything together and serve."
+msgstr "Отварите пасту в подсоленной воде.\nВзбейте яйца с пармезаном.\nСмешайте всё и подавайте."
+
+msgid "Cook with what you have"
+msgstr "Готовьте из того, что есть"
+
+msgid "Cook!"
+msgstr "Готовьте!"
+
+msgid "Cooking time"
+msgstr "Время готовки"
+
+msgid "Cooking time (min)"
+msgstr "Время готовки (мин)"
+
+msgid "Create an account"
+msgstr "Создать аккаунт"
+
+msgid "Create your account"
+msgstr "Создайте аккаунт"
+
+msgid "Delete &ldquo;%(title)s&rdquo;? This cannot be undone."
+msgstr "Удалить «%(title)s»? Это действие нельзя отменить."
+
+msgid "Delete my review"
+msgstr "Удалить мой отзыв"
+
+msgid "Delete recipe"
+msgstr "Удалить рецепт"
+
+msgid "Delete this recipe"
+msgstr "Удалить этот рецепт"
+
+msgid "Description"
+msgstr "Описание"
+
+msgid "Desserts"
+msgstr "Десерты"
+
+msgid "Difficulty"
+msgstr "Сложность"
+
+msgid "Discover recipes you can cook <span class=\"accent\">today</span>."
+msgstr "Находите рецепты, которые можно приготовить <span class=\"accent\">сегодня</span>."
+
+msgid "e.g. eggs, milk, flour"
+msgstr "например: eggs, milk, flour"
+
+msgid "Each step can be at most 1000 characters long."
+msgstr "Каждый шаг — не длиннее 1000 символов."
+
+msgid "Easy"
+msgstr "Легко"
+
+msgid "Email"
+msgstr "Электронная почта"
+
+msgid "Exact match"
+msgstr "Точное совпадение"
+
+msgid "Exact, partial or best match - your call."
+msgstr "Точное, частичное или лучшее совпадение — решать вам."
+
+msgid "Explore"
+msgstr "Разделы"
+
+msgid "fat"
+msgstr "жиры"
+
+msgid "Fat"
+msgstr "Жиры"
+
+msgid "Fat (g)"
+msgstr "Жиры (г)"
+
+msgid "Favorites"
+msgstr "Избранное"
+
+msgid "Filters"
+msgstr "Фильтры"
+
+msgid "Find recipes"
+msgstr "Найти рецепты"
+
+msgid "Find recipes by ingredients"
+msgstr "Поиск рецептов по ингредиентам"
+
+msgid "Food categories"
+msgstr "Категории блюд"
+
+msgid "Fresh, crisp and colourful."
+msgstr "Свежие, хрустящие и яркие."
+
+msgid "From quick breakfasts to show-stopping desserts."
+msgstr "От быстрых завтраков до эффектных десертов."
+
+msgid "Go to home page"
+msgstr "На главную"
+
+msgid "Good mornings start here."
+msgstr "Доброе утро начинается здесь."
+
+msgid "Hard"
+msgstr "Сложно"
+
+msgid "Hearty dishes for lunch and dinner."
+msgstr "Сытные блюда на обед и ужин."
+
+msgid "Home"
+msgstr "Главная"
+
+msgid "image URL must be an http(s) URL."
+msgstr "ссылка на фото должна начинаться с http(s)."
+
+msgid "Ingredient match"
+msgstr "Совпадение ингредиентов"
+
+msgid "ingredient name is empty."
+msgstr "не указано название ингредиента."
+
+msgid "Ingredients"
+msgstr "Ингредиенты"
+
+msgid "Instructions"
+msgstr "Приготовление"
+
+msgid "Italian salad"
+msgstr "Итальянский салат"
+
+msgid "JPG, PNG or WebP, up to 5 MB."
+msgstr "JPG, PNG или WebP, до 5 МБ."
+
+msgid "kcal"
+msgstr "ккал"
+
+msgid "Know what you want?"
+msgstr "Знаете, что хотите?"
+
+msgid "Language"
+msgstr "Язык"
+
+msgid "Line %(number)s (“%(line)s”) could not be read. Write it like “200 g flour”."
+msgstr "Не удалось разобрать строку %(number)s («%(line)s»). Пишите так: «200 г муки»."
+
+msgid "Log in"
+msgstr "Войти"
+
+msgid "Log in to rate recipes, write reviews and save favorites."
+msgstr "Войдите, чтобы оценивать рецепты, писать отзывы и сохранять избранное."
+
+msgid "Log out"
+msgstr "Выйти"
+
+msgid "Log out %(name)s"
+msgstr "Выйти из аккаунта %(name)s"
+
+msgid "Main Courses"
+msgstr "Основные блюда"
+
+msgid "Main navigation"
+msgstr "Главное меню"
+
+msgid "Matching"
+msgstr "Подбор"
+
+msgid "Medium"
+msgstr "Средне"
+
+msgid "Missing:"
+msgstr "Не хватает:"
+
+msgid "More in %(category)s"
+msgstr "Ещё в категории «%(category)s»"
+
+msgid "Most popular"
+msgstr "Самые популярные"
+
+msgid "My favorites"
+msgstr "Моё избранное"
+
+msgid "My recipes"
+msgstr "Мои рецепты"
+
+msgid "Name (A-Z)"
+msgstr "По названию (A–Z)"
+
+msgid "New to RecipeHub?"
+msgstr "Впервые на RecipeHub?"
+
+msgid "Newest"
+msgstr "Сначала новые"
+
+msgid "Next"
+msgstr "Далее"
+
+msgid "No more wasted food or extra trips to the shop. Our matching engine compares your ingredients with every recipe and tells you exactly what's missing."
+msgstr "Больше никаких выброшенных продуктов и лишних походов в магазин. Мы сравним ваши ингредиенты с каждым рецептом и покажем, чего именно не хватает."
+
+msgid "No rated recipes yet. Be the first to rate one!"
+msgstr "Пока нет оценённых рецептов. Станьте первым!"
+
+msgid "No ratings yet"
+msgstr "Пока нет оценок"
+
+msgid "No recipes found for &ldquo;%(query)s&rdquo;."
+msgstr "По запросу «%(query)s» ничего не найдено."
+
+msgid "No recipes found with this matching mode."
+msgstr "В этом режиме подбора рецептов не найдено."
+
+msgid "No recipes match these filters."
+msgstr "Нет рецептов, подходящих под эти фильтры."
+
+msgid "No reviews yet."
+msgstr "Отзывов пока нет."
+
+msgid "None of the ingredients you entered are in our recipe collection yet."
+msgstr "Ни одного из введённых ингредиентов пока нет в наших рецептах."
+
+msgid "Nutrition"
+msgstr "КБЖУ"
+
+msgid "One click - we'll fill in the ingredients for you."
+msgstr "Один клик — и мы подставим ингредиенты за вас."
+
+msgid "One per line: quantity, unit, name, then a note after a comma. Write (optional) after garnishes. Example: 2 tbsp parsley, chopped (optional)"
+msgstr "По одному в строке: количество, единица, название, после запятой — примечание. Для необязательных добавьте (по желанию). Пример: 2 ст.л. петрушки, рубленой (по желанию)"
+
+msgid "One step per line."
+msgstr "Один шаг — одна строка."
+
+msgid "Only recipes you can cook right now with the ingredients you have."
+msgstr "Только рецепты, которые можно приготовить прямо сейчас из ваших продуктов."
+
+msgid "Open ingredient search"
+msgstr "Открыть поиск по ингредиентам"
+
+msgid "optional"
+msgstr "по желанию"
+
+msgid "Optional link to a video tutorial on YouTube."
+msgstr "Необязательная ссылка на видео-рецепт на YouTube."
+
+msgid "or"
+msgstr "или"
+
+msgid "Page not found"
+msgstr "Страница не найдена"
+
+msgid "Pages"
+msgstr "Страницы"
+
+msgid "Partial match"
+msgstr "Частичное совпадение"
+
+msgid "Pasta pantry"
+msgstr "Паста из запасов"
+
+msgid "per serving, approximate"
+msgstr "на порцию, примерно"
+
+msgid "Per serving, approximate: calories, protein, fat, carbs"
+msgstr "На порцию, примерно: калории, белки, жиры, углеводы"
+
+msgid "Photo"
+msgstr "Фото"
+
+msgid "Please choose a star rating."
+msgstr "Пожалуйста, выберите оценку."
+
+msgid "Please correct the highlighted fields below."
+msgstr "Пожалуйста, исправьте отмеченные поля ниже."
+
+msgid "Please list at most %(max)s ingredients."
+msgstr "Укажите не более %(max)s ингредиентов."
+
+msgid "Please paste a link to a YouTube video."
+msgstr "Вставьте ссылку на видео с YouTube."
+
+msgid "Please use at most %(max)s steps."
+msgstr "Используйте не более %(max)s шагов."
+
+msgid "Popular"
+msgstr "Популярное"
+
+msgid "Popular recipes"
+msgstr "Популярные рецепты"
+
+msgid "Prep"
+msgstr "Подготовка"
+
+msgid "Preparation time (min)"
+msgstr "Время подготовки (мин)"
+
+msgid "Previous"
+msgstr "Назад"
+
+msgid "protein"
+msgstr "белки"
+
+msgid "Protein"
+msgstr "Белки"
+
+msgid "Protein (g)"
+msgstr "Белки (г)"
+
+msgid "Publish recipe"
+msgstr "Опубликовать рецепт"
+
+msgid "quantity of %(name)r must be positive."
+msgstr "количество %(name)r должно быть больше нуля."
+
+msgid "Quick meals"
+msgstr "Быстрые блюда"
+
+msgid "Quickest"
+msgstr "Сначала быстрые"
+
+msgid "Rate recipes, share reviews and keep your favorites in one place."
+msgstr "Оценивайте рецепты, делитесь отзывами и храните избранное в одном месте."
+
+msgid "Rate this recipe"
+msgstr "Оцените рецепт"
+
+msgid "Rated %(value)s out of 5"
+msgstr "Оценка %(value)s из 5"
+
+msgid "Rating"
+msgstr "Рейтинг"
+
+msgid "Rating must be a whole number from %(min)s to %(max)s."
+msgstr "Оценка должна быть целым числом от %(min)s до %(max)s."
+
+msgid "Read reviews"
+msgstr "Читать отзывы"
+
+msgid "Recipe catalog"
+msgstr "Каталог рецептов"
+
+msgid "Recipe photos from"
+msgstr "Фотографии рецептов —"
+
+msgid "RecipeHub - Cook with what you have"
+msgstr "RecipeHub — готовьте из того, что есть"
+
+msgid "RecipeHub - discover recipes and cook with what you already have."
+msgstr "RecipeHub — находите рецепты и готовьте из того, что уже есть."
+
+msgid "RecipeHub home"
+msgstr "RecipeHub — главная"
+
+msgid "Recipes"
+msgstr "Рецепты"
+
+msgid "Recipes found: %(count)s"
+msgstr "Найдено рецептов: %(count)s"
+
+msgid "Recipes that use some of your ingredients - you only need to buy a few more."
+msgstr "Рецепты с частью ваших ингредиентов — докупить нужно совсем немного."
+
+msgid "Recipes you have shared, newest first."
+msgstr "Рецепты, которыми вы поделились, — сначала новые."
+
+msgid "Recipes you've saved, most recent first."
+msgstr "Сохранённые рецепты — сначала последние."
+
+msgid "Recipes: %(count)s"
+msgstr "Рецептов: %(count)s"
+
+msgid "Remove"
+msgstr "Убрать"
+
+msgid "Remove from favorites"
+msgstr "Убрать из избранного"
+
+msgid "Results for &ldquo;%(query)s&rdquo;: %(count)s"
+msgstr "Результаты по запросу «%(query)s»: %(count)s"
+
+msgid "Reviews"
+msgstr "Отзывы"
+
+msgid "Salads"
+msgstr "Салаты"
+
+msgid "Salt, black pepper and water are always assumed."
+msgstr "Соль, чёрный перец и вода считаются всегда имеющимися."
+
+msgid "Save to favorites"
+msgstr "В избранное"
+
+msgid "Saved to favorites"
+msgstr "В избранном"
+
+msgid "Search"
+msgstr "Поиск"
+
+msgid "Search by name"
+msgstr "Ищите по названию"
+
+msgid "Search recipes"
+msgstr "Поиск рецептов"
+
+msgid "Search recipes by name..."
+msgstr "Поиск рецептов по названию..."
+
+msgid "Search recipes..."
+msgstr "Поиск рецептов..."
+
+msgid "Searching with:"
+msgstr "Ищем по:"
+
+msgid "See the match percentage and the few items you still need."
+msgstr "Смотрите процент совпадения и то немногое, что нужно докупить."
+
+msgid "Selected ingredients"
+msgstr "Выбранные ингредиенты"
+
+msgid "Separate ingredients with commas, e.g. eggs, milk, flour."
+msgstr "Вводите ингредиенты через запятую на английском, например: eggs, milk, flour."
+
+msgid "Servings"
+msgstr "Порции"
+
+msgid "servings must be at least 1."
+msgstr "порций должно быть не меньше 1."
+
+msgid "Servings: %(count)s"
+msgstr "Порций: %(count)s"
+
+msgid "Share a recipe"
+msgstr "Поделиться рецептом"
+
+msgid "Share your first recipe"
+msgstr "Поделитесь первым рецептом"
+
+msgid "Shared by <strong>%(name)s</strong>"
+msgstr "Автор: <strong>%(name)s</strong>"
+
+msgid "Show all recipes"
+msgstr "Показать все рецепты"
+
+msgid "Sign up"
+msgstr "Регистрация"
+
+msgid "Skip to content"
+msgstr "Перейти к содержимому"
+
+msgid "Small bites to start the meal."
+msgstr "Небольшие блюда для начала трапезы."
+
+msgid "Smart cooking website"
+msgstr "Умный кулинарный сайт"
+
+msgid "Smart cooking with what you already have. Discover, rate and save recipes you love."
+msgstr "Умная кулинария из того, что уже есть. Находите, оценивайте и сохраняйте любимые рецепты."
+
+msgid "Something burnt in the kitchen"
+msgstr "На кухне что-то подгорело"
+
+msgid "Something went wrong"
+msgstr "Что-то пошло не так"
+
+msgid "Sort by"
+msgstr "Сортировка"
+
+msgid "Soups"
+msgstr "Супы"
+
+msgid "Submit review"
+msgstr "Отправить отзыв"
+
+msgid "Sweet treats and bakes."
+msgstr "Сладости и выпечка."
+
+msgid "Tap “Save to favorites” on any recipe to keep it here."
+msgstr "Нажмите «В избранное» на странице рецепта, чтобы сохранить его здесь."
+
+msgid "Tell us what's in your fridge and we'll find dishes you can make right now, or browse the community's favourite recipes."
+msgstr "Расскажите, что лежит в холодильнике, — и мы найдём блюда, которые можно приготовить прямо сейчас. Или посмотрите любимые рецепты сообщества."
+
+msgid "Tell us what's in your kitchen and we'll find recipes that match, showing exactly what's missing."
+msgstr "Расскажите, какие продукты у вас есть, — мы подберём рецепты и покажем, чего не хватает."
+
+msgid "Thank you! “%(title)s” has been published."
+msgstr "Спасибо! Рецепт «%(title)s» опубликован."
+
+msgid "Thanks! Your review has been saved."
+msgstr "Спасибо! Ваш отзыв сохранён."
+
+msgid "The highest-rated dishes in our community."
+msgstr "Блюда с самыми высокими оценками."
+
+msgid "The page you're looking for doesn't exist or has been moved."
+msgstr "Такой страницы нет, или она была перемещена."
+
+msgid "The photo is larger than 5 MB."
+msgstr "Фото больше 5 МБ."
+
+msgid "This recipe seems to have been eaten"
+msgstr "Кажется, этот рецепт уже съели"
+
+msgid "times cannot be negative."
+msgstr "время не может быть отрицательным."
+
+msgid "Title"
+msgstr "Название"
+
+msgid "to taste"
+msgstr "по вкусу"
+
+msgid "Toggle navigation"
+msgstr "Открыть меню"
+
+msgid "Too many failed login attempts. Please wait %(minutes)s minutes and try again."
+msgstr "Слишком много неудачных попыток входа. Подождите %(minutes)s мин. и попробуйте снова."
+
+msgid "Total"
+msgstr "Всего"
+
+msgid "Total time"
+msgstr "Общее время"
+
+msgid "total time must be greater than zero."
+msgstr "общее время должно быть больше нуля."
+
+msgid "Try a quick start"
+msgstr "Быстрый старт"
+
+msgid "Try Best match"
+msgstr "Попробовать «Лучшее совпадение»"
+
+msgid "Type a dish name above, for example <a href=\"?q=soup\">soup</a> or <a href=\"?q=salad\">salad</a>."
+msgstr "Введите название блюда на английском, например <a href=\"?q=soup\">soup</a> или <a href=\"?q=salad\">salad</a>."
+
+msgid "Type an ingredient and press Enter"
+msgstr "Введите ингредиент и нажмите Enter"
+
+msgid "Type what's in your fridge - suggestions help you along."
+msgstr "Вводите, что есть в холодильнике, — подсказки помогут."
+
+msgid "University project."
+msgstr "Университетский проект."
+
+msgid "unknown difficulty %(value)r."
+msgstr "неизвестная сложность %(value)r."
+
+msgid "unknown unit %(unit)r."
+msgstr "неизвестная единица измерения %(unit)r."
+
+msgid "Up to 1 hour"
+msgstr "До 1 часа"
+
+msgid "Up to 15 min"
+msgstr "До 15 минут"
+
+msgid "Up to 2 hours"
+msgstr "До 2 часов"
+
+msgid "Up to 30 min"
+msgstr "До 30 минут"
+
+msgid "Update review"
+msgstr "Обновить отзыв"
+
+msgid "Used only to identify your account."
+msgstr "Используется только для идентификации аккаунта."
+
+msgid "Video from YouTube, chosen as a matching tutorial for this dish."
+msgstr "Видео с YouTube, подобранное к этому блюду."
+
+msgid "video link must be a YouTube video URL."
+msgstr "ссылка на видео должна вести на YouTube."
+
+msgid "Video tutorial"
+msgstr "Видео-рецепт"
+
+msgid "Video tutorial: %(title)s"
+msgstr "Видео-рецепт: %(title)s"
+
+msgid "View all"
+msgstr "Смотреть все"
+
+msgid "Want to cook with what you have? Try"
+msgstr "Хотите приготовить из того, что есть? Попробуйте"
+
+msgid "Warm, comforting bowls for every season."
+msgstr "Тёплые, уютные супы на любой сезон."
+
+msgid "Watch on YouTube"
+msgstr "Смотреть на YouTube"
+
+msgid "We assume you already have %(staples)s."
+msgstr "Считаем, что у вас уже есть: %(staples)s."
+
+msgid "We don't know these ingredients yet: %(names)s."
+msgstr "Эти ингредиенты нам пока неизвестны: %(names)s."
+
+msgid "Welcome back"
+msgstr "С возвращением"
+
+msgid "Welcome back, %(name)s!"
+msgstr "С возвращением, %(name)s!"
+
+msgid "Welcome to RecipeHub, %(name)s!"
+msgstr "Добро пожаловать на RecipeHub, %(name)s!"
+
+msgid "What can I cook?"
+msgstr "Что приготовить?"
+
+msgid "What did you think of this recipe?"
+msgstr "Как вам этот рецепт?"
+
+msgid "What ingredients do you have?"
+msgstr "Какие у вас есть продукты?"
+
+msgid "What makes this dish special?"
+msgstr "Чем особенно это блюдо?"
+
+msgid "you"
+msgstr "вы"
+
+msgid "You have been logged out."
+msgstr "Вы вышли из аккаунта."
+
+msgid "You have everything you need!"
+msgstr "У вас есть всё необходимое!"
+
+msgid "You have:"
+msgstr "У вас есть:"
+
+msgid "You haven't saved any recipes yet."
+msgstr "Вы ещё не сохранили ни одного рецепта."
+
+msgid "You haven't shared any recipes yet."
+msgstr "Вы ещё не поделились ни одним рецептом."
+
+msgid "Your ingredients"
+msgstr "Ваши ингредиенты"
+
+msgid "Your rating"
+msgstr "Ваша оценка"
+
+msgid "Your review"
+msgstr "Ваш отзыв"
+
+msgid "Your review (optional)"
+msgstr "Ваш отзыв (необязательно)"
+
+msgid "Your review has been deleted."
+msgstr "Ваш отзыв удалён."
+
+msgid "Your review was not saved: %(error)s"
+msgstr "Отзыв не сохранён: %(error)s"
+
+msgid "YouTube video"
+msgstr "Видео на YouTube"
+
+msgid "“%(title)s” has been deleted."
+msgstr "Рецепт «%(title)s» удалён."
+
+msgctxt "carbs"
+msgid "C"
+msgstr "У"
+
+msgctxt "fat"
+msgid "F"
+msgstr "Ж"
+
+msgctxt "protein"
+msgid "P"
+msgstr "Б"
+
+msgctxt "unit"
+msgid "(none)"
+msgstr "(нет)"
+
+msgctxt "unit"
+msgid "clove"
+msgstr "зубч."
+
+msgctxt "unit"
+msgid "cup"
+msgstr "стак."
+
+msgctxt "unit"
+msgid "g"
+msgstr "г"
+
+msgctxt "unit"
+msgid "handful"
+msgstr "горсть"
+
+msgctxt "unit"
+msgid "kg"
+msgstr "кг"
+
+msgctxt "unit"
+msgid "l"
+msgstr "л"
+
+msgctxt "unit"
+msgid "ml"
+msgstr "мл"
+
+msgctxt "unit"
+msgid "pcs"
+msgstr "шт."
+
+msgctxt "unit"
+msgid "pinch"
+msgstr "щепотка"
+
+msgctxt "unit"
+msgid "slice"
+msgstr "ломт."
+
+msgctxt "unit"
+msgid "tbsp"
+msgstr "ст. л."
+
+msgctxt "unit"
+msgid "tsp"
+msgstr "ч. л."
